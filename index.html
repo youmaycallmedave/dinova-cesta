@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Dino">
+<meta name="theme-color" content="#1b4a2c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E🦕%3C/text%3E%3C/svg%3E">
+<title>Dinova cesta</title>
+<meta name="claude:search" content="A Czech-language adventure game for preschool children: the child drags a little dinosaur along a jungle map to get home to its mother, and at each stop solves a spoken task. Stops include counting eggs, dragging coloured eggs into a nest, tracing a path with a finger, sharing treats with a friend, a memory pairs game (pexeso), odd one out, listen-and-do tasks with a parent, colouring an egg and what comes next patterns. Every spoken line is shown as Czech text with a Russian translation for the parent.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1b4a2c;--card:#fff8ec;--ink:#1d2b24;--mute:#5d6b63;--red:#e85d3a;--gold:#f6c445;--green:#2e9e63;--grass:#7fbf5a}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;background:var(--bg);color:#fff;font:18px/1.4 'Baloo 2',system-ui,sans-serif;overflow-x:clip;user-select:none;-webkit-user-select:none;touch-action:manipulation;padding-bottom:130px}
+header{display:flex;align-items:center;gap:10px;padding:12px 16px;max-width:1100px;margin:0 auto}
+h1{font-size:30px;margin:0;flex:1;line-height:1.05;font-weight:800}
+.btn{font:inherit;border:0;border-radius:18px;background:var(--card);color:var(--ink);min-height:56px;min-width:56px;padding:4px 16px;font-weight:800;font-size:22px;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.3)}
+.btn:active,.num:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.3)}
+.btn:disabled{opacity:.45}
+button:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+.btn.big{font-size:34px;padding:10px 44px;background:var(--red);color:#fff;min-height:80px;border-radius:26px}
+.ok{font-size:32px;padding:10px 40px;background:var(--green);color:#fff;min-height:80px;border-radius:26px}
+.stars{background:rgba(0,0,0,.28);border-radius:999px;padding:6px 16px;font-weight:800;font-size:24px;white-space:nowrap}
+.hide{display:none!important}
+main{max-width:1100px;margin:0 auto;padding:4px 16px 20px}
+.hero{text-align:center;padding:12px 0}
+.hero .art{font-size:clamp(110px,26vw,200px);line-height:1}
+.hero h2{font-size:clamp(40px,8vw,64px);line-height:1.05;margin:10px 0 6px}
+.hero p{margin:0 auto 22px;max-width:30em;color:#d9eadf;font-size:20px}
+.field{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:16px 0 0;font-size:15px;color:#d9eadf}
+.field input{font:inherit;font-size:16px;border:0;border-radius:12px;padding:10px 12px;min-height:44px;width:12em;color:var(--ink);background:var(--card);user-select:text;-webkit-user-select:text}
+.pbtn{font:inherit;font-size:17px;border:0;border-radius:14px;padding:8px 16px;min-height:44px;background:rgba(255,255,255,.15);color:#fff;cursor:pointer}
+.pbtn.on{background:var(--card);color:var(--ink);font-weight:800}
+
+/* titulky */
+#cap{position:fixed;left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(calc(100% - 20px),760px);background:#fff;color:var(--ink);border-radius:22px;padding:10px 18px;z-index:20;box-shadow:0 6px 0 rgba(0,0,0,.25);text-align:center;line-height:1.25}
+#cap .c{display:block;font-size:clamp(19px,3vw,25px);font-weight:800}
+#cap .r{display:block;font-size:16px;color:var(--mute);margin-top:2px}
+#cap:empty{display:none}
+
+/* mapa */
+.map{position:relative;aspect-ratio:4/3;width:min(100%,calc((100vh - 230px) * 4 / 3));margin:0 auto;border-radius:30px;overflow:hidden;touch-action:none;
+  background:radial-gradient(circle at 86% 18%,#f9a64a55,transparent 30%),radial-gradient(circle at 20% 80%,#9ed46f,transparent 45%),linear-gradient(#a8dc7a,var(--grass));box-shadow:0 8px 0 rgba(0,0,0,.3)}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.deco{position:absolute;font-size:clamp(24px,4.5vw,44px);transform:translate(-50%,-50%);pointer-events:none}
+.st{position:absolute;transform:translate(-50%,-50%);width:clamp(56px,10vw,92px);aspect-ratio:1;border-radius:50%;border:5px solid #fff;background:#fff8ec;color:var(--ink);font-size:clamp(26px,5vw,46px);line-height:1;cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 0 rgba(0,0,0,.25);padding:0}
+.st.lock{filter:grayscale(1);opacity:.6}
+.st.done{background:var(--gold)}
+.st.done::after{content:"⭐";position:absolute;top:-14px;right:-10px;font-size:24px}
+.st.cur,.goal.cur{animation:pulse 1.3s infinite}
+.st.cur{border-color:var(--red)}
+.goal{position:absolute;transform:translate(-50%,-50%);width:clamp(80px,14vw,140px);aspect-ratio:1.2;background:none;border:0;cursor:pointer;padding:0;line-height:0}
+.dino{position:absolute;transform:translate(-50%,-90%);z-index:3}
+.dh{display:block;width:clamp(70px,12vw,120px);line-height:0;cursor:grab;touch-action:none;filter:drop-shadow(0 4px 0 rgba(0,0,0,.2))}
+.dh.can .di{animation:wig 1.2s infinite}
+.di{display:block}
+.hand{position:absolute;font-size:40px;pointer-events:none;z-index:4;animation:nudge 1.4s infinite}
+@keyframes pulse{50%{transform:translate(-50%,-50%) scale(1.13)}}
+@keyframes wig{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+@keyframes nudge{50%{transform:translate(18px,-10px)}}
+@keyframes hop{50%{transform:translateY(-14px)}}
+details.tip{margin:14px auto 0;max-width:760px;background:rgba(0,0,0,.25);border-radius:16px;padding:10px 16px;font-size:15px;color:#e2efe6;line-height:1.45}
+details.tip summary{cursor:pointer;font-weight:700;color:var(--gold);min-height:28px}
+
+/* hry */
+.prompt{text-align:center;font-size:clamp(26px,4.5vw,38px);font-weight:800;margin:2px 0 12px;line-height:1.1}
+.board{background:var(--card);color:var(--ink);border-radius:30px;padding:clamp(14px,3vw,30px);box-shadow:0 8px 0 rgba(0,0,0,.3)}
+.items{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:clamp(6px,2vw,22px)}
+.obj{font-size:clamp(58px,11vw,100px);line-height:1;background:none;border:0;cursor:pointer;padding:10px;border-radius:24px;position:relative;font-family:inherit;color:inherit}
+.obj .label{display:block;font-size:15px;color:var(--mute);font-weight:700;margin-top:4px}
+.obj.done{background:#ffe9b8}
+.obj.done::after{content:attr(data-n);position:absolute;top:-6px;right:-6px;background:var(--red);color:#fff;font:800 24px/1 'Baloo 2',sans-serif;width:40px;height:40px;border-radius:50%;display:grid;place-items:center}
+.drag{touch-action:none;cursor:grab;position:relative;z-index:1}
+.drag.dragging{z-index:10;cursor:grabbing}
+.answers{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:22px}
+.num{font:inherit;border:0;cursor:pointer;background:#fff;color:var(--ink);border-radius:22px;min-width:88px;padding:6px 10px 8px;font-size:46px;font-weight:800;line-height:1;box-shadow:0 5px 0 #d8c9a8,inset 0 0 0 3px #eadfc6}
+.num i{display:block;font-style:normal;font-size:14px;letter-spacing:2px;color:var(--red);margin-top:4px}
+.egg{width:clamp(70px,13vw,116px);aspect-ratio:.78;border:0;padding:0;cursor:grab;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;
+  background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.7) 0 9%,transparent 10%),radial-gradient(circle at 65% 55%,rgba(0,0,0,.13) 0 7%,transparent 8%),radial-gradient(circle at 40% 72%,rgba(0,0,0,.13) 0 5%,transparent 6%),var(--c);box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.nest{margin:34px auto 6px;width:min(100%,340px);height:120px;border-radius:50% 50% 46% 46%/34% 34% 66% 66%;display:flex;justify-content:center;align-items:flex-start;gap:6px;padding-top:2px;
+  background:repeating-linear-gradient(160deg,#8a5a2b 0 8px,#a8733d 8px 14px,#6e4521 14px 18px);box-shadow:inset 0 18px 0 #5a3818,0 6px 0 rgba(0,0,0,.2)}
+.nest .egg{width:60px;margin-top:-22px;cursor:default}
+.nestlabel{text-align:center;color:var(--mute);font-weight:700;font-size:15px}
+.share{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.side{background:#f3ead6;border-radius:24px;padding:10px;text-align:center;min-height:230px}
+.side.hot{background:#e3f5e9;box-shadow:inset 0 0 0 4px var(--green)}
+.side .who{font-size:clamp(60px,12vw,100px);line-height:1}
+.side .who span{font-size:.45em;vertical-align:top}
+.side .items .obj{font-size:clamp(40px,7vw,64px);padding:6px}
+.cards{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:clamp(8px,2vw,16px);max-width:640px;margin:0 auto}
+.card{aspect-ratio:1;border:0;border-radius:20px;cursor:pointer;font-size:clamp(44px,10vw,80px);line-height:1;display:grid;place-items:center;font-family:inherit;color:transparent;background:repeating-linear-gradient(45deg,#3c8f4f 0 14px,#4fa862 14px 28px);box-shadow:0 5px 0 #245c32}
+.card::before{content:"?";color:#fff9;font-size:.6em;font-weight:800}
+.card.open{color:inherit;background:#fff;box-shadow:0 5px 0 #d8c9a8,inset 0 0 0 3px #eadfc6}
+.card.open::before{content:none}
+.card.matched{background:#fff3cc;box-shadow:0 5px 0 #e0c46a,inset 0 0 0 3px var(--gold)}
+.seq{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:clamp(4px,1.5vw,14px);font-size:clamp(40px,8vw,74px);line-height:1}
+.seq .q{width:1.3em;height:1.3em;border:4px dashed var(--red);border-radius:18px;display:grid;place-items:center;color:var(--red);font-size:.8em;font-weight:800}
+.trace{display:block;width:100%;max-height:52vh;touch-action:none;background:#e9f6dc;border-radius:22px}
+.paint{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;max-width:620px;margin:0 auto}
+.canvasbox{position:relative;width:100%;max-width:380px;aspect-ratio:200/240;margin:0 auto}
+.canvasbox canvas,.canvasbox svg{position:absolute;inset:0;width:100%;height:100%}
+.canvasbox canvas{touch-action:none}
+.canvasbox svg{pointer-events:none}
+.pal{display:flex;flex-direction:column;gap:10px}
+.pal button{width:58px;height:58px;border-radius:50%;border:4px solid #fff;background:var(--c);cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.pal button.on{outline:4px solid var(--ink);outline-offset:2px}
+.progress{display:flex;justify-content:center;gap:8px;margin:14px 0 0}
+.progress span{width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,.25)}
+.progress span.on{background:var(--gold)}
+.hint{margin:14px auto 0;max-width:760px;background:rgba(0,0,0,.25);border-radius:16px;padding:10px 16px;font-size:15px;line-height:1.45;color:#e2efe6}
+.hint b{color:var(--gold)}
+.notice{background:#fff2c6;color:#4a3a00;border-radius:16px;padding:12px 16px;font-size:15px;margin:0 0 14px;line-height:1.45}
+
+svg.chr{display:block;width:100%;height:auto;overflow:visible}
+.hero .art{width:clamp(180px,36vw,300px);margin:0 auto}
+.obj.sm{font-size:clamp(40px,7vw,64px);padding:6px}
+.story{position:relative;aspect-ratio:16/10;width:min(100%,calc((100vh - 260px) * 1.6));margin:0 auto;border-radius:30px;overflow:hidden;background:linear-gradient(#bfe8ff 0 58%,#8fcf68 58%);box-shadow:0 8px 0 rgba(0,0,0,.3)}
+.story > *{position:absolute}
+.story .c1{transition:left 1.4s ease-in-out,top 1.4s}
+.fly{animation:fly 2.4s ease-in-out infinite}
+@keyframes fly{50%{transform:translate(14px,-16px) rotate(8deg)}}
+.storybar{display:flex;justify-content:center;gap:12px;margin-top:16px;flex-wrap:wrap}
+.skip{font:inherit;font-size:15px;background:none;border:0;color:#d9eadf;text-decoration:underline;min-height:44px;cursor:pointer}
+/* finále */
+.win{position:relative;text-align:center;padding:10px 0;overflow:hidden;min-height:60vh}
+.win .big{line-height:0;animation:hop .7s 6}
+.win h2{font-size:clamp(40px,8vw,64px);margin:6px 0 10px;line-height:1.05}
+.win p{font-size:22px;margin:0 0 18px;color:#d9eadf}
+.conf{position:absolute;top:-60px;font-size:36px;animation:fall linear infinite;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.shake{animation:shake .45s}
+.pop{animation:pop .5s}
+@keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+@keyframes pop{40%{transform:scale(1.25)}}
+@media(max-width:600px){.paint{grid-template-columns:minmax(0,1fr)}.pal{flex-direction:row;justify-content:center;flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <button class="btn hide" id="home" aria-label="Mapa">🗺️</button>
+  <h1>Dinova cesta</h1>
+  <span class="stars" id="stars">⭐ 0</span>
+  <button class="btn hide" id="again" aria-label="Zopakovat">🔊</button>
+</header>
+<main id="view">
+  <section class="hero">
+    <div class="art" id="heroArt"></div>
+    <h2>Dino se ztratil!</h2>
+    <p>Malý dinosaurus chce domů k mamince. Pomůžeš mu?</p>
+    <button class="btn big" id="go">Jdeme! ▶</button>
+    <div class="field"><span>Голос в игре:</span><button class="vbtn pbtn" data-v="0">выкл — читаю сам</button><button class="vbtn pbtn" data-v="1">включить</button></div>
+    <div class="field"><span>Кто играет:</span><button class="pbtn" data-p="t">tatínek</button><button class="pbtn" data-p="m">maminka</button></div>
+    <div class="field"><label for="nm">Как обращаться к дочке (по-чешски, необязательно):</label><input id="nm" placeholder="např. Aničko" autocomplete="off"></div>
+  </section>
+</main>
+<div id="cap"></div>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const view = $('#view');
+const rnd = n => Math.floor(Math.random() * n);
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = (a, k) => shuffle(a).slice(0, k);
+const any = a => a[rnd(a.length)];
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('dino_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('dino_' + k, JSON.stringify(v)); } catch (e) {} }
+};
+/* fráze = {c: česky, r: rusky} */
+const T = (c, r) => ({c, r});
+const J = (...xs) => { xs = xs.filter(Boolean); return T(xs.map(x => x.c).join(' '), xs.map(x => x.r).join(' ')); };
+
+let stars = store.get('stars', 0);
+let step = store.get('step2', 0);
+let trips = store.get('trips', 0);
+let name = store.get('name', '');
+$('#nm').value = name;
+$('#nm').addEventListener('input', e => { name = e.target.value.trim(); store.set('name', name); });
+const PARENTS = {
+  t: {dat:'tatínkovi', acc:'tatínka', ins:'tatínkem', rd:'папе', ra:'папу', ri:'папой'},
+  m: {dat:'mamince', acc:'maminku', ins:'maminkou', rd:'маме', ra:'маму', ri:'мамой'}
+};
+let par = store.get('par', 't');
+const markPar = () => document.querySelectorAll('.pbtn[data-p]').forEach(b => b.classList.toggle('on', b.dataset.p === par));
+markPar();
+document.querySelectorAll('.pbtn[data-p]').forEach(b => b.onclick = () => { par = b.dataset.p; store.set('par', par); markPar(); });
+let voiceOn = store.get('voice', false);
+const markV = () => { document.querySelectorAll('.vbtn').forEach(b => b.classList.toggle('on', +b.dataset.v === +voiceOn)); };
+markV();
+document.querySelectorAll('.vbtn').forEach(b => b.onclick = () => { voiceOn = b.dataset.v === '1'; store.set('voice', voiceOn); markV(); if (voiceOn) preload(); });
+
+/* ---------- řeč ---------- */
+let voice = null;
+const synth = window.speechSynthesis;
+function pickVoice() {
+  if (!synth) return;
+  const score = v => (/premium/i.test(v.voiceURI + v.name) ? 30 : 0) + (/enhanced|vylepš|улучш|natural|neural/i.test(v.voiceURI + v.name) ? 20 : 0) + (/google/i.test(v.name) ? 8 : 0) + (/zuzana|зузана/i.test(v.name) ? 4 : 0) + (v.localService ? 1 : 0);
+  const cs = synth.getVoices().filter(v => /^cs/i.test(v.lang)).sort((a, b) => score(b) - score(a));
+  voice = cs[0] || null;
+}
+if (synth) { pickVoice(); synth.onvoiceschanged = pickVoice; }
+const basicVoice = () => voice && /com\.apple/i.test(voice.voiceURI) && !/premium|enhanced/i.test(voice.voiceURI);
+
+let lastPrompt = null;
+function show(ph) {
+  $('#cap').innerHTML = `<span class="c">${esc(ph.c)}</span><span class="r">${esc(ph.r)}</span>`;
+}
+/* nahrané hlasy: audio/index.json = {klíč: soubor} */
+const norm = t => t.trim().replace(/[.!?…:]+$/, '').trim().toLowerCase();
+const units = t => (t.match(/[^.!?…]+[.!?…]*/g) || []).map(x => x.trim()).filter(x => norm(x));
+let CLIPS = null;
+const AC = window.AudioContext || window.webkitAudioContext ? new (window.AudioContext || window.webkitAudioContext)() : null;
+const BUF = {};
+function load(f) { // stáhne, dekóduje a ořízne ticho na začátku a na konci
+  if (!BUF[f]) BUF[f] = fetch('audio/' + f).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); })
+    .then(ab => new Promise((ok, no) => AC.decodeAudioData(ab, ok, no))).then(trim);
+  return BUF[f];
+}
+function trim(b) {
+  const d = b.getChannelData(0), th = 0.012, pad = Math.floor(b.sampleRate * 0.04);
+  let st = 0, en = d.length - 1;
+  while (st < en && Math.abs(d[st]) < th) st++;
+  while (en > st && Math.abs(d[en]) < th) en--;
+  st = Math.max(0, st - pad); en = Math.min(d.length, en + pad);
+  const out = AC.createBuffer(b.numberOfChannels, en - st, b.sampleRate);
+  for (let c = 0; c < b.numberOfChannels; c++) out.copyToChannel(b.getChannelData(c).subarray(st, en), c);
+  return out;
+}
+let preloaded = false;
+function preload() {
+  if (preloaded) return; preloaded = true;
+  fetch('audio/index.json').then(r => r.ok ? r.json() : null).then(j => {
+    CLIPS = j;
+    if (!j || !AC) return;
+    const q = [...new Set(Object.values(j))];
+    const worker = () => { const f = q.shift(); if (f) load(f).catch(() => {}).then(worker); };
+    for (let i = 0; i < 4; i++) worker();
+  }).catch(() => {});
+}
+if (voiceOn) preload();
+let unlocked = false;
+function unlock() {
+  if (unlocked || !AC) return; unlocked = true;
+  try { AC.resume(); const s = AC.createBufferSource(); s.buffer = AC.createBuffer(1, 1, 22050); s.connect(AC.destination); s.start(0); } catch (e) {}
+}
+let seq = 0, cur = null;
+function plan(text) {
+  const out = [];
+  for (const u of units(text)) {
+    const k = norm(u);
+    if (CLIPS && CLIPS[k]) { out.push({f: CLIPS[k], t: u}); continue; }
+    if (name) { const k2 = norm(u.replace(new RegExp(',?\\s*' + name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'), '')); if (CLIPS && CLIPS[k2]) { out.push({f: CLIPS[k2], t: u, gap: .04}); if (CLIPS[norm(name)]) out.push({f: CLIPS[norm(name)], t: name}); continue; } }
+    const parts = k.split(/,\s*/);
+    if (CLIPS && parts.length > 1 && parts.every(x => CLIPS[x])) { parts.forEach(x => out.push({f: CLIPS[x], t: x, gap: .05})); continue; }
+    out.push({t: u});
+  }
+  return out;
+}
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+function speakTTS(t) {
+  return new Promise(res => {
+    if (!synth) return res();
+    try {
+      const u = new SpeechSynthesisUtterance(t);
+      u.lang = 'cs-CZ'; if (voice) u.voice = voice; u.rate = 1; u.pitch = 1.1;
+      u.onend = res; u.onerror = res;
+      synth.speak(u);
+      setTimeout(res, 1500 + t.length * 120);
+    } catch (e) { res(); }
+  });
+}
+function playBuf(b) {
+  return new Promise(res => {
+    const s = AC.createBufferSource(); s.buffer = b; s.connect(AC.destination);
+    s.onended = res; cur = s; s.start();
+  });
+}
+function hush() { try { synth && synth.cancel(); } catch (e) {} try { cur && cur.stop(); } catch (e) {} cur = null; }
+async function say(ph, done) {
+  if (typeof ph === 'string') ph = T(ph, '');
+  show(ph);
+  const my = ++seq;
+  hush();
+  if (!voiceOn) { // čte rodič: jen titulek a čas na přečtení
+    setTimeout(() => { if (my === seq && done) done(); }, 1400 + ph.c.length * 65);
+    return;
+  }
+  let fired = false;
+  const fin = () => { if (!fired) { fired = true; done && done(); } };
+  const guard = setTimeout(fin, 4000 + ph.c.length * 120);
+  for (const it of plan(ph.c)) {
+    if (my !== seq) return;
+    let b = null;
+    if (it.f && AC) { try { b = await load(it.f); } catch (e) { b = null; } }
+    if (my !== seq) return;
+    if (b) await playBuf(b); else await speakTTS(it.t);
+    if (my !== seq) return;
+    await sleep((it.gap || .12) * 1000);
+  }
+  clearTimeout(guard);
+  if (my === seq) fin();
+}
+function ask(ph, done) { lastPrompt = ph; say(ph, done); }
+
+const PRAISE = [
+  T('Výborně!','Отлично!'), T('Super!','Супер!'), T('Paráda!','Здорово!'), T('Jsi šikovná!','Ты умница!'),
+  T('Bravo!','Браво!'), T('To je ono!','То что надо!'), T('Skvělé!','Прекрасно!'), T('Jsi moc chytrá!','Ты очень умная!'),
+  T('Hurá, správně!','Ура, правильно!'), T('Ty jsi ale šikulka!','Какая же ты молодец!'), T('Krása!','Красота!'),
+  T('Přesně tak!','Именно так!'), T('Dino má radost!','Дино радуется!')
+];
+const OOPS = [
+  T('Zkus to ještě jednou.','Попробуй ещё раз.'), T('Skoro! Zkus jiný.','Почти! Попробуй другой.'),
+  T('Hmm, to není ono. Zkus to znovu.','Хм, не то. Попробуй снова.'), T('Nevadí, zkus to ještě.','Ничего, попробуй ещё.'),
+  T('Ještě ne. Podívej se pořádně.','Пока нет. Посмотри внимательно.'), T('Ajaj, to ne. Zkusíme to znovu?','Ой-ой, не то. Попробуем ещё?')
+];
+let lastP = null, lastO = null;
+function praise() {
+  let p; do p = any(PRAISE); while (p === lastP); lastP = p;
+  const rn = name;
+  if (name && Math.random() < .45) return T(p.c.replace(/!$/, '') + ', ' + name + '!', p.r.replace(/!$/, '') + ', ' + rn + '!');
+  return p;
+}
+function oops() { let p; do p = any(OOPS); while (p === lastO); lastO = p; return p; }
+
+/* ---------- přetahování ---------- */
+const inside = (x, y, el, pad = 24) => { const r = el.getBoundingClientRect(); return x > r.left - pad && x < r.right + pad && y > r.top - pad && y < r.bottom + pad; };
+function draggable(el, onDrop, onMove) {
+  el.classList.add('drag');
+  el.addEventListener('pointerdown', e => {
+    if (G && G.busy) return;
+    e.preventDefault();
+    try { el.setPointerCapture(e.pointerId); } catch (_) {}
+    const sx = e.clientX, sy = e.clientY;
+    el.classList.add('dragging');
+    el.style.transition = '';
+    const move = ev => { el.style.transform = `translate(${ev.clientX - sx}px,${ev.clientY - sy}px) scale(1.15)`; onMove && onMove(ev.clientX, ev.clientY); };
+    const up = ev => {
+      el.removeEventListener('pointermove', move); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up);
+      el.classList.remove('dragging');
+      const ok = onDrop(ev.clientX, ev.clientY, Math.hypot(ev.clientX - sx, ev.clientY - sy) < 12);
+      if (!ok) { el.style.transition = 'transform .3s'; el.style.transform = ''; }
+    };
+    el.addEventListener('pointermove', move); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+  });
+}
+
+/* ---------- data ---------- */
+const NUMS = ['jedna', 'dva', 'tři', 'čtyři', 'pět', 'šest', 'sedm', 'osm', 'devět', 'deset'];
+const RNUMS = ['один', 'два', 'три', 'четыре', 'пять', 'шесть', 'семь', 'восемь', 'девять', 'десять'];
+const COUNT_ITEMS = [
+  {e:'🥚', g:'vajíček', r:'яиц'}, {e:'🦴', g:'kostiček', r:'косточек'}, {e:'🌴', g:'palem', r:'пальм'},
+  {e:'🍃', g:'lístečků', r:'листочков'}, {e:'🐢', g:'želviček', r:'черепашек'}, {e:'🦋', g:'motýlků', r:'бабочек'}, {e:'🍄', g:'hříbků', r:'грибочков'}
+];
+const COLORS = [
+  {n:'červené', f:'Červená', r:'красное', rf:'Красный', c:'#e63946'}, {n:'modré', f:'Modrá', r:'синее', rf:'Синий', c:'#2f7de1'},
+  {n:'žluté', f:'Žlutá', r:'жёлтое', rf:'Жёлтый', c:'#ffd23f'}, {n:'zelené', f:'Zelená', r:'зелёное', rf:'Зелёный', c:'#2e9e63'},
+  {n:'růžové', f:'Růžová', r:'розовое', rf:'Розовый', c:'#ff8fc7'}, {n:'fialové', f:'Fialová', r:'фиолетовое', rf:'Фиолетовый', c:'#8e5bd6'},
+  {n:'oranžové', f:'Oranžová', r:'оранжевое', rf:'Оранжевый', c:'#ff8c2a'}
+];
+const MEM = [
+  {e:'🦕', n:'dinosaurus', r:'динозавр'}, {e:'🦖', n:'tyranosaurus', r:'тираннозавр'}, {e:'🥚', n:'vajíčko', r:'яичко'},
+  {e:'🌋', n:'sopka', r:'вулкан'}, {e:'🌴', n:'palma', r:'пальма'}, {e:'🦴', n:'kost', r:'кость'},
+  {e:'🐢', n:'želva', r:'черепаха'}, {e:'🦋', n:'motýl', r:'бабочка'}
+];
+const CATS = [
+  {one:'zvířátko', r:'зверёк', items:[{e:'🐶',n:'pejsek',r:'собачка'},{e:'🐱',n:'kočička',r:'кошечка'},{e:'🐰',n:'zajíček',r:'зайчик'},{e:'🐻',n:'medvěd',r:'медведь'},{e:'🦊',n:'liška',r:'лиса'},{e:'🐷',n:'prasátko',r:'поросёнок'}]},
+  {one:'ovoce', r:'фрукт', items:[{e:'🍎',n:'jablko',r:'яблоко'},{e:'🍌',n:'banán',r:'банан'},{e:'🍐',n:'hruška',r:'груша'},{e:'🍓',n:'jahoda',r:'клубника'},{e:'🍊',n:'pomeranč',r:'апельсин'}]},
+  {one:'oblečení', r:'одежда', items:[{e:'🧤',n:'rukavice',r:'варежка'},{e:'🧣',n:'šála',r:'шарф'},{e:'👕',n:'tričko',r:'футболка'},{e:'🎩',n:'klobouk',r:'шляпа'},{e:'🧢',n:'kšiltovka',r:'кепка'}]},
+  {one:'hračka', r:'игрушка', items:[{e:'🧸',n:'plyšák',r:'плюшевый мишка'},{e:'⚽',n:'míč',r:'мяч'},{e:'🎈',n:'balónek',r:'шарик'},{e:'🪁',n:'drak',r:'воздушный змей'},{e:'🚂',n:'vláček',r:'паровозик'}]}
+];
+const SHARE_ITEMS = [
+  {e:'🍓', z:'žádné jahody', r:'клубники'}, {e:'🍪', z:'žádné sušenky', r:'печенья'}, {e:'🍌', z:'žádné banány', r:'бананов'},
+  {e:'🍎', z:'žádná jablíčka', r:'яблочек'}, {e:'🍬', z:'žádné bonbony', r:'конфет'}
+];
+const ACTIONS = [
+  {e:'🦖', t:P => T('Zařvi jako tyranosaurus!', 'Зарычи как тираннозавр!')},
+  {e:'🦘', t:P => T('Skoč třikrát jako malý dinosaurus.', 'Прыгни три раза как маленький динозавр.')},
+  {e:'👏', t:P => T('Tleskni dvakrát.', 'Хлопни два раза.')},
+  {e:'👃', t:P => T('Ukaž, kde máš nos.', 'Покажи, где у тебя нос.')},
+  {e:'🦶', t:P => T('Dupni nohou jako velký dinosaurus.', 'Топни ногой как большой динозавр.')},
+  {e:'🦩', t:P => T('Stoupni si na jednu nohu.', 'Встань на одну ногу.')},
+  {e:'🤗', t:P => T(`Obejmi ${P.acc}.`, `Обними ${P.ra}.`)},
+  {e:'💬', t:P => T(`Řekni ${P.dat}: děkuju!`, `Скажи ${P.rd}: спасибо!`)},
+  {e:'🧸', t:P => T(`Přines ${P.dat} jednu hračku.`, `Принеси ${P.rd} одну игрушку.`)},
+  {e:'🔴', t:P => T(`Najdi něco červeného a ukaž to ${P.dat}.`, `Найди что-нибудь красное и покажи ${P.rd}.`)},
+  {e:'🍪', t:P => T(`Rozděl se s ${P.ins} o něco dobrého.`, `Поделись с ${P.ri} чем-нибудь вкусным.`)},
+  {e:'😘', t:P => T(`Dej ${P.dat} pusu.`, `Поцелуй ${P.ra}.`)}
+];
+const PATHS = [
+  'M30 75 L270 75',
+  'M30 80 Q75 20 120 80 T210 80 T275 60',
+  'M30 115 L85 40 L140 115 L195 40 L255 115'
+];
+const EGG = 'M100 10 C150 10 190 110 190 150 C190 205 150 232 100 232 C50 232 10 205 10 150 C10 110 50 10 100 10Z';
+
+/* ---------- grafika ---------- */
+const DINO = (sad, c = '#5cc28a', d = '#3f9e6a', b = '#d4f5df') => `<svg class="chr" viewBox="0 0 120 100" aria-hidden="true">
+  <path d="M24 66 Q4 64 2 48 Q14 60 36 58Z" fill="${c}"/>
+  <rect x="30" y="72" width="12" height="22" rx="6" fill="${d}"/><rect x="58" y="72" width="12" height="22" rx="6" fill="${d}"/>
+  <ellipse cx="50" cy="64" rx="30" ry="20" fill="${c}"/><ellipse cx="52" cy="71" rx="19" ry="10" fill="${b}"/>
+  <path d="M64 52 Q78 38 82 18 L98 22 Q94 48 76 66Z" fill="${c}"/><ellipse cx="94" cy="20" rx="17" ry="13" fill="${c}"/>
+  <circle cx="40" cy="50" r="4" fill="${d}"/><circle cx="54" cy="47" r="3" fill="${d}"/><circle cx="29" cy="57" r="3" fill="${d}"/>
+  <circle cx="99" cy="16" r="4" fill="#1d2b24"/><circle cx="100.5" cy="14.5" r="1.4" fill="#fff"/>
+  <circle cx="103" cy="24" r="3.2" fill="#ff9fb0" opacity=".8"/>
+  ${sad ? '<path d="M98 29 Q103 25 108 29" stroke="#1d2b24" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M95 22 q-3 6 0 8 q3 -2 0 -8Z" fill="#6cc4ff"/>'
+        : '<path d="M98 26 Q103 31 108 25" stroke="#1d2b24" stroke-width="2" fill="none" stroke-linecap="round"/>'}
+</svg>`;
+const MOM = () => DINO(false, '#7fb6e8', '#5a93cc', '#e1efff');
+const REX = sad => `<svg class="chr" viewBox="0 0 100 110" aria-hidden="true">
+  <path d="M60 82 Q94 90 98 70 Q88 82 62 70Z" fill="#ff9a4d"/>
+  <rect x="38" y="84" width="13" height="22" rx="6" fill="#e0782f"/><rect x="56" y="84" width="13" height="22" rx="6" fill="#e0782f"/>
+  <ellipse cx="53" cy="70" rx="22" ry="26" fill="#ff9a4d"/><ellipse cx="49" cy="77" rx="13" ry="16" fill="#ffe0c2"/>
+  <path d="M38 62 q-10 2 -11 9" stroke="#ff9a4d" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <rect x="12" y="12" width="50" height="36" rx="17" fill="#ff9a4d"/>
+  <path d="M15 37 L50 37" stroke="#e0782f" stroke-width="2" stroke-linecap="round"/>
+  <path d="M21 37 l3 4 l3 -4Z M31 37 l3 4 l3 -4Z M41 37 l3 4 l3 -4Z" fill="#fff"/>
+  <circle cx="30" cy="24" r="4.2" fill="#1d2b24"/><circle cx="28.6" cy="22.6" r="1.4" fill="#fff"/>
+  <circle cx="42" cy="30" r="3" fill="#ff7f8f" opacity=".7"/>
+  ${sad ? '<path d="M24 17 L34 20" stroke="#1d2b24" stroke-width="2" stroke-linecap="round"/><path d="M33 29 q-3 6 0 8 q3 -2 0 -8Z" fill="#6cc4ff"/>' : ''}
+</svg>`;
+const FLY = (c = '#ffb3d1') => `<svg class="chr" viewBox="0 0 40 30" aria-hidden="true"><ellipse cx="12" cy="10" rx="10" ry="8" fill="${c}"/><ellipse cx="28" cy="10" rx="10" ry="8" fill="${c}"/><ellipse cx="13" cy="22" rx="7" ry="6" fill="#ffd36b"/><ellipse cx="27" cy="22" rx="7" ry="6" fill="#ffd36b"/><rect x="18.5" y="6" width="3" height="20" rx="1.5" fill="#1d2b24"/></svg>`;
+const PALM = (x, y, k = 1) => `<g transform="translate(${x} ${y}) scale(${k})"><path d="M0 0 Q5 -22 2 -42" stroke="#9a6b4f" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M2 -42 Q-14 -50 -28 -38 Q-12 -44 2 -42 Q-6 -60 -20 -62 Q-2 -56 2 -42 Q10 -60 26 -60 Q10 -52 2 -42 Q18 -48 30 -34 Q14 -42 2 -42Z" fill="#2f8f4e"/></g>`;
+const BUSH = (x, y, k = 1) => `<g transform="translate(${x} ${y}) scale(${k})"><circle cx="-10" cy="0" r="10" fill="#3f9b57"/><circle cx="10" cy="0" r="10" fill="#3f9b57"/><circle cx="0" cy="-7" r="12" fill="#4fae66"/><circle cx="5" cy="-10" r="2.5" fill="#ff8fb3"/><circle cx="-7" cy="-3" r="2" fill="#fff"/></g>`;
+const SCENERY = pts => {
+  const line = pts.map(p => p.x * 4 + ',' + p.y * 3).join(' ');
+  return `<svg viewBox="0 0 400 300" aria-hidden="true">
+    <ellipse cx="70" cy="310" rx="170" ry="70" fill="#8fcf68"/><ellipse cx="330" cy="320" rx="180" ry="80" fill="#8fcf68"/><ellipse cx="200" cy="-20" rx="220" ry="60" fill="#b4e38a"/>
+    <ellipse cx="285" cy="150" rx="38" ry="15" fill="#6cc4e8"/><ellipse cx="276" cy="146" rx="14" ry="4" fill="#bfe9f7"/>
+    <path d="M302 92 L334 28 L366 28 L398 92Z" fill="#9a6b4f"/><path d="M334 28 L366 28 L358 44 Q350 38 342 44Z" fill="#ff7a3d"/>
+    <circle cx="352" cy="16" r="8" fill="#fff" opacity=".75"/><circle cx="364" cy="8" r="6" fill="#fff" opacity=".6"/>
+    <polyline points="${line}" fill="none" stroke="#f3d9a0" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="${line}" fill="none" stroke="#d8b878" stroke-width="2.5" stroke-dasharray="3 9" stroke-linecap="round" stroke-linejoin="round"/>
+    ${PALM(18, 40, .8)}${PALM(250, 34, .9)}${PALM(388, 150, .8)}${PALM(150, 300, .9)}${PALM(230, 260, .6)}
+    ${BUSH(370, 270)}${BUSH(240, 168, .8)}${BUSH(92, 186, .9)}${BUSH(120, 120, .7)}${BUSH(330, 230, .8)}
+  </svg>`;
+};
+
+/* ---------- úvodní příběh ---------- */
+const STORY = [
+  {t: () => T(`Ahoj${name ? ', ' + name : ''}! Byl jednou jeden malý dinosaurus. Jmenoval se Dino.`, `Привет${name ? ', ' + name : ''}! Жил-был маленький динозавр. Его звали Дино.`),
+   s: () => `<div class="c1" style="left:34%;top:38%;width:30%">${DINO()}</div><div class="fly" style="left:68%;top:22%;width:8%">${FLY()}</div>`},
+  {t: T('Jednou si hrál s motýlkem a běžel za ním daleko, daleko do lesa.', 'Однажды он играл с бабочкой и убежал за ней далеко-далеко в лес.'),
+   s: () => `<svg viewBox="0 0 160 100" preserveAspectRatio="none" style="inset:0;width:100%;height:100%">${PALM(14, 70, .9)}${PALM(140, 66, 1)}${BUSH(40, 64)}${BUSH(120, 62, .8)}</svg>
+     <div class="c1" id="runDino" style="left:8%;top:40%;width:26%">${DINO()}</div><div class="fly" style="left:78%;top:18%;width:8%">${FLY()}</div>`},
+  {t: T('Najednou se rozhlédl a nevěděl, kudy domů. Dino byl smutný.', 'Вдруг он огляделся и не знал, куда идти домой. Дино стало грустно.'),
+   s: () => `<svg viewBox="0 0 160 100" preserveAspectRatio="none" style="inset:0;width:100%;height:100%">${PALM(16, 72, 1.1)}${PALM(146, 70, 1.1)}${PALM(124, 62, .7)}${PALM(36, 62, .7)}${BUSH(30, 70)}${BUSH(132, 72)}</svg>
+     <div style="left:36%;top:38%;width:28%">${DINO(true)}</div><div style="left:30%;top:16%;font:800 clamp(30px,6vw,60px)/1 'Baloo 2';color:#fff">?</div><div style="left:66%;top:22%;font:800 clamp(24px,5vw,48px)/1 'Baloo 2';color:#fff">?</div>`},
+  {t: T('Maminka na něj čeká doma, u velké sopky. Pomůžeš Dinovi najít cestu domů?', 'Мама ждёт его дома, у большого вулкана. Поможешь Дино найти дорогу домой?'),
+   s: () => `<svg viewBox="0 0 160 100" preserveAspectRatio="none" style="inset:0;width:100%;height:100%"><path d="M96 58 L118 14 L140 14 L162 58Z" fill="#9a6b4f"/><path d="M118 14 L140 14 L134 26 Q129 21 124 26Z" fill="#ff7a3d"/><path d="M20 92 Q60 70 90 80 T130 62" stroke="#f3d9a0" stroke-width="6" fill="none" stroke-dasharray="1 8" stroke-linecap="round"/></svg>
+     <div style="left:72%;top:34%;width:20%">${MOM()}</div><div style="left:6%;top:56%;width:22%">${DINO(true)}</div>`}
+];
+function story() {
+  let i = 0;
+  $('#home').classList.add('hide'); $('#again').classList.toggle('hide', !voiceOn);
+  const show = () => {
+    const sl = STORY[i], last = i === STORY.length - 1;
+    view.innerHTML = `<div class="story">${sl.s()}</div>
+      <div class="storybar"><button class="btn big" id="next">${last ? 'Ano, pomůžu!' : 'Dál ▶'}</button></div>
+      <div class="storybar"><button class="skip" id="skip">пропустить историю</button></div>`;
+    const rd = $('#runDino'); if (rd) requestAnimationFrame(() => requestAnimationFrame(() => { rd.style.left = '52%'; }));
+    ask(typeof sl.t === 'function' ? sl.t() : sl.t);
+    $('#next').onclick = () => { if (last) map(); else { i++; show(); } };
+    $('#skip').onclick = () => map();
+  };
+  show();
+}
+
+/* ---------- zastávky ---------- */
+const START = {x: 9, y: 84};
+const GOAL = {x: 87, y: 18};
+const ALL_STOPS = [
+  {id:'count', pic:'🥚', x:22, y:78, rounds:3, intro:T('Dino našel vajíčka. Pomůžeš mu je spočítat?', 'Дино нашёл яйца. Поможешь их посчитать?'),
+   hint:'Нажимайте на предметы по одному — планшет считает по-чешски. Считайте вслух вместе: <i>jedna, dva, tři…</i>'},
+  {id:'color', pic:'🪺', x:9, y:58, rounds:3, intro:T('Vajíčka se rozkutálela. Dáme je zpátky do hnízda?', 'Яички раскатились. Положим их обратно в гнёздышко?'),
+   hint:'Перетаскивание пальцем — тренирует моторику. После ответа спросите: <i>„Co je ještě červené?“</i> (Что ещё красное?)'},
+  {id:'trace', pic:'✏️', x:25, y:42, rounds:3, intro:T('Tady je úzká cestička. Proveď Dina prstem až k vajíčku!', 'Здесь узкая тропинка. Проведи Дино пальчиком до яичка!'),
+   hint:'Подготовка руки к письму: вести пальцем медленно, не отрывая. Можно держать её запястье и вести вместе.'},
+  {id:'share', pic:'🍓', x:11, y:22, rounds:3, intro:T('Tady potkáme kamaráda Rexe. Je smutný, protože nic nemá. Rozdělíme se s ním?', 'Здесь мы встретим друга Рекса. Ему грустно, потому что у него ничего нет. Поделимся с ним?'),
+   hint:'Учимся делиться: поровну — значит обоим радостно. Потом попробуйте в жизни: <i>„Rozdělíš se se mnou?“</i> и обязательно ответьте <i>„Děkuju!“</i>'},
+  {id:'memo', pic:'🃏', x:33, y:12, rounds:2, intro:T('Tyranosaurus si chce zahrát pexeso. Najdeš dvojice?', 'Тираннозавр хочет поиграть в мемори. Найдёшь пары?'),
+   hint:'Называйте вместе, что открылось: <i>„To je sopka!“</i> Помогайте вспоминать: <i>„Kde byla palma?“</i> (Где была пальма?)'},
+  {id:'odd', pic:'🤔', x:49, y:32, rounds:3, intro:T('Ajaj, někdo tu udělal nepořádek. Co sem nepatří?', 'Ой-ой, кто-то тут устроил беспорядок. Что здесь лишнее?'),
+   hint:'Спросите <i>„Proč?“</i> (Почему?) — пусть объяснит своими словами. Повторите группу: <i>zvířátka, ovoce, hračky</i>.'},
+  {id:'listen', pic:'👂', x:42, y:63, rounds:3, intro:T('Teď je kouzelný les. Projde jen ten, kdo dobře poslouchá. Poslouchej a udělej, co říkám!', 'Это волшебный лес. Пройдёт только тот, кто хорошо слушает. Слушай и делай, что я говорю!'),
+   hint:'Задания в реальной жизни: она слушает и делает. Нажмите <b>Hotovo</b>, когда сделает. Хвалите именно за то, что <i>услышала</i>: <i>„Ty jsi ale dobře poslouchala!“</i>'},
+  {id:'paint', pic:'🖍️', x:63, y:80, rounds:1, intro:T('Dino našel velké bílé vajíčko. Vybarvíme ho?', 'Дино нашёл большое белое яйцо. Раскрасим его?'),
+   hint:'Пусть выбирает цвет сама и называет его по-чешски: <i>„Jakou barvu chceš?“</i> (Какой цвет хочешь?)'},
+  {id:'seq', pic:'🌉', x:84, y:60, rounds:3, intro:T('Na mostě je kouzelná řada. Co bude dál?', 'На мосту волшебный ряд. Что будет дальше?'),
+   hint:'Проговаривайте ряд ритмично и хлопайте: <i>palma — kost — palma — kost…</i>'}
+];
+/* Krátká cesta pro začátek: které zastávky, kde na mapě, max. 2 kola. Později přidáme další. */
+const ROUTE = [['count', 28, 72], ['color', 13, 46], ['trace', 33, 24], ['share', 57, 40], ['listen', 73, 66]];
+const STOPS = ROUTE.map(([id, x, y]) => { const s = ALL_STOPS.find(z => z.id === id); return {...s, x, y, rounds: Math.min(2, s.rounds)}; });
+const posOf = s => s === 0 ? START : STOPS[s - 1];
+
+$('#heroArt').innerHTML = DINO();
+let G = null;
+function setStars() { $('#stars').textContent = '⭐ ' + stars; }
+setStars();
+
+/* ---------- mapa ---------- */
+function map(fresh) {
+  G = null;
+  $('#home').classList.add('hide');
+  $('#again').classList.toggle('hide', !voiceOn);
+  const pts = [START, ...STOPS, GOAL];
+  const here = posOf(Math.min(step, STOPS.length));
+  const atGoal = step >= STOPS.length;
+  view.innerHTML = `${!synth ? '<div class="notice">Этот браузер не умеет говорить. Откройте страницу в Safari или Chrome.</div>' : !voice ? `<div class="notice"><b>Нет чешского голоса</b> — задания не прозвучат, но текст будет. Как добавить голос — см. ниже под картой.</div>` : ''}
+    <div class="map" id="map">
+      ${SCENERY(pts)}
+      ${STOPS.map((s, i) => `<button class="st ${i < step ? 'done' : i === step ? 'cur' : 'lock'}" data-i="${i}" style="left:${s.x}%;top:${s.y}%">${s.pic}</button>`).join('')}
+      <button class="goal ${atGoal ? 'cur' : ''}" id="goal" style="left:${GOAL.x}%;top:${GOAL.y + 6}%" aria-label="maminka">${MOM()}</button>
+      <div class="dino" id="dino" style="left:${here.x}%;top:${here.y}%"><span class="dh can" id="dh"><span class="di">${DINO(step === 0)}</span></span></div>
+      <span class="hand" id="hand" style="left:${here.x + 3}%;top:${here.y - 2}%">👆</span>
+    </div>
+    <div class="hint"><b>Папе:</b> играйте вместе, одна прогулка по карте — минут 10. Она <b>перетаскивает Дино пальцем</b> к мигающему кружку — там задание. Внизу всегда видно, что сказано, по-чешски и по-русски. ${voiceOn ? 'Кнопка 🔊 повторяет.' : 'Голос выключен — читайте ребёнку фразы из белой плашки внизу.'}</div>
+    <details class="tip"><summary>Голос звучит как робот? Как сделать живее</summary>
+      На устройстве нужно скачать улучшенный чешский голос, страница сама выберет лучший.<br>
+      <b>iPad / iPhone:</b> Настройки → Универсальный доступ → Устное содержимое → Голоса → Čeština → <b>Zuzana (улучшенный)</b> или <b>Premium</b> → скачать. Потом закройте и заново откройте страницу.<br>
+      <b>Android:</b> Настройки → Синтез речи → Google → Установить голосовые данные → Čeština (выбрать голос «высокое качество»).<br>
+      Сейчас используется: <b>${voice ? esc(voice.name) : 'нет чешского голоса'}</b>${basicVoice() ? ' — это базовый голос, улучшенный звучит заметно живее.' : ''}
+    </details>`;
+
+  const target = () => atGoal ? $('#goal') : view.querySelector('.st.cur');
+  const dh = $('#dh');
+  draggable(dh, (x, y, tap) => {
+    if (G) return false;
+    if (tap) { say(T('Chyť Dina prstem a táhni ho ke kolečku, které bliká.', 'Возьми Дино пальчиком и тащи к мигающему кружку.')); return false; }
+    if (!inside(x, y, target(), 30)) { say(T('Ještě kousek! Táhni Dina až ke kolečku, které bliká.', 'Ещё чуть-чуть! Тащи Дино до мигающего кружка.')); return false; }
+    const to = atGoal ? GOAL : STOPS[step];
+    const d = $('#dino');
+    dh.style.transform = ''; dh.classList.remove('can');
+    d.style.left = to.x + '%'; d.style.top = to.y + '%';
+    $('#hand').remove();
+    arrive();
+    return true;
+  }, () => { const h = $('#hand'); if (h) h.style.opacity = 0; });
+
+  function arrive() {
+    if (atGoal) { G = {busy: true}; say(T('Hurá! Dino je doma!', 'Ура! Дино дома!'), finale); return; }
+    const s = STOPS[step];
+    G = {busy: true};
+    ask(s.intro, () => startGame(step));
+  }
+
+  view.querySelectorAll('.st').forEach(b => b.onclick = () => {
+    if (G) return;
+    const i = +b.dataset.i;
+    if (i < step) say(J(T('Tady už jsme byli.', 'Здесь мы уже были.'), praise()));
+    else if (i > step) say(T('Sem ještě ne. Nejdřív tam, kde to bliká.', 'Сюда пока нельзя. Сначала туда, где мигает.'));
+    else say(T('Přetáhni sem Dina prstem!', 'Перетащи сюда Дино пальчиком!'));
+  });
+  $('#goal').onclick = () => {
+    if (G) return;
+    if (atGoal) say(T('Přetáhni Dina domů k mamince!', 'Перетащи Дино домой к маме!'));
+    else say(T('Tam bydlí maminka. Ještě musíme projít pár zastávek.', 'Там живёт мама. Нужно пройти ещё несколько остановок.'));
+  };
+
+  let msg;
+  if (atGoal) msg = T('Dino je skoro doma! Přetáhni ho k mamince na sopku.', 'Дино почти дома! Перетащи его к маме на вулкан.');
+  else if (step === 0) msg = T('Dino chce domů k mamince. Přetáhni Dina prstem ke kolečku, které bliká.', 'Дино хочет домой к маме. Перетащи Дино пальчиком к мигающему кружку.');
+  else msg = fresh ? any([T('Hurá, jdeme dál! Přetáhni Dina k dalšímu kolečku.', 'Ура, идём дальше! Перетащи Дино к следующему кружку.'), T('Hop, hop! Kam půjdeme teď?', 'Хоп-хоп! Куда пойдём теперь?')])
+    : T('Kam půjdeme teď? Přetáhni Dina ke kolečku, které bliká.', 'Куда пойдём теперь? Перетащи Дино к мигающему кружку.');
+  ask(msg);
+}
+
+/* ---------- hra na zastávce ---------- */
+function shell(inner, prompt) {
+  const g = G.stop;
+  const dots = g.rounds > 1 ? Array.from({length: g.rounds}, (_, i) => `<span class="${i < G.round ? 'on' : ''}"></span>`).join('') : '';
+  view.innerHTML = `<div class="prompt">${esc(prompt.c)}</div><div class="board">${inner}</div>
+    <div class="progress">${dots}</div><div class="hint"><b>Папе:</b> ${g.hint}</div>`;
+}
+function good(el, before) {
+  G.busy = true;
+  if (el) { el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); }
+  say(J(before, praise()), () => { G.round++; nextRound(); });
+}
+function bad(el, before) {
+  if (el) { el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); }
+  say(J(before, oops()));
+}
+function startGame(i) {
+  G = {stop: STOPS[i], idx: i, round: 0, busy: false, prev: null};
+  $('#home').classList.remove('hide');
+  $('#again').classList.toggle('hide', !voiceOn);
+  nextRound();
+}
+function nextRound() {
+  G.busy = false;
+  if (G.round >= G.stop.rounds) return stopDone();
+  ROUND[G.stop.id]();
+}
+function stopDone() {
+  stars++; step++;
+  store.set('stars', stars); store.set('step2', step); setStars();
+  map(true);
+}
+
+const ROUND = {
+  count() {
+    const [lo, hi] = [[2, 5], [4, 7], [6, 10]][G.round];
+    let n; do n = lo + rnd(hi - lo + 1); while (n === G.prev); G.prev = n;
+    const ch = new Set([n]); while (ch.size < 4) { const k = Math.max(1, Math.min(10, n + rnd(7) - 3)); ch.add(k); }
+    const choices = [...ch].sort((a, b) => a - b);
+    const it = any(COUNT_ITEMS);
+    let tapped = 0;
+    const p = T(`Kolik je tu ${it.g}?`, `Сколько здесь ${it.r}?`);
+    shell(`<div class="items">${Array.from({length: n}, () => `<button class="obj${n > 6 ? ' sm' : ''}">${it.e}</button>`).join('')}</div>
+      <div class="answers">${choices.map(k => `<button class="num" data-k="${k}">${k}${k <= 5 ? `<i>${'●'.repeat(k)}</i>` : ''}</button>`).join('')}</div>`, p);
+    ask(J(p, G.round === 0 && T('Ťukej na ně a počítej se mnou.', 'Нажимай на них и считай со мной.')));
+    view.querySelectorAll('.obj').forEach(o => o.onclick = () => {
+      if (G.busy || o.classList.contains('done')) return;
+      tapped++; o.dataset.n = tapped; o.classList.add('done'); say(T(NUMS[tapped - 1], RNUMS[tapped - 1]));
+    });
+    view.querySelectorAll('.num').forEach(b => b.onclick = () => {
+      if (G.busy) return;
+      if (+b.dataset.k === n) good(b, T(NUMS.slice(0, n).join(', ') + '!', RNUMS.slice(0, n).join(', ') + '!'));
+      else bad(b);
+    });
+  },
+  color() {
+    const set = pick(COLORS, [3, 4, 6][G.round]);
+    let target; do target = any(set); while (target.n === G.prev); G.prev = target.n;
+    const p = T(`Dej do hnízda ${target.n} vajíčko.`, `Положи в гнёздышко ${target.r} яичко.`);
+    shell(`<div class="items">${set.map((c, i) => `<button class="egg" style="--c:${c.c}" data-i="${i}" aria-label="${c.n}"></button>`).join('')}</div>
+      <div class="nest" id="nest"></div><div class="nestlabel">hnízdo · гнездо</div>`, p);
+    ask(J(p, G.round === 0 && T('Chyť ho prstem a přetáhni.', 'Возьми его пальчиком и перетащи.')));
+    const nest = $('#nest');
+    view.querySelectorAll('.egg').forEach(b => draggable(b, (x, y, tap) => {
+      const c = set[+b.dataset.i];
+      if (tap) { say(T(`To je ${c.n}. Přetáhni ho do hnízda.`, `Это ${c.r}. Перетащи его в гнездо.`)); return false; }
+      if (!inside(x, y, nest)) return false;
+      if (c !== target) { bad(b, T(`To je ${c.n}. Hledáme ${target.n}.`, `Это ${c.r}. Мы ищем ${target.r}.`)); return false; }
+      b.style.transform = ''; nest.appendChild(b);
+      good(nest, T(`Ano! To je ${c.n}.`, `Да! Это ${c.r}.`));
+      return true;
+    }));
+  },
+  trace() {
+    const d = PATHS[G.round % PATHS.length];
+    const p = T('Proveď Dina po cestičce k vajíčku.', 'Проведи Дино по дорожке к яичку.');
+    shell(`<svg class="trace" id="tr" viewBox="0 0 300 150">
+        <path d="${d}" fill="none" stroke="#d9c79c" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="${d}" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/>
+        <path id="done" d="${d}" fill="none" stroke="#2e9e63" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+        <path id="ref" d="${d}" fill="none" stroke="none"/>
+        <text id="eggT" font-size="34" text-anchor="middle" dominant-baseline="central">🥚</text>
+        <g id="dinoT"><svg x="-26" y="-36" width="52" height="44" viewBox="0 0 120 100">${DINO().replace(/^<svg[^>]*>|<\/svg>$/g, '')}</svg></g>
+      </svg>`, p);
+    ask(J(p, G.round === 0 && T('Polož prst na Dina a pomalu táhni.', 'Поставь пальчик на Дино и медленно веди.')));
+    const svg = $('#tr'), ref = $('#ref'), done = $('#done');
+    const L = ref.getTotalLength(), N = 30;
+    const P = Array.from({length: N + 1}, (_, i) => ref.getPointAtLength(L * i / N));
+    const end = P[N];
+    $('#eggT').setAttribute('x', end.x); $('#eggT').setAttribute('y', end.y - 4);
+    let idx = 0, drawing = false, cheered = false;
+    const put = () => {
+      $('#dinoT').setAttribute('transform', `translate(${P[idx].x} ${P[idx].y})`);
+      done.setAttribute('stroke-dasharray', `${L * idx / N} ${L}`);
+    };
+    put();
+    const toSvg = e => { const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; return pt.matrixTransform(svg.getScreenCTM().inverse()); };
+    const track = e => {
+      if (!drawing || G.busy) return;
+      const q = toSvg(e);
+      while (idx < N && Math.hypot(q.x - P[idx + 1].x, q.y - P[idx + 1].y) < 30) idx++;
+      put();
+      if (idx >= N / 2 && !cheered) { cheered = true; say(T('Jen tak dál!', 'Так держать!')); }
+      if (idx >= N) { drawing = false; good(null, T('Dino došel k vajíčku!', 'Дино дошёл до яичка!')); }
+    };
+    svg.addEventListener('pointerdown', e => {
+      e.preventDefault();
+      const q = toSvg(e);
+      if (Math.hypot(q.x - P[idx].x, q.y - P[idx].y) > 40) { say(T('Začni u Dina.', 'Начни с Дино.')); return; }
+      drawing = true; try { svg.setPointerCapture(e.pointerId); } catch (_) {}
+    });
+    svg.addEventListener('pointermove', track);
+    const stop = () => { if (drawing && idx < N) say(T('Pokračuj od Dina.', 'Продолжай от Дино.')); drawing = false; };
+    svg.addEventListener('pointerup', stop); svg.addEventListener('pointercancel', stop);
+  },
+  share() {
+    const n = [4, 6, 10][G.round] || 4;
+    const it = any(SHARE_ITEMS);
+    let mine = n, his = 0;
+    const p = T(`Rex nemá ${it.z}. Rozdělíš se s ním?`, `У Рекса нет ${it.r}. Поделишься с ним?`);
+    shell(`<div class="share"><div class="side" id="mineSide"><div class="who" style="width:min(70%,150px);margin:0 auto">${DINO()}</div><div class="items" id="mine"></div></div>
+      <div class="side" id="hisSide"><div class="who" id="rex" style="width:min(60%,130px);margin:0 auto">${REX(true)}</div><span id="face" class="hide"></span><div class="items" id="his"></div></div></div>`, p);
+    ask(J(p, G.round === 0 ? T('Přetáhni jeden Rexovi.', 'Перетащи одну Рексу.') : T('Ať mají oba stejně.', 'Чтобы у обоих было поровну.')));
+    const moved = toHim => {
+      if (toHim) { mine--; his++; } else { mine++; his--; }
+      draw();
+      if (mine === his) good($('#rex'), T('Teď mají oba stejně! Rex říká: děkuju! Dělit se je hezké.', 'Теперь у обоих поровну! Рекс говорит: спасибо! Делиться — это здорово.'));
+      else if (his > mine) say(T('Ajaj, teď má Rex víc než Dino. Vezmi jeden zpátky.', 'Ой, теперь у Рекса больше, чем у Дино. Забери одну обратно.'));
+      else say(any([T('Na!', 'На!'), T('Tady máš, Rexi!', 'Держи, Рекс!'), T('Ještě?', 'Ещё?')]));
+    };
+    const draw = () => {
+      $('#mine').innerHTML = Array.from({length: mine}, () => `<span class="obj" data-s="m">${it.e}</span>`).join('');
+      $('#his').innerHTML = Array.from({length: his}, () => `<span class="obj" data-s="h">${it.e}</span>`).join('');
+      $('#rex').innerHTML = REX(his === 0);
+      view.querySelectorAll('.share .obj').forEach(o => {
+        const fromMe = o.dataset.s === 'm';
+        draggable(o, (x, y, tap) => {
+          if (G.busy) return false;
+          if (tap || inside(x, y, fromMe ? $('#hisSide') : $('#mineSide'), 0)) { moved(fromMe); return true; }
+          return false;
+        });
+      });
+    };
+    draw();
+  },
+  memo() {
+    const pairs = G.round === 0 ? 4 : 6;
+    const chosen = pick(MEM, pairs);
+    const deck = shuffle(chosen.concat(chosen));
+    const p = T('Najdi dva stejné obrázky.', 'Найди две одинаковые картинки.');
+    shell(`<div class="cards" style="--cols:4">${deck.map((c, i) => `<button class="card" data-i="${i}" aria-label="kartička">${c.e}</button>`).join('')}</div>`, p);
+    ask(p);
+    let first = null, lock = false, found = 0;
+    view.querySelectorAll('.card').forEach(el => el.onclick = () => {
+      if (G.busy || lock || el.classList.contains('open')) return;
+      const c = deck[+el.dataset.i];
+      el.classList.add('open');
+      if (!first) { first = {el, c}; say(T(c.n, c.r)); return; }
+      if (first.c === c) {
+        first.el.classList.add('matched'); el.classList.add('matched');
+        found++; first = null;
+        const pair = T(`${cap(c.n)} a ${c.n}!`, `${cap(c.r)} и ${c.r}!`);
+        if (found === pairs) good(null, J(pair, T('Máš všechno!', 'Ты нашла все!')));
+        else say(J(pair, praise()));
+      } else {
+        lock = true;
+        const f = first; first = null;
+        say(T(`${cap(c.n)}. To není stejné.`, `${cap(c.r)}. Не одинаковые.`));
+        setTimeout(() => { f.el.classList.remove('open'); el.classList.remove('open'); lock = false; }, 1600);
+      }
+    });
+  },
+  odd() {
+    let main, other;
+    do [main, other] = pick(CATS, 2); while (main === G.prev);
+    G.prev = main;
+    const set = shuffle(pick(main.items, G.round === 2 ? 4 : 3).map(x => ({...x, cat: main})).concat({...any(other.items), cat: other, odd: true}));
+    const p = T('Co sem nepatří?', 'Что здесь лишнее?');
+    shell(`<div class="items">${set.map((x, i) => `<button class="obj" data-i="${i}">${x.e}<span class="label">${esc(x.n)}</span></button>`).join('')}</div>`, p);
+    ask(J(p, G.round === 0 && T('Jeden obrázek je jiný než ostatní.', 'Одна картинка не такая, как остальные.')));
+    view.querySelectorAll('.obj').forEach(b => b.onclick = () => {
+      if (G.busy) return;
+      const x = set[+b.dataset.i];
+      if (x.odd) good(b, T(`Ano! ${cap(x.n)}! Sem nepatří. Je to ${x.cat.one}.`, `Да! ${cap(x.r)}! Здесь лишнее. Это ${x.cat.r}.`));
+      else bad(b, T(`${cap(x.n)}! Sem patří. Je to ${x.cat.one}.`, `${cap(x.r)}! Подходит. Это ${x.cat.r}.`));
+    });
+  },
+  listen() {
+    if (!G.used) G.used = shuffle(ACTIONS);
+    let a = G.used[G.round], p = a.t(PARENTS[par]);
+    if (G.round === 2) { // dvojitý úkol
+      const [x, y] = pick(ACTIONS.slice(0, 6), 2), px = x.t(), py = y.t();
+      const low = s => s.charAt(0).toLowerCase() + s.slice(1);
+      a = {e: x.e + y.e}; p = T(px.c + ' Potom… ' + low(py.c), px.r + ' Потом… ' + low(py.r));
+    }
+    shell(`<div class="items"><div class="obj" style="font-size:clamp(90px,18vw,150px)">${a.e}</div></div>
+      <div class="answers"><button class="btn ok" id="ok">✔ Hotovo</button></div>
+      <p style="text-align:center;color:var(--mute);font-size:15px;margin:10px 0 0">Папе: нажмите, когда она это сделала</p>`, p);
+    ask(J(G.round === 0 && T('Poslouchej pozorně!', 'Слушай внимательно!'), p));
+    $('#ok').onclick = () => { if (!G.busy) good($('#ok'), any([T('Dobře jsi poslouchala!', 'Ты хорошо слушала!'), T('Slyšela jsi to napoprvé!', 'Ты услышала с первого раза!'), T('Ty umíš krásně poslouchat!', 'Ты умеешь отлично слушать!')])); };
+  },
+  paint() {
+    const pal = COLORS.slice(0, 6);
+    let col = pal[0], strokes = 0;
+    const p = T('Vybarvi Dinovi vajíčko, jak chceš!', 'Раскрась Дино яичко, как хочешь!');
+    shell(`<div class="paint"><div class="canvasbox"><canvas id="cv"></canvas>
+        <svg viewBox="0 0 200 240"><path d="${EGG}" fill="none" stroke="#1d2b24" stroke-width="5"/></svg></div>
+        <div class="pal">${pal.map((c, i) => `<button data-i="${i}" style="--c:${c.c}" aria-label="${c.f}" class="${i ? '' : 'on'}"></button>`).join('')}</div></div>
+      <div class="answers"><button class="btn ok" id="ok" disabled>✔ Hotovo</button></div>`, p);
+    ask(J(p, T('Vyber si barvu a maluj prstem.', 'Выбери цвет и рисуй пальчиком.')));
+    const cv = $('#cv'), box = cv.parentElement;
+    const W = box.clientWidth, H = box.clientHeight, dpr = window.devicePixelRatio || 1;
+    cv.width = W * dpr; cv.height = H * dpr;
+    const ctx = cv.getContext('2d');
+    ctx.setTransform(dpr * W / 200, 0, 0, dpr * H / 240, 0, 0);
+    ctx.fillStyle = '#fff'; ctx.fill(new Path2D(EGG));
+    ctx.clip(new Path2D(EGG));
+    ctx.lineCap = ctx.lineJoin = 'round'; ctx.lineWidth = 18;
+    const loc = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * 200 / r.width, (e.clientY - r.top) * 240 / r.height]; };
+    let last = null;
+    cv.addEventListener('pointerdown', e => { e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch (_) {} last = loc(e); ctx.strokeStyle = col.c; ctx.beginPath(); ctx.moveTo(...last); ctx.lineTo(last[0] + .1, last[1]); ctx.stroke(); });
+    cv.addEventListener('pointermove', e => { if (!last) return; const q = loc(e); ctx.beginPath(); ctx.moveTo(...last); ctx.lineTo(...q); ctx.stroke(); last = q; });
+    const up = () => {
+      if (!last) return; last = null; strokes++;
+      if (strokes === 6) { $('#ok').disabled = false; say(T('To je krása! Až budeš hotová, ťukni na Hotovo.', 'Красота! Когда закончишь, нажми «Готово».')); }
+    };
+    cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+    view.querySelectorAll('.pal button').forEach(b => b.onclick = () => {
+      col = pal[+b.dataset.i];
+      view.querySelectorAll('.pal button').forEach(x => x.classList.toggle('on', x === b));
+      say(T(col.f + '!', col.rf + '!'));
+    });
+    $('#ok').onclick = () => { if (!G.busy) good(cv, T('To je ale krásné vajíčko!', 'Какое красивое яичко!')); };
+  },
+  seq() {
+    const type = G.round === 0 ? 'AB' : G.round === 1 ? any(['AAB', 'ABB']) : 'ABC';
+    const letters = [...new Set(type)];
+    const objs = pick(MEM, letters.length);
+    const m = Object.fromEntries(letters.map((l, i) => [l, objs[i]]));
+    const full = Array.from({length: 6}, (_, i) => m[type[i % type.length]]);
+    const shown = full.slice(0, 5), answer = full[5];
+    const others = shuffle(objs.filter(o => o !== answer)).concat(shuffle(MEM.filter(o => !objs.includes(o))));
+    const opts = shuffle([answer, ...others.slice(0, 2)]);
+    const p = T('Co bude dál?', 'Что будет дальше?');
+    shell(`<div class="seq">${shown.map(o => `<span>${o.e}</span>`).join('')}<span class="q" id="q">?</span></div>
+      <div class="answers">${opts.map((o, i) => `<button class="obj" data-i="${i}">${o.e}<span class="label">${esc(o.n)}</span></button>`).join('')}</div>`, p);
+    ask(J(p, G.round === 0 && T('Ťukni na obrázek, který přijde potom.', 'Нажми на картинку, которая будет следующей.')));
+    view.querySelectorAll('.answers .obj').forEach(b => b.onclick = () => {
+      if (G.busy) return;
+      const o = opts[+b.dataset.i];
+      if (o === answer) {
+        const q = $('#q'); q.textContent = o.e; q.style.border = '0';
+        good(b, T(full.map(x => x.n).join(', ') + '!', full.map(x => x.r).join(', ') + '!'));
+      } else bad(b, T(`${cap(o.n)}.`, `${cap(o.r)}.`));
+    });
+  }
+};
+
+/* ---------- finále ---------- */
+function finale() {
+  G = {final: true};
+  trips++; store.set('trips', trips);
+  $('#home').classList.add('hide');
+  $('#again').classList.add('hide');
+  const conf = Array.from({length: 18}, (_, i) => `<span class="conf" style="left:${rnd(96)}%;animation-duration:${3 + Math.random() * 3}s;animation-delay:${Math.random() * 3}s">${['⭐','🎉','🥚','🌟','🎈','💚'][i % 6]}</span>`).join('');
+  view.innerHTML = `<section class="win">${conf}
+    <div class="big" style="display:flex;justify-content:center;align-items:flex-end;gap:4px"><div style="width:min(44vw,260px)">${MOM()}</div><div style="width:min(24vw,140px)">${DINO()}</div></div>
+    <h2>Dino je doma!</h2>
+    <p>Maminka děkuje za pomoc. Dostáváš velkou hvězdu! 🌟</p>
+    <div class="row"><button class="btn big" id="newtrip">Nová cesta ↻</button></div>
+    <div class="hint"><b>Папе:</b> путь пройден (всего прогулок: ${trips}). Самое время для обещанной награды — мультик или наклейка 🙂 Спросите по-чешски: <i>„Co tě nejvíc bavilo?“</i> (Что больше всего понравилось?)</div></section>`;
+  say(J(T('Hurá! Dino je doma u maminky! Maminka říká: děkuju, že jsi mu pomohla!', 'Ура! Дино дома у мамы! Мама говорит: спасибо, что ты ему помогла!'), praise(), T('Dostáváš velkou hvězdu!', 'Ты получаешь большую звезду!')));
+  $('#newtrip').onclick = () => { step = 0; store.set('step2', 0); story(); };
+}
+
+addEventListener('pointerdown', unlock, {once: true, capture: true});
+$('#go').onclick = () => {
+  unlock();
+  pickVoice();
+  step === 0 ? story() : map();
+  setTimeout(() => { pickVoice(); }, 1000);
+};
+$('#home').onclick = () => { if (synth) synth.cancel(); map(); };
+$('#again').onclick = () => { if (lastPrompt) say(lastPrompt); };
+
+}
+</script>
+</body>
+</html>
