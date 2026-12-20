@@ -15,7 +15,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#1b4a2c;--card:#fff8ec;--ink:#1d2b24;--mute:#5d6b63;--red:#e85d3a;--gold:#f6c445;--green:#2e9e63;--grass:#7fbf5a}
-*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+input{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 body{margin:0;min-height:100vh;background:var(--bg);color:#fff;font:18px/1.4 'Baloo 2',system-ui,sans-serif;overflow-x:clip;user-select:none;-webkit-user-select:none;touch-action:manipulation;padding-bottom:130px}
 header{display:flex;align-items:center;gap:10px;padding:12px 16px;max-width:1100px;margin:0 auto}
 h1{font-size:30px;margin:0;flex:1;line-height:1.05;font-weight:800}
@@ -42,11 +43,12 @@ main{max-width:1100px;margin:0 auto;padding:4px 16px 20px}
 #cap .c{display:block;font-size:clamp(19px,3vw,25px);font-weight:800}
 #cap .r{display:block;font-size:16px;color:var(--mute);margin-top:2px}
 #cap:empty{display:none}
+.capnext{display:block;margin:10px auto 2px;font:inherit;font-weight:800;font-size:26px;border:0;border-radius:18px;background:var(--red);color:#fff;min-height:60px;padding:4px 44px;cursor:pointer;box-shadow:0 5px 0 #a8432a}
 
 /* mapa */
 .map{position:relative;aspect-ratio:4/3;width:min(100%,calc((100vh - 230px) * 4 / 3));margin:0 auto;border-radius:30px;overflow:hidden;touch-action:none;
   background:radial-gradient(circle at 86% 18%,#f9a64a55,transparent 30%),radial-gradient(circle at 20% 80%,#9ed46f,transparent 45%),linear-gradient(#a8dc7a,var(--grass));box-shadow:0 8px 0 rgba(0,0,0,.3)}
-.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map > svg{position:absolute;inset:0;width:100%;height:100%}
 .deco{position:absolute;font-size:clamp(24px,4.5vw,44px);transform:translate(-50%,-50%);pointer-events:none}
 .st{position:absolute;transform:translate(-50%,-50%);width:clamp(56px,10vw,92px);aspect-ratio:1;border-radius:50%;border:5px solid #fff;background:#fff8ec;color:var(--ink);font-size:clamp(26px,5vw,46px);line-height:1;cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 0 rgba(0,0,0,.25);padding:0}
 .st.lock{filter:grayscale(1);opacity:.6}
@@ -127,7 +129,7 @@ svg.chr{display:block;width:100%;height:auto;overflow:visible}
 .storybar{display:flex;justify-content:center;gap:12px;margin-top:16px;flex-wrap:wrap}
 .skip{font:inherit;font-size:15px;background:none;border:0;color:#d9eadf;text-decoration:underline;min-height:44px;cursor:pointer}
 .scene{position:relative;aspect-ratio:400/240;width:100%;max-width:760px;margin:0 auto;border-radius:22px;overflow:hidden;touch-action:none}
-.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.scene > svg{position:absolute;inset:0;width:100%;height:100%}
 .scene .fg{z-index:2;pointer-events:none}
 .scene .wd{position:absolute;width:17%;transform:translate(-50%,-92%);z-index:3;line-height:0}
 .scene .wd.behind{z-index:1}
@@ -154,8 +156,8 @@ svg.chr{display:block;width:100%;height:auto;overflow:visible}
   <span class="stars" id="stars">⭐ 0</span>
   <button class="btn hide" id="again" aria-label="Zopakovat">🔊</button>
 </header>
-<main id="view">
-  <section class="hero">
+<main>
+  <section class="hero" id="start">
     <div class="art" id="heroArt"></div>
     <h2>Dino se ztratil!</h2>
     <p>Malý dinosaurus chce domů k mamince. Pomůžeš mu?</p>
@@ -164,6 +166,7 @@ svg.chr{display:block;width:100%;height:auto;overflow:visible}
     <div class="field"><span>Кто играет:</span><button class="pbtn" data-p="t">tatínek</button><button class="pbtn" data-p="m">maminka</button></div>
     <div class="field"><label for="nm">Как обращаться к дочке (по-чешски, необязательно):</label><input id="nm" placeholder="např. Aničko" autocomplete="off"></div>
   </section>
+  <div id="view"></div>
 </main>
 <div id="cap"></div>
 
@@ -296,8 +299,13 @@ async function say(ph, done) {
   show(ph);
   const my = ++seq;
   hush();
-  if (!voiceOn) { // čte rodič: jen titulek a čas na přečtení
-    setTimeout(() => { if (my === seq && done) done(); }, 1400 + ph.c.length * 65);
+  if (!voiceOn) { // čte rodič: titulek a tlačítko Dál, nic nespěchá
+    if (done) {
+      const b = document.createElement('button');
+      b.className = 'capnext'; b.textContent = 'Dál ▶';
+      b.onclick = () => { if (my !== seq) return; b.remove(); done(); };
+      $('#cap').appendChild(b);
+    }
     return;
   }
   let fired = false;
@@ -481,8 +489,8 @@ function story() {
       <div class="storybar"><button class="skip" id="skip">пропустить историю</button></div>`;
     const rd = $('#runDino'); if (rd) requestAnimationFrame(() => requestAnimationFrame(() => { rd.style.left = '52%'; }));
     ask(typeof sl.t === 'function' ? sl.t() : sl.t);
-    $('#next').onclick = () => { if (last) map(); else { i++; show(); } };
-    $('#skip').onclick = () => map();
+    $('#next').onclick = () => { store.set('seen', true); if (last) map(); else { i++; show(); } };
+    $('#skip').onclick = () => { store.set('seen', true); map(); };
   };
   show();
 }
@@ -539,6 +547,7 @@ function map(fresh) {
       <span class="hand" id="hand" style="left:${here.x + 3}%;top:${here.y - 2}%">👆</span>
     </div>
     <div class="hint"><b>Папе:</b> играйте вместе, одна прогулка по карте — минут 10. Она <b>перетаскивает Дино пальцем</b> к мигающему кружку — там задание. Внизу всегда видно, что сказано, по-чешски и по-русски. ${voiceOn ? 'Кнопка 🔊 повторяет.' : 'Голос выключен — читайте ребёнку фразы из белой плашки внизу.'}</div>
+    <div class="row" style="margin-top:12px"><button class="pbtn" onclick="openSettings()">⚙ Настройки (имя, голос, кто играет)</button></div>
     <details class="tip"><summary>Голос звучит как робот? Как сделать живее</summary>
       На устройстве нужно скачать улучшенный чешский голос, страница сама выберет лучший.<br>
       <b>iPad / iPhone:</b> Настройки → Универсальный доступ → Устное содержимое → Голоса → Čeština → <b>Zuzana (улучшенный)</b> или <b>Premium</b> → скачать. Потом закройте и заново откройте страницу.<br>
@@ -605,18 +614,20 @@ function bad(el, before) {
   if (el) { el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); }
   say(J(before, oops()));
 }
-function startGame(i) {
-  G = {stop: STOPS[i], idx: i, round: 0, busy: false, prev: null};
+function startGame(i, round = 0) {
+  G = {stop: STOPS[i], idx: i, round, busy: false, prev: null};
   $('#home').classList.remove('hide');
   $('#again').classList.toggle('hide', !voiceOn);
   nextRound();
 }
 function nextRound() {
   G.busy = false;
+  store.set('cur', {idx: G.idx, round: G.round});
   if (G.round >= G.stop.rounds) return stopDone();
   ROUND[G.stop.id]();
 }
 function stopDone() {
+  store.set('cur', null);
   stars++; step++;
   store.set('stars', stars); store.set('step2', step); setStars();
   map(true);
@@ -883,6 +894,7 @@ const ROUND = {
 function finale() {
   G = {final: true};
   trips++; store.set('trips', trips);
+  step = 0; store.set('step2', 0); store.set('cur', null); store.set('seen', true);
   $('#home').classList.add('hide');
   $('#again').classList.add('hide');
   const conf = Array.from({length: 18}, (_, i) => `<span class="conf" style="left:${rnd(96)}%;animation-duration:${3 + Math.random() * 3}s;animation-delay:${Math.random() * 3}s">${['⭐','🎉','🥚','🌟','🎈','💚'][i % 6]}</span>`).join('');
@@ -893,17 +905,22 @@ function finale() {
     <div class="row"><button class="btn big" id="newtrip">Nová cesta ↻</button></div>
     <div class="hint"><b>Папе:</b> путь пройден (всего прогулок: ${trips}). Самое время для обещанной награды — мультик или наклейка 🙂 Спросите по-чешски: <i>„Co tě nejvíc bavilo?“</i> (Что больше всего понравилось?)</div></section>`;
   say(J(T('Hurá! Dino je doma u maminky! Maminka říká: děkuju, že jsi mu pomohla!', 'Ура! Діно вдома у мами! Мама каже: дякую, що ти йому допомогла!'), praise(), T('Dostáváš velkou hvězdu!', 'Ти отримуєш велику зірку!')));
-  $('#newtrip').onclick = () => { step = 0; store.set('step2', 0); story(); };
+  $('#newtrip').onclick = () => { step = 0; store.set('step2', 0); store.set('cur', null); story(); };
 }
 
 addEventListener('pointerdown', unlock, {once: true, capture: true});
-$('#go').onclick = () => {
-  unlock();
-  pickVoice();
-  step === 0 ? story() : map();
-  setTimeout(() => { pickVoice(); }, 1000);
-};
-$('#home').onclick = () => { if (synth) synth.cancel(); map(); };
+for (const ev of ['contextmenu', 'selectstart', 'dragstart']) addEventListener(ev, e => { if (!e.target.closest || !e.target.closest('input')) e.preventDefault(); });
+function resume() { // pokračovat přesně tam, kde jsme skončili
+  $('#start').classList.add('hide');
+  const cur = store.get('cur', null);
+  if (cur && STOPS[cur.idx] && cur.idx === step) startGame(cur.idx, Math.min(cur.round, STOPS[cur.idx].rounds - 1));
+  else if (step === 0 && !store.get('seen', false)) story();
+  else map();
+}
+$('#go').onclick = () => { unlock(); pickVoice(); resume(); setTimeout(pickVoice, 1000); };
+$('#home').onclick = () => { if (synth) synth.cancel(); store.set('cur', null); map(); };
+window.openSettings = () => { G = null; hush(); view.innerHTML = ''; $('#start').classList.remove('hide'); $('#home').classList.add('hide'); $('#again').classList.add('hide'); $('#cap').innerHTML = ''; };
+if (step > 0 || store.get('cur', null) || store.get('seen', false)) resume();
 $('#again').onclick = () => { if (lastPrompt) say(lastPrompt); };
 
 }
