@@ -129,9 +129,24 @@ svg.chr{display:block;width:100%;height:auto;overflow:visible}
 .storybar{display:flex;justify-content:center;gap:12px;margin-top:16px;flex-wrap:wrap}
 .skip{font:inherit;font-size:15px;background:none;border:0;color:#d9eadf;text-decoration:underline;min-height:44px;cursor:pointer}
 .scene{position:relative;aspect-ratio:400/240;width:100%;max-width:760px;margin:0 auto;border-radius:22px;overflow:hidden;touch-action:none}
+.dress{display:flex;flex-direction:column;gap:14px;align-items:center}
+.dsc{max-width:560px}
+.dw{position:absolute;left:50%;bottom:4%;width:38%;transform:translateX(-50%);container-type:inline-size}
+.dw.cold{animation:shiver .25s infinite}.dw.hot::after{content:'💦';position:absolute;right:2%;top:-6%;font-size:18cqw;animation:hop 1s infinite}
+@keyframes shiver{25%{transform:translateX(calc(-50% - 2px))}75%{transform:translateX(calc(-50% + 2px))}}
+.worn{position:absolute;inset:0;pointer-events:none}
+.wi{position:absolute;font-size:24cqw;line-height:1;transform:translate(-50%,-50%);animation:pop .4s}
+.clothes .obj{font-size:clamp(48px,9vw,84px)}
+.pets{display:grid;grid-template-columns:1fr 1.4fr 1fr;align-items:center;gap:10px}
+.home{position:relative;background:#fff8e8;border-radius:24px;padding:10px 10px 6px;text-align:center;min-height:180px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;flex-wrap:wrap}
+.home svg{width:min(100%,150px)}.home b{display:block;width:100%;color:var(--ink);font-size:22px}
+.home .obj.in{font-size:clamp(30px,5vw,46px);padding:2px}
+.petlist .obj{font-size:clamp(52px,9vw,88px)}
+.grid5{display:grid;grid-template-columns:repeat(5,auto);justify-content:center;gap:4px 10px}
+.grid5 .obj:nth-child(5n){margin-right:18px}
 .scene > svg{position:absolute;inset:0;width:100%;height:100%}
 .scene .fg{z-index:2;pointer-events:none}
-.scene .wd{position:absolute;width:17%;transform:translate(-50%,-92%);z-index:3;line-height:0}
+.scene .wd{position:absolute;width:17%;transform:translate(-50%,-92%);z-index:3;line-height:0;transition:left .45s cubic-bezier(.3,1.2,.6,1),top .45s cubic-bezier(.3,1.2,.6,1)}
 .scene .wd.behind{z-index:1}
 /* finále */
 .win{position:relative;text-align:center;padding:10px 0;overflow:hidden;min-height:60vh}
@@ -144,12 +159,73 @@ svg.chr{display:block;width:100%;height:auto;overflow:visible}
 .shake{animation:shake .45s}
 .pop{animation:pop .5s}
 @keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+.fb{position:fixed;z-index:60;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;display:grid;place-items:center;font:900 64px/1 system-ui,sans-serif;color:#fff;pointer-events:none;animation:fbin 1.1s ease forwards;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.fb.ok{background:#3dbb5c}.fb.no{background:#e5484d}
+@keyframes fbin{0%{transform:scale(.2);opacity:0}18%{transform:scale(1.15);opacity:1}30%{transform:scale(1)}80%{opacity:1}100%{transform:scale(1) translateY(-30px);opacity:0}}
 @keyframes pop{40%{transform:scale(1.25)}}
 @media(max-width:600px){.paint{grid-template-columns:minmax(0,1fr)}.pal{flex-direction:row;justify-content:center;flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== knižní styl: džungle, dřevo, obrysy ===== */
+:root{--wood:radial-gradient(120% 70% at 30% 0%,rgba(255,255,255,.4),transparent 60%),repeating-linear-gradient(91deg,rgba(150,90,30,.07) 0 3px,transparent 3px 11px),repeating-linear-gradient(88deg,rgba(150,90,30,.05) 0 1px,transparent 1px 23px),linear-gradient(#ffe6b3,#f2c078);
+  --woodsh:inset 0 3px 0 rgba(255,255,255,.65),inset 0 -6px 0 rgba(170,100,40,.3),0 8px 0 #a86a2c,0 16px 24px rgba(40,20,0,.28);--brown:#6b3a12}
+body{background:#9fdcff}
+#bgart{position:fixed;inset:0;z-index:-1;pointer-events:none}
+#bgart svg{width:100%;height:100%;display:block}
+h1,.hero h2,.win h2{color:#ffb02e;-webkit-text-stroke:7px var(--brown);paint-order:stroke fill;text-shadow:0 5px 0 rgba(60,30,5,.35);letter-spacing:.5px}
+h1{font-size:34px}
+.prompt{color:#fff;-webkit-text-stroke:7px var(--brown);paint-order:stroke fill;text-shadow:0 4px 0 rgba(60,30,5,.3)}
+.board,.hero{background:var(--wood);box-shadow:var(--woodsh);color:var(--ink);border-radius:32px}
+.hero{padding:22px 18px 26px;max-width:760px;margin:10px auto}
+.hero p,.field{color:#6b4a2a}
+.pbtn{background:rgba(120,70,20,.12);color:#5a3a1a}.pbtn.on{background:#fff;color:var(--ink)}
+.stars{background:var(--wood);color:#6b3a12;box-shadow:0 4px 0 #a86a2c}
+.btn{background:var(--wood);color:#5a3210;box-shadow:0 5px 0 #a86a2c}
+.btn.big,.capnext{background:linear-gradient(#ffbe55,#ff8a1f);color:#fff;-webkit-text-stroke:5px #a4470c;paint-order:stroke fill;box-shadow:inset 0 3px 0 rgba(255,255,255,.5),0 6px 0 #b4520f,0 10px 16px rgba(0,0,0,.2)}
+.ok{background:linear-gradient(#6fdc7f,#2fae4e);box-shadow:inset 0 3px 0 rgba(255,255,255,.45),0 6px 0 #1f7a35}
+.num{background:linear-gradient(#ffeec7,#f3c47c);color:#5a3210;box-shadow:inset 0 3px 0 rgba(255,255,255,.7),0 6px 0 #b07436,0 9px 12px rgba(0,0,0,.15)}
+.hint{background:rgba(255,248,230,.93);color:#5a3a1a;box-shadow:0 4px 0 rgba(120,70,20,.25)}
+.hint b{color:#c0571b}
+.progress span{background:rgba(255,255,255,.7);box-shadow:0 0 0 2px var(--brown)}
+.progress span.on{background:#ffb02e}
+#cap{background:#fffaf0;box-shadow:0 6px 0 #c89a5e,0 12px 20px rgba(0,0,0,.2)}
+.map{border:10px solid #d39a55;box-shadow:inset 0 0 0 3px #f6d39a,0 8px 0 #9a5f26,0 16px 26px rgba(0,0,0,.3);background:linear-gradient(#b6e888,#86c95a 60%,#6fb848)}
+.st{background:linear-gradient(#fff1cc,#f2c27a);border-color:#fff7e3;box-shadow:0 5px 0 #a86a2c,0 8px 12px rgba(0,0,0,.2)}
+.st.done{background:linear-gradient(#ffe27a,#ffb52e)}
+.side,.home{background:rgba(255,250,236,.75);box-shadow:inset 0 2px 8px rgba(150,90,30,.18)}
+.story{border:10px solid #d39a55;background:linear-gradient(#7fcfff,#d6f1ff 57%,#9bd86e 57%,#62b443);box-shadow:inset 0 0 0 3px #f6d39a,0 8px 0 #9a5f26,0 16px 26px rgba(0,0,0,.3)}
+.skip{color:#fff;-webkit-text-stroke:3px var(--brown);paint-order:stroke fill}
+.win p{color:#fff;-webkit-text-stroke:5px var(--brown);paint-order:stroke fill}
+.win .hint{-webkit-text-stroke:0}
+.tip{background:rgba(255,248,230,.93);color:#5a3a1a;border-radius:16px;padding:8px 14px}
+.chr{overflow:visible}
 </style>
 </head>
 <body>
+<div id="bgart" aria-hidden="true"><svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice">
+<defs><linearGradient id="bgsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ec2f5"/><stop offset=".55" stop-color="#bfeaff"/><stop offset="1" stop-color="#e8f8ff"/></linearGradient></defs>
+<rect width="1600" height="1000" fill="url(#bgsky)"/>
+<circle cx="1330" cy="140" r="120" fill="#fff6c8" opacity=".5"/><circle cx="1330" cy="140" r="70" fill="#ffe68a"/>
+<g fill="#fff" opacity=".95"><ellipse cx="260" cy="170" rx="120" ry="38"/><ellipse cx="330" cy="140" rx="80" ry="45"/><ellipse cx="200" cy="150" rx="60" ry="32"/>
+<ellipse cx="980" cy="230" rx="140" ry="36"/><ellipse cx="1050" cy="200" rx="80" ry="42"/><ellipse cx="910" cy="212" rx="60" ry="30"/></g>
+<path d="M0 560 L180 400 L330 500 L520 330 L700 470 L860 380 L1050 500 L1250 360 L1420 470 L1600 400 V1000 H0Z" fill="#8bb8cf"/>
+<path d="M0 560 L180 400 L330 500 L520 330 L700 470 L860 380 L1050 500 L1250 360 L1420 470 L1600 400" fill="none" stroke="#6f9db6" stroke-width="5"/>
+<path d="M1120 560 L1230 330 L1300 330 L1420 560Z" fill="#a0715a" stroke="#6e4a37" stroke-width="6" stroke-linejoin="round"/><path d="M1230 330 L1300 330 L1288 360 Q1265 345 1245 360Z" fill="#ff7a3d"/>
+<g fill="#fff" opacity=".8"><circle cx="1268" cy="300" r="26"/><circle cx="1300" cy="262" r="20"/><circle cx="1330" cy="232" r="14"/></g>
+<path d="M0 640 Q250 540 520 610 T1050 590 T1600 560 V1000 H0Z" fill="#a6dc6c" stroke="#7fb64c" stroke-width="6"/>
+<path d="M0 760 Q300 660 640 730 T1240 700 T1600 690 V1000 H0Z" fill="#86c955" stroke="#5f9f3a" stroke-width="6"/>
+<path d="M0 870 Q400 800 800 850 T1600 830 V1000 H0Z" fill="#6cb544" stroke="#4c8f30" stroke-width="6"/>
+<g stroke="#5c3a1e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M70 1000 Q95 760 60 540" fill="none" stroke="#7a4d28" stroke-width="34"/><path d="M70 1000 Q95 760 60 540" fill="none" stroke="#9c6a3c" stroke-width="22" stroke-dasharray="4 26"/>
+<path d="M60 540 Q-40 500 -120 600 Q-30 540 60 540 Q20 440 -60 400 Q60 430 60 540 Q120 430 230 440 Q130 470 60 540 Q180 520 250 640 Q140 560 60 540Z" fill="#3fae5a" stroke="#1f6b37"/>
+<path d="M1540 1000 Q1505 780 1545 580" fill="none" stroke="#7a4d28" stroke-width="30"/><path d="M1540 1000 Q1505 780 1545 580" fill="none" stroke="#9c6a3c" stroke-width="19" stroke-dasharray="4 24"/>
+<path d="M1545 580 Q1440 560 1380 660 Q1460 590 1545 580 Q1500 480 1420 450 Q1540 470 1545 580 Q1610 480 1720 490 Q1620 510 1545 580Z" fill="#3fae5a" stroke="#1f6b37"/>
+</g>
+<g stroke="#1f6b37" stroke-width="4" fill="#4cbb60" stroke-linejoin="round">
+<path d="M0 1000 Q40 900 160 880 Q90 930 120 1000Z"/><path d="M60 1000 Q130 880 260 900 Q170 940 200 1000Z"/>
+<path d="M1600 1000 Q1560 890 1440 880 Q1510 930 1480 1000Z"/><path d="M1540 1000 Q1470 900 1350 910 Q1430 950 1400 1000Z"/></g>
+</svg></div>
+
 <header>
   <button class="btn hide" id="home" aria-label="Mapa">🗺️</button>
   <h1>Dinova cesta</h1>
@@ -355,21 +431,39 @@ function draggable(el, onDrop, onMove) {
     try { el.setPointerCapture(e.pointerId); } catch (_) {}
     const sx = e.clientX, sy = e.clientY;
     el.classList.add('dragging');
-    el.style.transition = '';
-    const move = ev => { el.style.transform = `translate(${ev.clientX - sx}px,${ev.clientY - sy}px) scale(1.15)`; onMove && onMove(ev.clientX, ev.clientY); };
+    el.style.transition = 'none';
+    el.style.scale = '1.12';
+    let raf = 0, lx = sx, ly = sy;
+    const move = ev => {
+      lx = ev.clientX; ly = ev.clientY;
+      if (!raf) raf = requestAnimationFrame(() => { raf = 0; el.style.translate = `${lx - sx}px ${ly - sy}px`; });
+      onMove && onMove(lx, ly);
+    };
     const up = ev => {
       el.removeEventListener('pointermove', move); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up);
+      if (raf) { cancelAnimationFrame(raf); raf = 0; }
       el.classList.remove('dragging');
+      try { el.releasePointerCapture(ev.pointerId); } catch (_) {}
       const ok = onDrop(ev.clientX, ev.clientY, Math.hypot(ev.clientX - sx, ev.clientY - sy) < 12);
-      if (!ok) { el.style.transition = 'transform .3s'; el.style.transform = ''; }
+      if (!ok) { el.style.transition = 'translate .35s cubic-bezier(.3,1.4,.6,1), scale .2s'; el.style.translate = ''; el.style.scale = ''; }
+      else if (el.style.translate) { el.style.transition = 'none'; el.style.translate = ''; el.style.scale = ''; requestAnimationFrame(() => { el.style.transition = ''; }); }
     };
     el.addEventListener('pointermove', move); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
   });
 }
 
 /* ---------- data ---------- */
-const NUMS = ['jedna', 'dva', 'tři', 'čtyři', 'pět', 'šest', 'sedm', 'osm', 'devět', 'deset'];
-const RNUMS = ['один', 'два', 'три', 'чотири', 'п’ять', 'шість', 'сім', 'вісім', 'дев’ять', 'десять'];
+const CLOTHES = {
+  zima: [{e:'🧥', n:'bunda', r:'куртка', slot:'body'}, {e:'🧣', n:'šála', r:'шарф', slot:'neck'}, {e:'🧤', n:'rukavice', r:'рукавиці', slot:'hand'}, {e:'🥾', n:'boty', r:'черевики', slot:'feet'}],
+  leto: [{e:'👕', n:'tričko', r:'футболка', slot:'body'}, {e:'🩳', n:'kraťasy', r:'шорти', slot:'legs'}, {e:'🕶️', n:'sluneční brýle', r:'сонячні окуляри', slot:'eyes'}, {e:'👒', n:'klobouk', r:'капелюх', slot:'head'}, {e:'🩴', n:'žabky', r:'шльопанці', slot:'feet'}]
+};
+const SLOT = {head:[80,-4], eyes:[84,14], neck:[70,36], body:[42,58], legs:[44,78], hand:[70,62], feet:[42,92]};
+const PETS = [{e:'🐱', k:'cat'}, {e:'🐈', k:'cat'}, {e:'🐈‍⬛', k:'cat'}, {e:'🐶', k:'dog'}, {e:'🐕', k:'dog'}, {e:'🐩', k:'dog'}];
+const BIG_ITEMS = [{e:'🐞', g:'beruněk', r:'сонечок'}, {e:'🥚', g:'vajíček', r:'яєць'}, {e:'⭐', g:'hvězdiček', r:'зірочок'}, {e:'🍓', g:'jahod', r:'полуниць'}, {e:'🐟', g:'rybiček', r:'рибок'}];
+const HOUSE = `<svg viewBox="0 0 100 90" aria-hidden="true"><path d="M8 40 L50 6 L92 40Z" fill="#c8553d"/><rect x="16" y="38" width="68" height="48" rx="4" fill="#e9a35b"/><path d="M38 86 V62 a12 12 0 0 1 24 0 V86Z" fill="#5a3a22"/><rect x="40" y="26" width="20" height="9" rx="3" fill="#fff6e0"/><text x="50" y="33.5" font-size="7" text-anchor="middle" fill="#5a3a22" font-weight="800">HAF</text></svg>`;
+const BASKET = `<svg viewBox="0 0 100 90" aria-hidden="true"><path d="M20 44 Q50 4 80 44" stroke="#a8733d" stroke-width="7" fill="none"/><path d="M8 44 H92 L82 86 H18Z" fill="#d99b5a"/><path d="M14 56 H86 M16 68 H84 M18 80 H82" stroke="#b57a3e" stroke-width="3"/><ellipse cx="50" cy="46" rx="40" ry="6" fill="#f3d2e0"/></svg>`;
+const NUMS = ['jedna', 'dva', 'tři', 'čtyři', 'pět', 'šest', 'sedm', 'osm', 'devět', 'deset', 'jedenáct', 'dvanáct', 'třináct', 'čtrnáct', 'patnáct', 'šestnáct', 'sedmnáct', 'osmnáct', 'devatenáct', 'dvacet'];
+const RNUMS = ['один', 'два', 'три', 'чотири', 'п’ять', 'шість', 'сім', 'вісім', 'дев’ять', 'десять', 'одинадцять', 'дванадцять', 'тринадцять', 'чотирнадцять', 'п’ятнадцять', 'шістнадцять', 'сімнадцять', 'вісімнадцять', 'дев’ятнадцять', 'двадцять'];
 const COUNT_ITEMS = [
   {e:'🥚', g:'vajíček', r:'яєць'}, {e:'🦴', g:'kostiček', r:'кісточок'}, {e:'🌴', g:'palem', r:'пальм'},
   {e:'🍃', g:'lístečků', r:'листочків'}, {e:'🐢', g:'želviček', r:'черепашок'}, {e:'🦋', g:'motýlků', r:'метеликів'}, {e:'🍄', g:'hříbků', r:'грибочків'}
@@ -424,43 +518,52 @@ const PATHS = [
 const EGG = 'M100 10 C150 10 190 110 190 150 C190 205 150 232 100 232 C50 232 10 205 10 150 C10 110 50 10 100 10Z';
 
 /* ---------- grafika ---------- */
-const DINO = (sad, c = '#5cc28a', d = '#3f9e6a', b = '#d4f5df') => `<svg class="chr" viewBox="0 0 120 100" aria-hidden="true">
-  <path d="M24 66 Q4 64 2 48 Q14 60 36 58Z" fill="${c}"/>
-  <rect x="30" y="72" width="12" height="22" rx="6" fill="${d}"/><rect x="58" y="72" width="12" height="22" rx="6" fill="${d}"/>
-  <ellipse cx="50" cy="64" rx="30" ry="20" fill="${c}"/><ellipse cx="52" cy="71" rx="19" ry="10" fill="${b}"/>
-  <path d="M64 52 Q78 38 82 18 L98 22 Q94 48 76 66Z" fill="${c}"/><ellipse cx="94" cy="20" rx="17" ry="13" fill="${c}"/>
-  <circle cx="40" cy="50" r="4" fill="${d}"/><circle cx="54" cy="47" r="3" fill="${d}"/><circle cx="29" cy="57" r="3" fill="${d}"/>
-  <circle cx="99" cy="16" r="4" fill="#1d2b24"/><circle cx="100.5" cy="14.5" r="1.4" fill="#fff"/>
-  <circle cx="103" cy="24" r="3.2" fill="#ff9fb0" opacity=".8"/>
-  ${sad ? '<path d="M98 29 Q103 25 108 29" stroke="#1d2b24" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M95 22 q-3 6 0 8 q3 -2 0 -8Z" fill="#6cc4ff"/>'
-        : '<path d="M98 26 Q103 31 108 25" stroke="#1d2b24" stroke-width="2" fill="none" stroke-linecap="round"/>'}
+const DINO = (sad, c = '#6fd08f', d = '#2b7449', b = '#e6f9ea', pl = '#ffb547') => {
+  const sil = `<path d="M24 66 Q4 64 2 48 Q14 60 36 58Z"/><rect x="30" y="72" width="12" height="22" rx="6"/><rect x="58" y="72" width="12" height="22" rx="6"/>
+    <ellipse cx="50" cy="64" rx="30" ry="20"/><path d="M64 52 Q78 38 82 18 L98 22 Q94 48 76 66Z"/><ellipse cx="94" cy="20" rx="17" ry="13"/>`;
+  return `<svg class="chr" viewBox="0 0 120 100" aria-hidden="true">
+  <path d="M29 53 L33 41 L40 50Z M40 48 L46 36 L52 46Z M52 46 L58 35 L63 46Z M63 49 L70 39 L73 51Z M75 44 L83 35 L81 47Z" fill="${pl}" stroke="${d}" stroke-width="2.4" stroke-linejoin="round"/>
+  <g fill="${d}" stroke="${d}" stroke-width="5" stroke-linejoin="round">${sil}</g><g fill="${c}">${sil}</g>
+  <path d="M32 88 h8 M60 88 h8" stroke="${d}" stroke-width="1.6" opacity=".5" stroke-linecap="round"/>
+  <ellipse cx="52" cy="72" rx="19" ry="9" fill="${b}"/>
+  <ellipse cx="40" cy="54" rx="13" ry="4.5" fill="#fff" opacity=".35" transform="rotate(-12 40 54)"/><ellipse cx="89" cy="12" rx="6" ry="3" fill="#fff" opacity=".45"/>
+  <circle cx="44" cy="58" r="3.5" fill="${d}" opacity=".3"/><circle cx="56" cy="54" r="2.6" fill="${d}" opacity=".3"/><circle cx="31" cy="61" r="2.6" fill="${d}" opacity=".3"/>
+  <circle cx="99" cy="17" r="6" fill="#fff" stroke="${d}" stroke-width="1.8"/><circle cx="100.6" cy="17.6" r="3.6" fill="#1d2b24"/><circle cx="102" cy="15.8" r="1.4" fill="#fff"/>
+  <circle cx="104" cy="25" r="3.2" fill="#ff8fa6" opacity=".75"/>
+  ${sad ? '<path d="M97 30 Q102 26 107 30" stroke="#1d2b24" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M94 23 q-3 6 0 8 q3 -2 0 -8Z" fill="#6cc4ff"/>'
+        : '<path d="M97 27 Q102 32.5 108 26" stroke="#1d2b24" stroke-width="2.2" fill="none" stroke-linecap="round"/>'}
 </svg>`;
-const MOM = () => DINO(false, '#7fb6e8', '#5a93cc', '#e1efff');
-const REX = sad => `<svg class="chr" viewBox="0 0 100 110" aria-hidden="true">
-  <path d="M60 82 Q94 90 98 70 Q88 82 62 70Z" fill="#ff9a4d"/>
-  <rect x="38" y="84" width="13" height="22" rx="6" fill="#e0782f"/><rect x="56" y="84" width="13" height="22" rx="6" fill="#e0782f"/>
-  <ellipse cx="53" cy="70" rx="22" ry="26" fill="#ff9a4d"/><ellipse cx="49" cy="77" rx="13" ry="16" fill="#ffe0c2"/>
-  <path d="M38 62 q-10 2 -11 9" stroke="#ff9a4d" stroke-width="6" fill="none" stroke-linecap="round"/>
-  <rect x="12" y="12" width="50" height="36" rx="17" fill="#ff9a4d"/>
-  <path d="M15 37 L50 37" stroke="#e0782f" stroke-width="2" stroke-linecap="round"/>
+};
+const MOM = () => DINO(false, '#8fc4f2', '#346da3', '#e6f2ff', '#ff9fc4');
+const REX = sad => {
+  const sil = `<path d="M60 82 Q94 90 98 70 Q88 82 62 70Z"/><rect x="38" y="84" width="13" height="22" rx="6"/><rect x="56" y="84" width="13" height="22" rx="6"/>
+    <ellipse cx="53" cy="70" rx="22" ry="26"/><rect x="12" y="12" width="50" height="36" rx="17"/>`;
+  return `<svg class="chr" viewBox="0 0 100 110" aria-hidden="true">
+  <g fill="#a84d14" stroke="#a84d14" stroke-width="5" stroke-linejoin="round">${sil}</g><g fill="#ff9a4d">${sil}</g>
+  <ellipse cx="49" cy="77" rx="13" ry="16" fill="#ffe0c2"/>
+  <path d="M38 62 q-10 2 -11 9" stroke="#a84d14" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M38 62 q-10 2 -11 9" stroke="#ff9a4d" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <ellipse cx="28" cy="18" rx="9" ry="3.5" fill="#fff" opacity=".4"/>
+  <path d="M15 37 L50 37" stroke="#a84d14" stroke-width="2" stroke-linecap="round"/>
   <path d="M21 37 l3 4 l3 -4Z M31 37 l3 4 l3 -4Z M41 37 l3 4 l3 -4Z" fill="#fff"/>
-  <circle cx="30" cy="24" r="4.2" fill="#1d2b24"/><circle cx="28.6" cy="22.6" r="1.4" fill="#fff"/>
+  <circle cx="30" cy="24" r="5.5" fill="#fff" stroke="#a84d14" stroke-width="1.6"/><circle cx="29.5" cy="24.5" r="3.3" fill="#1d2b24"/><circle cx="28.4" cy="23" r="1.2" fill="#fff"/>
   <circle cx="42" cy="30" r="3" fill="#ff7f8f" opacity=".7"/>
-  ${sad ? '<path d="M24 17 L34 20" stroke="#1d2b24" stroke-width="2" stroke-linecap="round"/><path d="M33 29 q-3 6 0 8 q3 -2 0 -8Z" fill="#6cc4ff"/>' : ''}
+  ${sad ? '<path d="M24 16 L35 19.5" stroke="#1d2b24" stroke-width="2.2" stroke-linecap="round"/><path d="M34 30 q-3 6 0 8 q3 -2 0 -8Z" fill="#6cc4ff"/>' : ''}
 </svg>`;
+};
 const FLY = (c = '#ffb3d1') => `<svg class="chr" viewBox="0 0 40 30" aria-hidden="true"><ellipse cx="12" cy="10" rx="10" ry="8" fill="${c}"/><ellipse cx="28" cy="10" rx="10" ry="8" fill="${c}"/><ellipse cx="13" cy="22" rx="7" ry="6" fill="#ffd36b"/><ellipse cx="27" cy="22" rx="7" ry="6" fill="#ffd36b"/><rect x="18.5" y="6" width="3" height="20" rx="1.5" fill="#1d2b24"/></svg>`;
-const PALM = (x, y, k = 1) => `<g transform="translate(${x} ${y}) scale(${k})"><path d="M0 0 Q5 -22 2 -42" stroke="#9a6b4f" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M2 -42 Q-14 -50 -28 -38 Q-12 -44 2 -42 Q-6 -60 -20 -62 Q-2 -56 2 -42 Q10 -60 26 -60 Q10 -52 2 -42 Q18 -48 30 -34 Q14 -42 2 -42Z" fill="#2f8f4e"/></g>`;
-const BUSH = (x, y, k = 1) => `<g transform="translate(${x} ${y}) scale(${k})"><circle cx="-10" cy="0" r="10" fill="#3f9b57"/><circle cx="10" cy="0" r="10" fill="#3f9b57"/><circle cx="0" cy="-7" r="12" fill="#4fae66"/><circle cx="5" cy="-10" r="2.5" fill="#ff8fb3"/><circle cx="-7" cy="-3" r="2" fill="#fff"/></g>`;
+const PALM = (x, y, k = 1) => `<g transform="translate(${x} ${y}) scale(${k})"><path d="M0 0 Q5 -22 2 -42" stroke="#5c3a1e" stroke-width="8.5" fill="none" stroke-linecap="round"/><path d="M0 0 Q5 -22 2 -42" stroke="#a8754a" stroke-width="5.5" fill="none" stroke-linecap="round"/><path d="M2 -42 Q-14 -50 -28 -38 Q-12 -44 2 -42 Q-6 -60 -20 -62 Q-2 -56 2 -42 Q10 -60 26 -60 Q10 -52 2 -42 Q18 -48 30 -34 Q14 -42 2 -42Z" fill="#3fae5a" stroke="#1f6b37" stroke-width="1.6" stroke-linejoin="round"/><circle cx="-1" cy="-41" r="2.6" fill="#8a5a2b"/><circle cx="4" cy="-40" r="2.6" fill="#8a5a2b"/></g>`;
+const BUSH = (x, y, k = 1) => `<g transform="translate(${x} ${y}) scale(${k})"><g fill="#1f6b37" stroke="#1f6b37" stroke-width="3"><circle cx="-10" cy="0" r="10"/><circle cx="10" cy="0" r="10"/><circle cx="0" cy="-7" r="12"/></g><circle cx="-10" cy="0" r="10" fill="#3f9b57"/><circle cx="10" cy="0" r="10" fill="#3f9b57"/><circle cx="0" cy="-7" r="12" fill="#52b86a"/><ellipse cx="-3" cy="-13" rx="5" ry="2.2" fill="#fff" opacity=".3"/><circle cx="5" cy="-10" r="2.5" fill="#ff8fb3"/><circle cx="-7" cy="-3" r="2" fill="#fff"/></g>`;
 const SCENERY = pts => {
   const line = pts.map(p => p.x * 4 + ',' + p.y * 3).join(' ');
   return `<svg viewBox="0 0 400 300" aria-hidden="true">
     <ellipse cx="70" cy="310" rx="170" ry="70" fill="#8fcf68"/><ellipse cx="330" cy="320" rx="180" ry="80" fill="#8fcf68"/><ellipse cx="200" cy="-20" rx="220" ry="60" fill="#b4e38a"/>
-    <ellipse cx="285" cy="150" rx="38" ry="15" fill="#6cc4e8"/><ellipse cx="276" cy="146" rx="14" ry="4" fill="#bfe9f7"/>
-    <path d="M302 92 L334 28 L366 28 L398 92Z" fill="#9a6b4f"/><path d="M334 28 L366 28 L358 44 Q350 38 342 44Z" fill="#ff7a3d"/>
+    <ellipse cx="285" cy="150" rx="38" ry="15" fill="#6cc4e8" stroke="#3d8fb8" stroke-width="2.5"/><ellipse cx="276" cy="146" rx="14" ry="4" fill="#bfe9f7"/>
+    <path d="M302 92 L334 28 L366 28 L398 92Z" fill="#a0715a" stroke="#5e3d2a" stroke-width="2.5" stroke-linejoin="round"/><path d="M334 28 L366 28 L358 44 Q350 38 342 44Z" fill="#ff7a3d"/>
     <circle cx="352" cy="16" r="8" fill="#fff" opacity=".75"/><circle cx="364" cy="8" r="6" fill="#fff" opacity=".6"/>
+    <polyline points="${line}" fill="none" stroke="#b98a4f" stroke-width="27" stroke-linecap="round" stroke-linejoin="round"/>
     <polyline points="${line}" fill="none" stroke="#f3d9a0" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
     <polyline points="${line}" fill="none" stroke="#d8b878" stroke-width="2.5" stroke-dasharray="3 9" stroke-linecap="round" stroke-linejoin="round"/>
-    ${PALM(18, 40, .8)}${PALM(250, 34, .9)}${PALM(388, 150, .8)}${PALM(150, 300, .9)}${PALM(230, 260, .6)}
+    ${PALM(18, 40, .8)}${PALM(250, 34, .9)}${PALM(388, 150, .8)}${PALM(150, 300, .9)}${PALM(292, 292, .6)}
     ${BUSH(370, 270)}${BUSH(240, 168, .8)}${BUSH(92, 186, .9)}${BUSH(120, 120, .7)}${BUSH(330, 230, .8)}
   </svg>`;
 };
@@ -499,6 +602,12 @@ function story() {
 const START = {x: 9, y: 84};
 const GOAL = {x: 87, y: 18};
 const ALL_STOPS = [
+  {id:'dress', pic:'🧣', x:0, y:0, rounds:2, intro:T('Dino jde ven. Jaké je venku počasí? Pomůžeš mu se obléct?', 'Діно йде надвір. Яка там погода? Допоможеш йому одягтися?'),
+   hint:'Обсуждайте: <i>Je zima, nebo teplo? Co si oblečeme?</i> Перед прогулкой играйте так же: «Venku je zima — co si vezmeme?»'},
+  {id:'pets', pic:'🐱', x:0, y:0, rounds:2, intro:T('Tady je vesnice. Kočičky a pejsci se zatoulali. Pomůžeš je odvést domů?', 'Тут село. Кицьки й песики загубилися. Допоможеш відвести їх додому?'),
+   hint:'Нажмите на зверька — он скажет «Mňau!» или «Haf haf!». Повторяйте: <i>kočička, pejsek, košík, bouda</i>.'},
+  {id:'big', pic:'🐞', x:0, y:0, rounds:2, intro:T('Na louce je spousta věcí! Spočítáme je až do dvaceti?', 'На галявині багато всього! Порахуємо аж до двадцяти?'),
+   hint:'Числа 11–20: <i>jedenáct, dvanáct, třináct…</i> Нажимайте по одному — планшет называет число. Ряды по пять помогают: <i>pět, deset, patnáct</i>.'},
   {id:'count', pic:'🥚', x:22, y:78, rounds:3, intro:T('Dino našel vajíčka. Pomůžeš mu je spočítat?', 'Діно знайшов яйця. Допоможеш їх порахувати?'),
    hint:'Нажимайте на предметы по одному — планшет считает по-чешски. Считайте вслух вместе: <i>jedna, dva, tři…</i>'},
   {id:'color', pic:'🪺', x:9, y:58, rounds:3, intro:T('Vajíčka se rozkutálela. Dáme je zpátky do hnízda?', 'Яєчка розкотилися. Покладемо їх назад у гніздечко?'),
@@ -521,9 +630,11 @@ const ALL_STOPS = [
    hint:'Проговаривайте ряд ритмично и хлопайте: <i>palma — kost — palma — kost…</i>'}
 ];
 /* Krátká cesta pro začátek: které zastávky, kde na mapě, max. 2 kola. Později přidáme další. */
-const ROUTE = [['count', 26, 74], ['color', 11, 50], ['where', 26, 24], ['trace', 47, 38], ['share', 60, 72], ['listen', 79, 58]];
+const ROUTE = [['count', 25, 78], ['color', 10, 56], ['where', 22, 31], ['dress', 40, 15], ['trace', 49, 42], ['pets', 38, 70], ['share', 59, 82], ['big', 79, 68], ['listen', 68, 40]];
 const STOPS = ROUTE.map(([id, x, y]) => { const s = ALL_STOPS.find(z => z.id === id); return {...s, x, y, rounds: Math.min(2, s.rounds)}; });
 const posOf = s => s === 0 ? START : STOPS[s - 1];
+{ const rid = ROUTE.map(r => r[0]).join(); // nová trasa → začít od začátku, hvězdy zůstanou
+  if (store.get('route', '') !== rid) { step = 0; store.set('step2', 0); store.set('cur', null); store.set('route', rid); } }
 
 $('#heroArt').innerHTML = DINO();
 let G = null;
@@ -560,10 +671,10 @@ function map(fresh) {
   draggable(dh, (x, y, tap) => {
     if (G) return false;
     if (tap) { say(T('Chyť Dina prstem a táhni ho ke kolečku, které bliká.', 'Візьми Діно пальчиком і тягни до кружечка, що блимає.')); return false; }
-    if (!inside(x, y, target(), 30)) { say(T('Ještě kousek! Táhni Dina až ke kolečku, které bliká.', 'Ще трішки! Тягни Діно до кружечка, що блимає.')); return false; }
+    if (!inside(x, y, target(), 30)) { fb(false, [x, y]); say(T('Ještě kousek! Táhni Dina až ke kolečku, které bliká.', 'Ще трішки! Тягни Діно до кружечка, що блимає.')); return false; }
     const to = atGoal ? GOAL : STOPS[step];
     const d = $('#dino');
-    dh.style.transform = ''; dh.classList.remove('can');
+    dh.classList.remove('can');
     d.style.left = to.x + '%'; d.style.top = to.y + '%';
     $('#hand').remove();
     arrive();
@@ -605,12 +716,37 @@ function shell(inner, prompt) {
   view.innerHTML = `<div class="prompt">${esc(prompt.c)}</div><div class="board">${inner}</div>
     <div class="progress">${dots}</div><div class="hint"><b>Папе:</b> ${g.hint}</div>`;
 }
+function tone(f, t0, d, type = 'sine', v = .18) {
+  if (!AC) return;
+  const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime + t0;
+  o.type = type; o.frequency.setValueAtTime(f, t);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .015); g.gain.exponentialRampToValueAtTime(.001, t + d);
+  o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + d + .05);
+}
+function sfx(ok) {
+  try { AC && AC.resume(); } catch (_) {}
+  if (ok) { tone(660, 0, .18, 'triangle'); tone(880, .1, .18, 'triangle'); tone(1320, .2, .35, 'triangle', .14); }
+  else { tone(220, 0, .16, 'square', .07); tone(165, .14, .28, 'square', .07); }
+}
+function fb(ok, el) { // velká fajfka nebo křížek u předmětu
+  sfx(ok);
+  const m = document.createElement('div');
+  m.className = 'fb ' + (ok ? 'ok' : 'no'); m.textContent = ok ? '✓' : '✗';
+  let x = innerWidth / 2, y = innerHeight / 2;
+  if (Array.isArray(el)) [x, y] = el;
+  else if (el && el.getBoundingClientRect) { const r = el.getBoundingClientRect(); if (r.width) { x = r.left + r.width / 2; y = r.top + r.height / 2; } }
+  m.style.left = x + 'px'; m.style.top = y + 'px';
+  document.body.appendChild(m);
+  setTimeout(() => m.remove(), 1100);
+}
 function good(el, before) {
   G.busy = true;
+  fb(true, el);
   if (el) { el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); }
   say(J(before, praise()), () => { G.round++; nextRound(); });
 }
 function bad(el, before) {
+  fb(false, el);
   if (el) { el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); }
   say(J(before, oops()));
 }
@@ -668,7 +804,7 @@ const ROUND = {
       if (tap) { say(T(`To je ${c.n}. Přetáhni ho do hnízda.`, `Це ${c.r}. Перетягни його в гніздо.`)); return false; }
       if (!inside(x, y, nest)) return false;
       if (c !== target) { bad(b, T(`To je ${c.n}. Hledáme ${target.n}.`, `Це ${c.r}. Ми шукаємо ${target.r}.`)); return false; }
-      b.style.transform = ''; nest.appendChild(b);
+      nest.appendChild(b);
       good(nest, T(`Ano! To je ${c.n}.`, `Так! Це ${c.r}.`));
       return true;
     }));
@@ -719,17 +855,21 @@ const ROUND = {
     let t; do t = any(PLACES); while (t === G.prev); G.prev = t;
     const p = T(`Dej Dina ${t.acc}.`, `Посади Діно ${t.ra}.`);
     shell(`<div class="scene" id="sc">
-      <svg viewBox="0 0 400 240" aria-hidden="true"><rect width="400" height="150" fill="#bfe8ff"/><rect y="150" width="400" height="90" fill="#8fcf68"/>
-        <circle cx="360" cy="34" r="18" fill="#ffd36b"/>
-        <rect x="100" y="88" width="22" height="138" rx="6" fill="#9a6b4f"/>
-        <circle cx="111" cy="58" r="50" fill="#3f9b57"/><circle cx="76" cy="82" r="30" fill="#3f9b57"/><circle cx="146" cy="82" r="30" fill="#3f9b57"/>
-        <circle cx="96" cy="44" r="6" fill="#e85d3a"/><circle cx="130" cy="66" r="6" fill="#e85d3a"/>
-        <rect x="324" y="186" width="72" height="48" fill="#a8733d"/></svg>
+      <svg viewBox="0 0 400 240" aria-hidden="true"><rect width="400" height="150" fill="#9fdcff"/><rect width="400" height="60" fill="#7fcdf7" opacity=".5"/>
+        <g fill="#fff"><ellipse cx="230" cy="40" rx="34" ry="11"/><ellipse cx="248" cy="32" rx="20" ry="12"/></g>
+        <path d="M0 150 Q100 136 200 148 T400 144 V240 H0Z" fill="#8fd16a" stroke="#5f9f3a" stroke-width="3"/><path d="M0 200 Q140 186 260 198 T400 196 V240 H0Z" fill="#7cc356"/>
+        <circle cx="360" cy="34" r="24" fill="#fff3b0" opacity=".6"/><circle cx="360" cy="34" r="16" fill="#ffd34d"/>
+        <rect x="100" y="88" width="22" height="138" rx="6" fill="#a8754a" stroke="#5c3a1e" stroke-width="3.5"/><path d="M108 120 v30 M114 170 v26" stroke="#7a4d28" stroke-width="2" stroke-linecap="round"/>
+        <g fill="#1f6b37" stroke="#1f6b37" stroke-width="7"><circle cx="111" cy="58" r="50"/><circle cx="76" cy="82" r="30"/><circle cx="146" cy="82" r="30"/></g>
+        <circle cx="111" cy="58" r="50" fill="#3fae5a"/><circle cx="76" cy="82" r="30" fill="#36a050"/><circle cx="146" cy="82" r="30" fill="#36a050"/><ellipse cx="98" cy="30" rx="20" ry="8" fill="#fff" opacity=".25"/>
+        <circle cx="96" cy="44" r="6" fill="#e85d3a" stroke="#9c2f17" stroke-width="1.5"/><circle cx="130" cy="66" r="6" fill="#e85d3a" stroke="#9c2f17" stroke-width="1.5"/><circle cx="80" cy="80" r="6" fill="#e85d3a" stroke="#9c2f17" stroke-width="1.5"/>
+        <rect x="324" y="186" width="72" height="48" fill="#a8733d" stroke="#5e3a1c" stroke-width="3"/></svg>
       <div class="wd" id="wd" style="left:${30 / 4}%;top:${226 / 2.4}%">${DINO()}</div>
       <svg class="fg" viewBox="0 0 400 240" aria-hidden="true">
-        <circle cx="248" cy="196" r="28" fill="#3f9b57"/><circle cx="292" cy="196" r="28" fill="#3f9b57"/><circle cx="270" cy="172" r="32" fill="#4fae66"/>
+        <g fill="#1f6b37" stroke="#1f6b37" stroke-width="6"><circle cx="248" cy="196" r="28"/><circle cx="292" cy="196" r="28"/><circle cx="270" cy="172" r="32"/></g>
+        <circle cx="248" cy="196" r="28" fill="#3f9b57"/><circle cx="292" cy="196" r="28" fill="#3f9b57"/><circle cx="270" cy="172" r="32" fill="#52b86a"/><ellipse cx="262" cy="152" rx="13" ry="5" fill="#fff" opacity=".28"/>
         <circle cx="262" cy="160" r="4" fill="#ff8fb3"/><circle cx="286" cy="182" r="4" fill="#fff"/>
-        <path d="M320 190 L400 190 L400 240 L320 240Z" fill="#d9a066"/><path d="M320 190 L400 190" stroke="#a8733d" stroke-width="4"/><path d="M345 206 L375 206" stroke="#a8733d" stroke-width="3" stroke-linecap="round"/></svg>
+        <path d="M320 190 L400 190 L400 240 L320 240Z" fill="#e0a868" stroke="#5e3a1c" stroke-width="3" stroke-linejoin="round"/><path d="M324 194 h72" stroke="#f6cf96" stroke-width="3"/><path d="M320 190 L400 190" stroke="#a8733d" stroke-width="4"/><path d="M345 206 L375 206" stroke="#a8733d" stroke-width="3" stroke-linecap="round"/></svg>
     </div>`, p);
     ask(J(p, G.round === 0 && T('Chyť Dina prstem a přetáhni ho.', 'Візьми Діно пальчиком і перетягни.')));
     const sc = $('#sc'), wd = $('#wd');
@@ -737,14 +877,107 @@ const ROUND = {
       if (tap) { say(J(T(`Dej Dina ${t.acc}.`, `Посади Діно ${t.ra}.`))); return false; }
       const r = sc.getBoundingClientRect(), sx = (x - r.left) / r.width * 400, sy = (y - r.top) / r.height * 240;
       const hit = PLACES.find(q => sx >= q.zone[0] && sx <= q.zone[2] && sy >= q.zone[1] && sy <= q.zone[3]);
-      if (!hit) { say(T('Ještě kousek. Zkus to znovu.', 'Ще трішки. Спробуй знову.')); return false; }
-      wd.style.transform = ''; wd.style.transition = '';
+      if (!hit) { fb(false, [x, y]); say(T('Ještě kousek. Zkus to znovu.', 'Ще трішки. Спробуй знову.')); return false; }
+      const vr = wd.getBoundingClientRect(); // začni tam, kde je teď pod prstem, a plynule doskoč
+      wd.style.transition = 'none';
+      wd.style.left = (vr.left + vr.width / 2 - r.left) / r.width * 100 + '%';
+      wd.style.top = (vr.top + vr.height * .92 - r.top) / r.height * 100 + '%';
+      wd.style.translate = ''; wd.style.scale = '';
+      void wd.offsetWidth; wd.style.transition = '';
       wd.style.left = hit.pos[0] / 4 + '%'; wd.style.top = hit.pos[1] / 2.4 + '%';
-      wd.style.transform = 'translate(-50%,-92%)';
       wd.classList.toggle('behind', hit.z === 1);
-      if (hit === t) good(null, T(`Ano! Dino je ${t.loc}.`, `Так! Діно ${t.rl}.`));
-      else say(T(`Teď je Dino ${hit.loc}. Ale my chceme ${t.acc}.`, `Зараз Діно ${hit.rl}. А нам треба ${t.ra}.`));
+      if (hit === t) { good(wd, T(`Ano! Dino je ${t.loc}.`, `Так! Діно ${t.rl}.`)); return true; }
+      bad(wd, T(`Teď je Dino ${hit.loc}. Ale my chceme ${t.acc}.`, `Зараз Діно ${hit.rl}. А нам треба ${t.ra}.`));
+      G.busy = true; // chvilku ukážeme, kde je, pak zpátky na start
+      setTimeout(() => { wd.classList.remove('behind'); wd.style.left = '7.5%'; wd.style.top = 226 / 2.4 + '%'; G.busy = false; }, 1300);
       return true;
+    });
+  },
+  dress() {
+    if (G.round === 0) G.w0 = Math.random() < .5 ? 'zima' : 'leto';
+    const w = G.round === 0 ? G.w0 : (G.w0 === 'zima' ? 'leto' : 'zima');
+    const other = w === 'zima' ? 'leto' : 'zima';
+    const k = G.round === 0 ? 2 : 3;
+    const right = pick(CLOTHES[w], k), wrong = pick(CLOTHES[other], k);
+    const all = [...right, ...wrong].sort(() => Math.random() - .5);
+    let need = k;
+    const p = w === 'zima' ? T('Venku je zima a sněží. Obleč Dina, ať mu není zima!', 'Надворі зима і падає сніг. Одягни Діно, щоб йому не було холодно!')
+                           : T('Venku je léto a svítí sluníčko. Obleč Dina, ať mu není horko!', 'Надворі літо і світить сонечко. Одягни Діно, щоб йому не було спекотно!');
+    const sky = w === 'zima'
+      ? `<rect width="400" height="240" fill="#cfe3f5"/><path d="M0 170 Q100 150 200 168 T400 160 V240 H0Z" fill="#fff"/><path d="M40 170 l30 -60 l30 60Z M300 165 l34 -70 l34 70Z" fill="#7aa8c9"/><path d="M58 134 l12 -24 l12 24Z M318 128 l16 -33 l16 33Z" fill="#fff"/>${Array.from({length: 26}, (_, i) => `<circle cx="${(i * 53) % 400}" cy="${(i * 37) % 160}" r="${2 + i % 3}" fill="#fff" opacity=".9"/>`).join('')}`
+      : `<rect width="400" height="240" fill="#bfe8ff"/><circle cx="350" cy="44" r="26" fill="#ffd34d"/><circle cx="350" cy="44" r="38" fill="#ffd34d" opacity=".3"/><path d="M0 172 Q100 152 200 170 T400 162 V240 H0Z" fill="#8fd16a"/><circle cx="60" cy="190" r="5" fill="#ff7aa8"/><circle cx="120" cy="206" r="5" fill="#ffe14d"/><circle cx="300" cy="200" r="5" fill="#ff7aa8"/>`;
+    shell(`<div class="dress"><div class="scene dsc"><svg viewBox="0 0 400 240" aria-hidden="true">${sky}</svg>
+        <div class="dw ${w === 'zima' ? 'cold' : 'hot'}" id="dw">${DINO()}<div class="worn" id="worn"></div></div></div>
+      <div class="items clothes">${all.map((c, i) => `<button class="obj cl" data-i="${i}" aria-label="${c.n}">${c.e}</button>`).join('')}</div></div>`, p);
+    ask(J(p, G.round === 0 && T('Přetáhni oblečení na Dina.', 'Перетягни одяг на Діно.')));
+    const dw = $('#dw');
+    view.querySelectorAll('.cl').forEach(b => draggable(b, (x, y, tap) => {
+      const c = all[+b.dataset.i];
+      if (tap) { say(T(cap(c.n) + '.', cap(c.r) + '.')); return false; }
+      if (!inside(x, y, dw, 30)) return false;
+      if (!right.includes(c)) {
+        bad(b, w === 'zima' ? T(`${cap(c.n)} v zimě? Brr, to by Dinovi byla zima!`, `${cap(c.r)} взимку? Бррр, Діно змерзне!`)
+                            : T(`${cap(c.n)} v létě? Uf, to by Dinovi bylo horko!`, `${cap(c.r)} влітку? Ух, Діно буде спекотно!`));
+        return false;
+      }
+      const [sx, sy] = SLOT[c.slot];
+      const m = document.createElement('span'); m.className = 'wi'; m.textContent = c.e;
+      m.style.left = sx / 1.2 + '%'; m.style.top = sy + '%';
+      $('#worn').appendChild(m); b.remove();
+      if (--need === 0) {
+        dw.classList.remove('cold', 'hot');
+        good(dw, w === 'zima' ? T('Hotovo! Dino je oblečený na zimu. Teď mu je teplo.', 'Готово! Діно одягнений по-зимовому. Тепер йому тепло.')
+                              : T('Hotovo! Dino je oblečený na léto. Teď mu není horko.', 'Готово! Діно одягнений по-літньому. Тепер йому не спекотно.'));
+      } else { fb(true, m); say(T(`${cap(c.n)}! Správně.`, `${cap(c.r)}! Правильно.`)); }
+      return true;
+    }));
+  },
+  pets() {
+    const n = G.round === 0 ? 4 : 6;
+    const cats = PETS.filter(q => q.k === 'cat'), dogs = PETS.filter(q => q.k === 'dog');
+    const list = [...Array.from({length: n / 2}, (_, i) => cats[i % 3]), ...Array.from({length: n / 2}, (_, i) => dogs[i % 3])].sort(() => Math.random() - .5);
+    let left = n;
+    const p = T('Kočičky dej do košíku a pejsky do boudy.', 'Кицьок поклади в кошик, а песиків — у будку.');
+    shell(`<div class="pets"><div class="home" id="catH">${BASKET}<b>košík</b></div>
+      <div class="items petlist">${list.map((a, i) => `<button class="obj pet" data-i="${i}">${a.e}</button>`).join('')}</div>
+      <div class="home" id="dogH">${HOUSE}<b>bouda</b></div></div>`, p);
+    ask(J(p, G.round === 0 && T('Ťukni na zvířátko a uslyšíš, kdo to je.', 'Натисни на звірятко — і почуєш, хто це.')));
+    view.querySelectorAll('.pet').forEach(b => draggable(b, (x, y, tap) => {
+      const a = list[+b.dataset.i], isCat = a.k === 'cat';
+      if (b.classList.contains('in')) return true;
+      if (tap) { say(isCat ? T('Mňau! To je kočička.', 'Няв! Це кицька.') : T('Haf haf! To je pejsek.', 'Гав-гав! Це песик.')); return false; }
+      const inCat = inside(x, y, $('#catH'), 20), inDog = inside(x, y, $('#dogH'), 20);
+      if (!inCat && !inDog) return false;
+      if (inCat !== isCat) {
+        bad(b, isCat ? T('To je kočička. Kočička patří do košíku.', 'Це кицька. Кицька живе в кошику.') : T('To je pejsek. Pejsek patří do boudy.', 'Це песик. Песик живе в будці.'));
+        return false;
+      }
+      const home = inCat ? $('#catH') : $('#dogH');
+      b.classList.add('in'); home.appendChild(b);
+      if (--left === 0) good(null, T('Všechny kočičky jsou v košíku a pejsci v boudě!', 'Усі кицьки в кошику, а песики в будці!'));
+      else { fb(true, b); say(isCat ? T('Mňau! Kočička je v košíku.', 'Няв! Кицька в кошику.') : T('Haf! Pejsek je v boudě.', 'Гав! Песик у будці.')); }
+      return true;
+    }));
+  },
+  big() {
+    const [lo, hi] = [[11, 13], [13, 16]][G.round] || [11, 13];
+    let n; do n = lo + rnd(hi - lo + 1); while (n === G.prev); G.prev = n;
+    const ch = new Set([n]); while (ch.size < 3) ch.add(Math.max(10, Math.min(20, n + rnd(5) - 2)));
+    const choices = [...ch].sort((a, b) => a - b);
+    const it = any(BIG_ITEMS);
+    let tapped = 0;
+    const p = T(`Kolik je tu ${it.g}?`, `Скільки тут ${it.r}?`);
+    shell(`<div class="grid5">${Array.from({length: n}, () => `<button class="obj sm">${it.e}</button>`).join('')}</div>
+      <div class="answers">${choices.map(k => `<button class="num" data-k="${k}">${k}</button>`).join('')}</div>`, p);
+    ask(J(p, G.round === 0 && T('Ťukej na ně jedno po druhém a počítej se mnou.', 'Натискай на них по черзі й рахуй зі мною.')));
+    view.querySelectorAll('.grid5 .obj').forEach(o => o.onclick = () => {
+      if (G.busy || o.classList.contains('done')) return;
+      tapped++; o.dataset.n = tapped; o.classList.add('done'); say(T(NUMS[tapped - 1], RNUMS[tapped - 1]));
+    });
+    view.querySelectorAll('.num').forEach(b => b.onclick = () => {
+      if (G.busy) return;
+      if (+b.dataset.k === n) good(b, T(`Ano, ${NUMS[n - 1]}!`, `Так, ${RNUMS[n - 1]}!`));
+      else bad(b, T(`To je ${NUMS[+b.dataset.k - 1]}. Spočítáme to ještě jednou?`, `Це ${RNUMS[+b.dataset.k - 1]}. Порахуємо ще раз?`));
     });
   },
   share() {
@@ -759,7 +992,7 @@ const ROUND = {
       if (toHim) { mine--; his++; } else { mine++; his--; }
       draw();
       if (mine === his) good($('#rex'), T('Teď mají oba stejně! Rex říká: děkuju! Dělit se je hezké.', 'Тепер в обох порівну! Рекс каже: дякую! Ділитися — це класно.'));
-      else if (his > mine) say(T('Ajaj, teď má Rex víc než Dino. Vezmi jeden zpátky.', 'Ой, тепер у Рекса більше, ніж у Діно. Забери одну назад.'));
+      else if (his > mine) fb(false, $('#rex')), say(T('Ajaj, teď má Rex víc než Dino. Vezmi jeden zpátky.', 'Ой, тепер у Рекса більше, ніж у Діно. Забери одну назад.'));
       else say(any([T('Na!', 'На!'), T('Tady máš, Rexi!', 'Тримай, Рексе!'), T('Ještě?', 'Ще?')]));
     };
     const draw = () => {
