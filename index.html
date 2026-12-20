@@ -126,6 +126,11 @@ svg.chr{display:block;width:100%;height:auto;overflow:visible}
 @keyframes fly{50%{transform:translate(14px,-16px) rotate(8deg)}}
 .storybar{display:flex;justify-content:center;gap:12px;margin-top:16px;flex-wrap:wrap}
 .skip{font:inherit;font-size:15px;background:none;border:0;color:#d9eadf;text-decoration:underline;min-height:44px;cursor:pointer}
+.scene{position:relative;aspect-ratio:400/240;width:100%;max-width:760px;margin:0 auto;border-radius:22px;overflow:hidden;touch-action:none}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.scene .fg{z-index:2;pointer-events:none}
+.scene .wd{position:absolute;width:17%;transform:translate(-50%,-92%);z-index:3;line-height:0}
+.scene .wd.behind{z-index:1}
 /* finále */
 .win{position:relative;text-align:center;padding:10px 0;overflow:hidden;min-height:60vh}
 .win .big{line-height:0;animation:hop .7s 6}
@@ -187,8 +192,8 @@ let name = store.get('name', '');
 $('#nm').value = name;
 $('#nm').addEventListener('input', e => { name = e.target.value.trim(); store.set('name', name); });
 const PARENTS = {
-  t: {dat:'tatínkovi', acc:'tatínka', ins:'tatínkem', rd:'папе', ra:'папу', ri:'папой'},
-  m: {dat:'mamince', acc:'maminku', ins:'maminkou', rd:'маме', ra:'маму', ri:'мамой'}
+  t: {dat:'tatínkovi', acc:'tatínka', ins:'tatínkem', rd:'татові', ra:'тата', ri:'татом'},
+  m: {dat:'mamince', acc:'maminku', ins:'maminkou', rd:'мамі', ra:'маму', ri:'мамою'}
 };
 let par = store.get('par', 't');
 const markPar = () => document.querySelectorAll('.pbtn[data-p]').forEach(b => b.classList.toggle('on', b.dataset.p === par));
@@ -313,15 +318,15 @@ async function say(ph, done) {
 function ask(ph, done) { lastPrompt = ph; say(ph, done); }
 
 const PRAISE = [
-  T('Výborně!','Отлично!'), T('Super!','Супер!'), T('Paráda!','Здорово!'), T('Jsi šikovná!','Ты умница!'),
-  T('Bravo!','Браво!'), T('To je ono!','То что надо!'), T('Skvělé!','Прекрасно!'), T('Jsi moc chytrá!','Ты очень умная!'),
-  T('Hurá, správně!','Ура, правильно!'), T('Ty jsi ale šikulka!','Какая же ты молодец!'), T('Krása!','Красота!'),
-  T('Přesně tak!','Именно так!'), T('Dino má radost!','Дино радуется!')
+  T('Výborně!','Чудово!'), T('Super!','Супер!'), T('Paráda!','Класно!'), T('Jsi šikovná!','Ти розумничка!'),
+  T('Bravo!','Браво!'), T('To je ono!','Саме те!'), T('Skvělé!','Прекрасно!'), T('Jsi moc chytrá!','Ти дуже розумна!'),
+  T('Hurá, správně!','Ура, правильно!'), T('Ty jsi ale šikulka!','Яка ж ти молодчинка!'), T('Krása!','Краса!'),
+  T('Přesně tak!','Саме так!'), T('Dino má radost!','Діно радіє!')
 ];
 const OOPS = [
-  T('Zkus to ještě jednou.','Попробуй ещё раз.'), T('Skoro! Zkus jiný.','Почти! Попробуй другой.'),
-  T('Hmm, to není ono. Zkus to znovu.','Хм, не то. Попробуй снова.'), T('Nevadí, zkus to ještě.','Ничего, попробуй ещё.'),
-  T('Ještě ne. Podívej se pořádně.','Пока нет. Посмотри внимательно.'), T('Ajaj, to ne. Zkusíme to znovu?','Ой-ой, не то. Попробуем ещё?')
+  T('Zkus to ještě jednou.','Спробуй ще раз.'), T('Skoro! Zkus jiný.','Майже! Спробуй інший.'),
+  T('Hmm, to není ono. Zkus to znovu.','Хм, не те. Спробуй знову.'), T('Nevadí, zkus to ještě.','Нічого, спробуй ще.'),
+  T('Ještě ne. Podívej se pořádně.','Ще ні. Подивись уважно.'), T('Ajaj, to ne. Zkusíme to znovu?','Ой-ой, не те. Спробуємо ще?')
 ];
 let lastP = null, lastO = null;
 function praise() {
@@ -356,45 +361,52 @@ function draggable(el, onDrop, onMove) {
 
 /* ---------- data ---------- */
 const NUMS = ['jedna', 'dva', 'tři', 'čtyři', 'pět', 'šest', 'sedm', 'osm', 'devět', 'deset'];
-const RNUMS = ['один', 'два', 'три', 'четыре', 'пять', 'шесть', 'семь', 'восемь', 'девять', 'десять'];
+const RNUMS = ['один', 'два', 'три', 'чотири', 'п’ять', 'шість', 'сім', 'вісім', 'дев’ять', 'десять'];
 const COUNT_ITEMS = [
-  {e:'🥚', g:'vajíček', r:'яиц'}, {e:'🦴', g:'kostiček', r:'косточек'}, {e:'🌴', g:'palem', r:'пальм'},
-  {e:'🍃', g:'lístečků', r:'листочков'}, {e:'🐢', g:'želviček', r:'черепашек'}, {e:'🦋', g:'motýlků', r:'бабочек'}, {e:'🍄', g:'hříbků', r:'грибочков'}
+  {e:'🥚', g:'vajíček', r:'яєць'}, {e:'🦴', g:'kostiček', r:'кісточок'}, {e:'🌴', g:'palem', r:'пальм'},
+  {e:'🍃', g:'lístečků', r:'листочків'}, {e:'🐢', g:'želviček', r:'черепашок'}, {e:'🦋', g:'motýlků', r:'метеликів'}, {e:'🍄', g:'hříbků', r:'грибочків'}
 ];
 const COLORS = [
-  {n:'červené', f:'Červená', r:'красное', rf:'Красный', c:'#e63946'}, {n:'modré', f:'Modrá', r:'синее', rf:'Синий', c:'#2f7de1'},
-  {n:'žluté', f:'Žlutá', r:'жёлтое', rf:'Жёлтый', c:'#ffd23f'}, {n:'zelené', f:'Zelená', r:'зелёное', rf:'Зелёный', c:'#2e9e63'},
-  {n:'růžové', f:'Růžová', r:'розовое', rf:'Розовый', c:'#ff8fc7'}, {n:'fialové', f:'Fialová', r:'фиолетовое', rf:'Фиолетовый', c:'#8e5bd6'},
-  {n:'oranžové', f:'Oranžová', r:'оранжевое', rf:'Оранжевый', c:'#ff8c2a'}
+  {n:'červené', f:'Červená', r:'червоне', rf:'Червоний', c:'#e63946'}, {n:'modré', f:'Modrá', r:'синє', rf:'Синій', c:'#2f7de1'},
+  {n:'žluté', f:'Žlutá', r:'жовте', rf:'Жовтий', c:'#ffd23f'}, {n:'zelené', f:'Zelená', r:'зелене', rf:'Зелений', c:'#2e9e63'},
+  {n:'růžové', f:'Růžová', r:'рожеве', rf:'Рожевий', c:'#ff8fc7'}, {n:'fialové', f:'Fialová', r:'фіолетове', rf:'Фіолетовий', c:'#8e5bd6'},
+  {n:'oranžové', f:'Oranžová', r:'помаранчеве', rf:'Помаранчевий', c:'#ff8c2a'}
 ];
 const MEM = [
-  {e:'🦕', n:'dinosaurus', r:'динозавр'}, {e:'🦖', n:'tyranosaurus', r:'тираннозавр'}, {e:'🥚', n:'vajíčko', r:'яичко'},
-  {e:'🌋', n:'sopka', r:'вулкан'}, {e:'🌴', n:'palma', r:'пальма'}, {e:'🦴', n:'kost', r:'кость'},
-  {e:'🐢', n:'želva', r:'черепаха'}, {e:'🦋', n:'motýl', r:'бабочка'}
+  {e:'🦕', n:'dinosaurus', r:'динозавр'}, {e:'🦖', n:'tyranosaurus', r:'тиранозавр'}, {e:'🥚', n:'vajíčko', r:'яєчко'},
+  {e:'🌋', n:'sopka', r:'вулкан'}, {e:'🌴', n:'palma', r:'пальма'}, {e:'🦴', n:'kost', r:'кістка'},
+  {e:'🐢', n:'želva', r:'черепаха'}, {e:'🦋', n:'motýl', r:'метелик'}
 ];
 const CATS = [
-  {one:'zvířátko', r:'зверёк', items:[{e:'🐶',n:'pejsek',r:'собачка'},{e:'🐱',n:'kočička',r:'кошечка'},{e:'🐰',n:'zajíček',r:'зайчик'},{e:'🐻',n:'medvěd',r:'медведь'},{e:'🦊',n:'liška',r:'лиса'},{e:'🐷',n:'prasátko',r:'поросёнок'}]},
-  {one:'ovoce', r:'фрукт', items:[{e:'🍎',n:'jablko',r:'яблоко'},{e:'🍌',n:'banán',r:'банан'},{e:'🍐',n:'hruška',r:'груша'},{e:'🍓',n:'jahoda',r:'клубника'},{e:'🍊',n:'pomeranč',r:'апельсин'}]},
-  {one:'oblečení', r:'одежда', items:[{e:'🧤',n:'rukavice',r:'варежка'},{e:'🧣',n:'šála',r:'шарф'},{e:'👕',n:'tričko',r:'футболка'},{e:'🎩',n:'klobouk',r:'шляпа'},{e:'🧢',n:'kšiltovka',r:'кепка'}]},
-  {one:'hračka', r:'игрушка', items:[{e:'🧸',n:'plyšák',r:'плюшевый мишка'},{e:'⚽',n:'míč',r:'мяч'},{e:'🎈',n:'balónek',r:'шарик'},{e:'🪁',n:'drak',r:'воздушный змей'},{e:'🚂',n:'vláček',r:'паровозик'}]}
+  {one:'zvířátko', r:'звірятко', items:[{e:'🐶',n:'pejsek',r:'собачка'},{e:'🐱',n:'kočička',r:'кицька'},{e:'🐰',n:'zajíček',r:'зайчик'},{e:'🐻',n:'medvěd',r:'ведмідь'},{e:'🦊',n:'liška',r:'лисиця'},{e:'🐷',n:'prasátko',r:'порося'}]},
+  {one:'ovoce', r:'фрукт', items:[{e:'🍎',n:'jablko',r:'яблуко'},{e:'🍌',n:'banán',r:'банан'},{e:'🍐',n:'hruška',r:'груша'},{e:'🍓',n:'jahoda',r:'полуниця'},{e:'🍊',n:'pomeranč',r:'апельсин'}]},
+  {one:'oblečení', r:'одяг', items:[{e:'🧤',n:'rukavice',r:'рукавичка'},{e:'🧣',n:'šála',r:'шарф'},{e:'👕',n:'tričko',r:'футболка'},{e:'🎩',n:'klobouk',r:'капелюх'},{e:'🧢',n:'kšiltovka',r:'кепка'}]},
+  {one:'hračka', r:'іграшка', items:[{e:'🧸',n:'plyšák',r:'плюшевий ведмедик'},{e:'⚽',n:'míč',r:'м’яч'},{e:'🎈',n:'balónek',r:'кулька'},{e:'🪁',n:'drak',r:'повітряний змій'},{e:'🚂',n:'vláček',r:'потяг'}]}
 ];
 const SHARE_ITEMS = [
-  {e:'🍓', z:'žádné jahody', r:'клубники'}, {e:'🍪', z:'žádné sušenky', r:'печенья'}, {e:'🍌', z:'žádné banány', r:'бананов'},
-  {e:'🍎', z:'žádná jablíčka', r:'яблочек'}, {e:'🍬', z:'žádné bonbony', r:'конфет'}
+  {e:'🍓', z:'žádné jahody', r:'полуниці'}, {e:'🍪', z:'žádné sušenky', r:'печива'}, {e:'🍌', z:'žádné banány', r:'бананів'},
+  {e:'🍎', z:'žádná jablíčka', r:'яблучок'}, {e:'🍬', z:'žádné bonbony', r:'цукерок'}
 ];
 const ACTIONS = [
-  {e:'🦖', t:P => T('Zařvi jako tyranosaurus!', 'Зарычи как тираннозавр!')},
-  {e:'🦘', t:P => T('Skoč třikrát jako malý dinosaurus.', 'Прыгни три раза как маленький динозавр.')},
-  {e:'👏', t:P => T('Tleskni dvakrát.', 'Хлопни два раза.')},
-  {e:'👃', t:P => T('Ukaž, kde máš nos.', 'Покажи, где у тебя нос.')},
-  {e:'🦶', t:P => T('Dupni nohou jako velký dinosaurus.', 'Топни ногой как большой динозавр.')},
-  {e:'🦩', t:P => T('Stoupni si na jednu nohu.', 'Встань на одну ногу.')},
-  {e:'🤗', t:P => T(`Obejmi ${P.acc}.`, `Обними ${P.ra}.`)},
-  {e:'💬', t:P => T(`Řekni ${P.dat}: děkuju!`, `Скажи ${P.rd}: спасибо!`)},
-  {e:'🧸', t:P => T(`Přines ${P.dat} jednu hračku.`, `Принеси ${P.rd} одну игрушку.`)},
-  {e:'🔴', t:P => T(`Najdi něco červeného a ukaž to ${P.dat}.`, `Найди что-нибудь красное и покажи ${P.rd}.`)},
-  {e:'🍪', t:P => T(`Rozděl se s ${P.ins} o něco dobrého.`, `Поделись с ${P.ri} чем-нибудь вкусным.`)},
-  {e:'😘', t:P => T(`Dej ${P.dat} pusu.`, `Поцелуй ${P.ra}.`)}
+  {e:'🦖', t:P => T('Zařvi jako tyranosaurus!', 'Зарикай як тиранозавр!')},
+  {e:'🦘', t:P => T('Skoč třikrát jako malý dinosaurus.', 'Стрибни тричі як маленький динозавр.')},
+  {e:'👏', t:P => T('Tleskni dvakrát.', 'Плесни двічі в долоні.')},
+  {e:'👃', t:P => T('Ukaž, kde máš nos.', 'Покажи, де в тебе носик.')},
+  {e:'🦶', t:P => T('Dupni nohou jako velký dinosaurus.', 'Тупни ногою як великий динозавр.')},
+  {e:'🦩', t:P => T('Stoupni si na jednu nohu.', 'Стань на одну ніжку.')},
+  {e:'🤗', t:P => T(`Obejmi ${P.acc}.`, `Обійми ${P.ra}.`)},
+  {e:'💬', t:P => T(`Řekni ${P.dat}: děkuju!`, `Скажи ${P.rd}: дякую!`)},
+  {e:'🧸', t:P => T(`Přines ${P.dat} jednu hračku.`, `Принеси ${P.rd} одну іграшку.`)},
+  {e:'🔴', t:P => T(`Najdi něco červeného a ukaž to ${P.dat}.`, `Знайди щось червоне і покажи ${P.rd}.`)},
+  {e:'🍪', t:P => T(`Rozděl se s ${P.ins} o něco dobrého.`, `Поділися з ${P.ri} чимось смачненьким.`)},
+  {e:'😘', t:P => T(`Dej ${P.dat} pusu.`, `Поцілуй ${P.ra}.`)}
+];
+const PLACES = [
+  {zone:[60, 8, 162, 108], pos:[110, 40], z:3, acc:'na strom', loc:'na stromě', ra:'на дерево', rl:'на дереві'},
+  {zone:[55, 150, 165, 240], pos:[112, 224], z:3, acc:'pod strom', loc:'pod stromem', ra:'під дерево', rl:'під деревом'},
+  {zone:[226, 132, 316, 226], pos:[302, 186], z:1, acc:'za keř', loc:'za keřem', ra:'за кущ', rl:'за кущем'},
+  {zone:[165, 140, 224, 240], pos:[196, 224], z:3, acc:'vedle stromu', loc:'vedle stromu', ra:'поруч із деревом', rl:'поруч із деревом'},
+  {zone:[322, 150, 400, 240], pos:[360, 218], z:1, acc:'do krabice', loc:'v krabici', ra:'у коробку', rl:'у коробці'}
 ];
 const PATHS = [
   'M30 75 L270 75',
@@ -447,15 +459,15 @@ const SCENERY = pts => {
 
 /* ---------- úvodní příběh ---------- */
 const STORY = [
-  {t: () => T(`Ahoj${name ? ', ' + name : ''}! Byl jednou jeden malý dinosaurus. Jmenoval se Dino.`, `Привет${name ? ', ' + name : ''}! Жил-был маленький динозавр. Его звали Дино.`),
+  {t: () => T(`Ahoj${name ? ', ' + name : ''}! Byl jednou jeden malý dinosaurus. Jmenoval se Dino.`, `Привіт${name ? ', ' + name : ''}! Жив-був маленький динозаврик. Його звали Діно.`),
    s: () => `<div class="c1" style="left:34%;top:38%;width:30%">${DINO()}</div><div class="fly" style="left:68%;top:22%;width:8%">${FLY()}</div>`},
-  {t: T('Jednou si hrál s motýlkem a běžel za ním daleko, daleko do lesa.', 'Однажды он играл с бабочкой и убежал за ней далеко-далеко в лес.'),
+  {t: T('Jednou si hrál s motýlkem a běžel za ním daleko, daleko do lesa.', 'Одного разу він грався з метеликом і побіг за ним далеко-далеко в ліс.'),
    s: () => `<svg viewBox="0 0 160 100" preserveAspectRatio="none" style="inset:0;width:100%;height:100%">${PALM(14, 70, .9)}${PALM(140, 66, 1)}${BUSH(40, 64)}${BUSH(120, 62, .8)}</svg>
      <div class="c1" id="runDino" style="left:8%;top:40%;width:26%">${DINO()}</div><div class="fly" style="left:78%;top:18%;width:8%">${FLY()}</div>`},
-  {t: T('Najednou se rozhlédl a nevěděl, kudy domů. Dino byl smutný.', 'Вдруг он огляделся и не знал, куда идти домой. Дино стало грустно.'),
+  {t: T('Najednou se rozhlédl a nevěděl, kudy domů. Dino byl smutný.', 'Раптом він озирнувся і не знав, куди йти додому. Діно засумував.'),
    s: () => `<svg viewBox="0 0 160 100" preserveAspectRatio="none" style="inset:0;width:100%;height:100%">${PALM(16, 72, 1.1)}${PALM(146, 70, 1.1)}${PALM(124, 62, .7)}${PALM(36, 62, .7)}${BUSH(30, 70)}${BUSH(132, 72)}</svg>
      <div style="left:36%;top:38%;width:28%">${DINO(true)}</div><div style="left:30%;top:16%;font:800 clamp(30px,6vw,60px)/1 'Baloo 2';color:#fff">?</div><div style="left:66%;top:22%;font:800 clamp(24px,5vw,48px)/1 'Baloo 2';color:#fff">?</div>`},
-  {t: T('Maminka na něj čeká doma, u velké sopky. Pomůžeš Dinovi najít cestu domů?', 'Мама ждёт его дома, у большого вулкана. Поможешь Дино найти дорогу домой?'),
+  {t: T('Maminka na něj čeká doma, u velké sopky. Pomůžeš Dinovi najít cestu domů?', 'Мама чекає на нього вдома, біля великого вулкана. Допоможеш Діно знайти дорогу додому?'),
    s: () => `<svg viewBox="0 0 160 100" preserveAspectRatio="none" style="inset:0;width:100%;height:100%"><path d="M96 58 L118 14 L140 14 L162 58Z" fill="#9a6b4f"/><path d="M118 14 L140 14 L134 26 Q129 21 124 26Z" fill="#ff7a3d"/><path d="M20 92 Q60 70 90 80 T130 62" stroke="#f3d9a0" stroke-width="6" fill="none" stroke-dasharray="1 8" stroke-linecap="round"/></svg>
      <div style="left:72%;top:34%;width:20%">${MOM()}</div><div style="left:6%;top:56%;width:22%">${DINO(true)}</div>`}
 ];
@@ -479,27 +491,29 @@ function story() {
 const START = {x: 9, y: 84};
 const GOAL = {x: 87, y: 18};
 const ALL_STOPS = [
-  {id:'count', pic:'🥚', x:22, y:78, rounds:3, intro:T('Dino našel vajíčka. Pomůžeš mu je spočítat?', 'Дино нашёл яйца. Поможешь их посчитать?'),
+  {id:'count', pic:'🥚', x:22, y:78, rounds:3, intro:T('Dino našel vajíčka. Pomůžeš mu je spočítat?', 'Діно знайшов яйця. Допоможеш їх порахувати?'),
    hint:'Нажимайте на предметы по одному — планшет считает по-чешски. Считайте вслух вместе: <i>jedna, dva, tři…</i>'},
-  {id:'color', pic:'🪺', x:9, y:58, rounds:3, intro:T('Vajíčka se rozkutálela. Dáme je zpátky do hnízda?', 'Яички раскатились. Положим их обратно в гнёздышко?'),
+  {id:'color', pic:'🪺', x:9, y:58, rounds:3, intro:T('Vajíčka se rozkutálela. Dáme je zpátky do hnízda?', 'Яєчка розкотилися. Покладемо їх назад у гніздечко?'),
    hint:'Перетаскивание пальцем — тренирует моторику. После ответа спросите: <i>„Co je ještě červené?“</i> (Что ещё красное?)'},
-  {id:'trace', pic:'✏️', x:25, y:42, rounds:3, intro:T('Tady je úzká cestička. Proveď Dina prstem až k vajíčku!', 'Здесь узкая тропинка. Проведи Дино пальчиком до яичка!'),
+  {id:'trace', pic:'✏️', x:25, y:42, rounds:3, intro:T('Tady je úzká cestička. Proveď Dina prstem až k vajíčku!', 'Тут вузька стежинка. Проведи Діно пальчиком до яєчка!'),
    hint:'Подготовка руки к письму: вести пальцем медленно, не отрывая. Можно держать её запястье и вести вместе.'},
-  {id:'share', pic:'🍓', x:11, y:22, rounds:3, intro:T('Tady potkáme kamaráda Rexe. Je smutný, protože nic nemá. Rozdělíme se s ním?', 'Здесь мы встретим друга Рекса. Ему грустно, потому что у него ничего нет. Поделимся с ним?'),
+  {id:'where', pic:'🌳', x:0, y:0, rounds:3, intro:T('Dino si chce hrát na schovávanou. Pomůžeš mu najít dobré místo?', 'Діно хоче погратися в хованки. Допоможеш знайти гарне місце?'),
+   hint:'Учим «где?»: <i>na, pod, za, vedle, v</i>. Слушайте разницу: <i>„Dej Dina pod strom“</i> → <i>„Dino je pod stromem“</i>. Потом дома с игрушкой: <i>„Dej medvídka pod stůl“</i> (Положи мишку под стол).'},
+  {id:'share', pic:'🍓', x:11, y:22, rounds:3, intro:T('Tady potkáme kamaráda Rexe. Je smutný, protože nic nemá. Rozdělíme se s ním?', 'Тут ми зустрінемо друга Рекса. Йому сумно, бо в нього нічого немає. Поділимося з ним?'),
    hint:'Учимся делиться: поровну — значит обоим радостно. Потом попробуйте в жизни: <i>„Rozdělíš se se mnou?“</i> и обязательно ответьте <i>„Děkuju!“</i>'},
-  {id:'memo', pic:'🃏', x:33, y:12, rounds:2, intro:T('Tyranosaurus si chce zahrát pexeso. Najdeš dvojice?', 'Тираннозавр хочет поиграть в мемори. Найдёшь пары?'),
+  {id:'memo', pic:'🃏', x:33, y:12, rounds:2, intro:T('Tyranosaurus si chce zahrát pexeso. Najdeš dvojice?', 'Тиранозавр хоче пограти в мемо. Знайдеш пари?'),
    hint:'Называйте вместе, что открылось: <i>„To je sopka!“</i> Помогайте вспоминать: <i>„Kde byla palma?“</i> (Где была пальма?)'},
-  {id:'odd', pic:'🤔', x:49, y:32, rounds:3, intro:T('Ajaj, někdo tu udělal nepořádek. Co sem nepatří?', 'Ой-ой, кто-то тут устроил беспорядок. Что здесь лишнее?'),
+  {id:'odd', pic:'🤔', x:49, y:32, rounds:3, intro:T('Ajaj, někdo tu udělal nepořádek. Co sem nepatří?', 'Ой-ой, хтось тут нашкодив. Що тут зайве?'),
    hint:'Спросите <i>„Proč?“</i> (Почему?) — пусть объяснит своими словами. Повторите группу: <i>zvířátka, ovoce, hračky</i>.'},
-  {id:'listen', pic:'👂', x:42, y:63, rounds:3, intro:T('Teď je kouzelný les. Projde jen ten, kdo dobře poslouchá. Poslouchej a udělej, co říkám!', 'Это волшебный лес. Пройдёт только тот, кто хорошо слушает. Слушай и делай, что я говорю!'),
+  {id:'listen', pic:'👂', x:42, y:63, rounds:3, intro:T('Teď je kouzelný les. Projde jen ten, kdo dobře poslouchá. Poslouchej a udělej, co říkám!', 'Це чарівний ліс. Пройде лише той, хто добре слухає. Слухай і роби, що я кажу!'),
    hint:'Задания в реальной жизни: она слушает и делает. Нажмите <b>Hotovo</b>, когда сделает. Хвалите именно за то, что <i>услышала</i>: <i>„Ty jsi ale dobře poslouchala!“</i>'},
-  {id:'paint', pic:'🖍️', x:63, y:80, rounds:1, intro:T('Dino našel velké bílé vajíčko. Vybarvíme ho?', 'Дино нашёл большое белое яйцо. Раскрасим его?'),
+  {id:'paint', pic:'🖍️', x:63, y:80, rounds:1, intro:T('Dino našel velké bílé vajíčko. Vybarvíme ho?', 'Діно знайшов велике біле яйце. Розфарбуємо його?'),
    hint:'Пусть выбирает цвет сама и называет его по-чешски: <i>„Jakou barvu chceš?“</i> (Какой цвет хочешь?)'},
-  {id:'seq', pic:'🌉', x:84, y:60, rounds:3, intro:T('Na mostě je kouzelná řada. Co bude dál?', 'На мосту волшебный ряд. Что будет дальше?'),
+  {id:'seq', pic:'🌉', x:84, y:60, rounds:3, intro:T('Na mostě je kouzelná řada. Co bude dál?', 'На мосту чарівний ряд. Що буде далі?'),
    hint:'Проговаривайте ряд ритмично и хлопайте: <i>palma — kost — palma — kost…</i>'}
 ];
 /* Krátká cesta pro začátek: které zastávky, kde na mapě, max. 2 kola. Později přidáme další. */
-const ROUTE = [['count', 28, 72], ['color', 13, 46], ['trace', 33, 24], ['share', 57, 40], ['listen', 73, 66]];
+const ROUTE = [['count', 26, 74], ['color', 11, 50], ['where', 26, 24], ['trace', 47, 38], ['share', 60, 72], ['listen', 79, 58]];
 const STOPS = ROUTE.map(([id, x, y]) => { const s = ALL_STOPS.find(z => z.id === id); return {...s, x, y, rounds: Math.min(2, s.rounds)}; });
 const posOf = s => s === 0 ? START : STOPS[s - 1];
 
@@ -536,8 +550,8 @@ function map(fresh) {
   const dh = $('#dh');
   draggable(dh, (x, y, tap) => {
     if (G) return false;
-    if (tap) { say(T('Chyť Dina prstem a táhni ho ke kolečku, které bliká.', 'Возьми Дино пальчиком и тащи к мигающему кружку.')); return false; }
-    if (!inside(x, y, target(), 30)) { say(T('Ještě kousek! Táhni Dina až ke kolečku, které bliká.', 'Ещё чуть-чуть! Тащи Дино до мигающего кружка.')); return false; }
+    if (tap) { say(T('Chyť Dina prstem a táhni ho ke kolečku, které bliká.', 'Візьми Діно пальчиком і тягни до кружечка, що блимає.')); return false; }
+    if (!inside(x, y, target(), 30)) { say(T('Ještě kousek! Táhni Dina až ke kolečku, které bliká.', 'Ще трішки! Тягни Діно до кружечка, що блимає.')); return false; }
     const to = atGoal ? GOAL : STOPS[step];
     const d = $('#dino');
     dh.style.transform = ''; dh.classList.remove('can');
@@ -548,7 +562,7 @@ function map(fresh) {
   }, () => { const h = $('#hand'); if (h) h.style.opacity = 0; });
 
   function arrive() {
-    if (atGoal) { G = {busy: true}; say(T('Hurá! Dino je doma!', 'Ура! Дино дома!'), finale); return; }
+    if (atGoal) { G = {busy: true}; say(T('Hurá! Dino je doma!', 'Ура! Діно вдома!'), finale); return; }
     const s = STOPS[step];
     G = {busy: true};
     ask(s.intro, () => startGame(step));
@@ -557,21 +571,21 @@ function map(fresh) {
   view.querySelectorAll('.st').forEach(b => b.onclick = () => {
     if (G) return;
     const i = +b.dataset.i;
-    if (i < step) say(J(T('Tady už jsme byli.', 'Здесь мы уже были.'), praise()));
-    else if (i > step) say(T('Sem ještě ne. Nejdřív tam, kde to bliká.', 'Сюда пока нельзя. Сначала туда, где мигает.'));
-    else say(T('Přetáhni sem Dina prstem!', 'Перетащи сюда Дино пальчиком!'));
+    if (i < step) say(J(T('Tady už jsme byli.', 'Тут ми вже були.'), praise()));
+    else if (i > step) say(T('Sem ještě ne. Nejdřív tam, kde to bliká.', 'Сюди поки не можна. Спочатку туди, де блимає.'));
+    else say(T('Přetáhni sem Dina prstem!', 'Перетягни сюди Діно пальчиком!'));
   });
   $('#goal').onclick = () => {
     if (G) return;
-    if (atGoal) say(T('Přetáhni Dina domů k mamince!', 'Перетащи Дино домой к маме!'));
-    else say(T('Tam bydlí maminka. Ještě musíme projít pár zastávek.', 'Там живёт мама. Нужно пройти ещё несколько остановок.'));
+    if (atGoal) say(T('Přetáhni Dina domů k mamince!', 'Перетягни Діно додому до мами!'));
+    else say(T('Tam bydlí maminka. Ještě musíme projít pár zastávek.', 'Там живе мама. Треба пройти ще кілька зупинок.'));
   };
 
   let msg;
-  if (atGoal) msg = T('Dino je skoro doma! Přetáhni ho k mamince na sopku.', 'Дино почти дома! Перетащи его к маме на вулкан.');
-  else if (step === 0) msg = T('Dino chce domů k mamince. Přetáhni Dina prstem ke kolečku, které bliká.', 'Дино хочет домой к маме. Перетащи Дино пальчиком к мигающему кружку.');
-  else msg = fresh ? any([T('Hurá, jdeme dál! Přetáhni Dina k dalšímu kolečku.', 'Ура, идём дальше! Перетащи Дино к следующему кружку.'), T('Hop, hop! Kam půjdeme teď?', 'Хоп-хоп! Куда пойдём теперь?')])
-    : T('Kam půjdeme teď? Přetáhni Dina ke kolečku, které bliká.', 'Куда пойдём теперь? Перетащи Дино к мигающему кружку.');
+  if (atGoal) msg = T('Dino je skoro doma! Přetáhni ho k mamince na sopku.', 'Діно майже вдома! Перетягни його до мами на вулкан.');
+  else if (step === 0) msg = T('Dino chce domů k mamince. Přetáhni Dina prstem ke kolečku, které bliká.', 'Діно хоче додому до мами. Перетягни Діно пальчиком до кружечка, що блимає.');
+  else msg = fresh ? any([T('Hurá, jdeme dál! Přetáhni Dina k dalšímu kolečku.', 'Ура, йдемо далі! Перетягни Діно до наступного кружечка.'), T('Hop, hop! Kam půjdeme teď?', 'Гоп-гоп! Куди підемо тепер?')])
+    : T('Kam půjdeme teď? Přetáhni Dina ke kolečku, které bliká.', 'Куди підемо тепер? Перетягни Діно до кружечка, що блимає.');
   ask(msg);
 }
 
@@ -616,10 +630,10 @@ const ROUND = {
     const choices = [...ch].sort((a, b) => a - b);
     const it = any(COUNT_ITEMS);
     let tapped = 0;
-    const p = T(`Kolik je tu ${it.g}?`, `Сколько здесь ${it.r}?`);
+    const p = T(`Kolik je tu ${it.g}?`, `Скільки тут ${it.r}?`);
     shell(`<div class="items">${Array.from({length: n}, () => `<button class="obj${n > 6 ? ' sm' : ''}">${it.e}</button>`).join('')}</div>
       <div class="answers">${choices.map(k => `<button class="num" data-k="${k}">${k}${k <= 5 ? `<i>${'●'.repeat(k)}</i>` : ''}</button>`).join('')}</div>`, p);
-    ask(J(p, G.round === 0 && T('Ťukej na ně a počítej se mnou.', 'Нажимай на них и считай со мной.')));
+    ask(J(p, G.round === 0 && T('Ťukej na ně a počítej se mnou.', 'Натискай на них і рахуй зі мною.')));
     view.querySelectorAll('.obj').forEach(o => o.onclick = () => {
       if (G.busy || o.classList.contains('done')) return;
       tapped++; o.dataset.n = tapped; o.classList.add('done'); say(T(NUMS[tapped - 1], RNUMS[tapped - 1]));
@@ -633,24 +647,24 @@ const ROUND = {
   color() {
     const set = pick(COLORS, [3, 4, 6][G.round]);
     let target; do target = any(set); while (target.n === G.prev); G.prev = target.n;
-    const p = T(`Dej do hnízda ${target.n} vajíčko.`, `Положи в гнёздышко ${target.r} яичко.`);
+    const p = T(`Dej do hnízda ${target.n} vajíčko.`, `Поклади в гніздечко ${target.r} яєчко.`);
     shell(`<div class="items">${set.map((c, i) => `<button class="egg" style="--c:${c.c}" data-i="${i}" aria-label="${c.n}"></button>`).join('')}</div>
       <div class="nest" id="nest"></div><div class="nestlabel">hnízdo · гнездо</div>`, p);
-    ask(J(p, G.round === 0 && T('Chyť ho prstem a přetáhni.', 'Возьми его пальчиком и перетащи.')));
+    ask(J(p, G.round === 0 && T('Chyť ho prstem a přetáhni.', 'Візьми його пальчиком і перетягни.')));
     const nest = $('#nest');
     view.querySelectorAll('.egg').forEach(b => draggable(b, (x, y, tap) => {
       const c = set[+b.dataset.i];
-      if (tap) { say(T(`To je ${c.n}. Přetáhni ho do hnízda.`, `Это ${c.r}. Перетащи его в гнездо.`)); return false; }
+      if (tap) { say(T(`To je ${c.n}. Přetáhni ho do hnízda.`, `Це ${c.r}. Перетягни його в гніздо.`)); return false; }
       if (!inside(x, y, nest)) return false;
-      if (c !== target) { bad(b, T(`To je ${c.n}. Hledáme ${target.n}.`, `Это ${c.r}. Мы ищем ${target.r}.`)); return false; }
+      if (c !== target) { bad(b, T(`To je ${c.n}. Hledáme ${target.n}.`, `Це ${c.r}. Ми шукаємо ${target.r}.`)); return false; }
       b.style.transform = ''; nest.appendChild(b);
-      good(nest, T(`Ano! To je ${c.n}.`, `Да! Это ${c.r}.`));
+      good(nest, T(`Ano! To je ${c.n}.`, `Так! Це ${c.r}.`));
       return true;
     }));
   },
   trace() {
     const d = PATHS[G.round % PATHS.length];
-    const p = T('Proveď Dina po cestičce k vajíčku.', 'Проведи Дино по дорожке к яичку.');
+    const p = T('Proveď Dina po cestičce k vajíčku.', 'Проведи Діно стежкою до яєчка.');
     shell(`<svg class="trace" id="tr" viewBox="0 0 300 150">
         <path d="${d}" fill="none" stroke="#d9c79c" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
         <path d="${d}" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/>
@@ -659,7 +673,7 @@ const ROUND = {
         <text id="eggT" font-size="34" text-anchor="middle" dominant-baseline="central">🥚</text>
         <g id="dinoT"><svg x="-26" y="-36" width="52" height="44" viewBox="0 0 120 100">${DINO().replace(/^<svg[^>]*>|<\/svg>$/g, '')}</svg></g>
       </svg>`, p);
-    ask(J(p, G.round === 0 && T('Polož prst na Dina a pomalu táhni.', 'Поставь пальчик на Дино и медленно веди.')));
+    ask(J(p, G.round === 0 && T('Polož prst na Dina a pomalu táhni.', 'Постав пальчик на Діно і повільно веди.')));
     const svg = $('#tr'), ref = $('#ref'), done = $('#done');
     const L = ref.getTotalLength(), N = 30;
     const P = Array.from({length: N + 1}, (_, i) => ref.getPointAtLength(L * i / N));
@@ -677,33 +691,65 @@ const ROUND = {
       const q = toSvg(e);
       while (idx < N && Math.hypot(q.x - P[idx + 1].x, q.y - P[idx + 1].y) < 30) idx++;
       put();
-      if (idx >= N / 2 && !cheered) { cheered = true; say(T('Jen tak dál!', 'Так держать!')); }
-      if (idx >= N) { drawing = false; good(null, T('Dino došel k vajíčku!', 'Дино дошёл до яичка!')); }
+      if (idx >= N / 2 && !cheered) { cheered = true; say(T('Jen tak dál!', 'Так тримати!')); }
+      if (idx >= N) { drawing = false; good(null, T('Dino došel k vajíčku!', 'Діно дійшов до яєчка!')); }
     };
     svg.addEventListener('pointerdown', e => {
       e.preventDefault();
       const q = toSvg(e);
-      if (Math.hypot(q.x - P[idx].x, q.y - P[idx].y) > 40) { say(T('Začni u Dina.', 'Начни с Дино.')); return; }
+      if (Math.hypot(q.x - P[idx].x, q.y - P[idx].y) > 40) { say(T('Začni u Dina.', 'Почни з Діно.')); return; }
       drawing = true; try { svg.setPointerCapture(e.pointerId); } catch (_) {}
     });
     svg.addEventListener('pointermove', track);
-    const stop = () => { if (drawing && idx < N) say(T('Pokračuj od Dina.', 'Продолжай от Дино.')); drawing = false; };
+    const stop = () => { if (drawing && idx < N) say(T('Pokračuj od Dina.', 'Продовжуй від Діно.')); drawing = false; };
     svg.addEventListener('pointerup', stop); svg.addEventListener('pointercancel', stop);
+  },
+  where() {
+    let t; do t = any(PLACES); while (t === G.prev); G.prev = t;
+    const p = T(`Dej Dina ${t.acc}.`, `Посади Діно ${t.ra}.`);
+    shell(`<div class="scene" id="sc">
+      <svg viewBox="0 0 400 240" aria-hidden="true"><rect width="400" height="150" fill="#bfe8ff"/><rect y="150" width="400" height="90" fill="#8fcf68"/>
+        <circle cx="360" cy="34" r="18" fill="#ffd36b"/>
+        <rect x="100" y="88" width="22" height="138" rx="6" fill="#9a6b4f"/>
+        <circle cx="111" cy="58" r="50" fill="#3f9b57"/><circle cx="76" cy="82" r="30" fill="#3f9b57"/><circle cx="146" cy="82" r="30" fill="#3f9b57"/>
+        <circle cx="96" cy="44" r="6" fill="#e85d3a"/><circle cx="130" cy="66" r="6" fill="#e85d3a"/>
+        <rect x="324" y="186" width="72" height="48" fill="#a8733d"/></svg>
+      <div class="wd" id="wd" style="left:${30 / 4}%;top:${226 / 2.4}%">${DINO()}</div>
+      <svg class="fg" viewBox="0 0 400 240" aria-hidden="true">
+        <circle cx="248" cy="196" r="28" fill="#3f9b57"/><circle cx="292" cy="196" r="28" fill="#3f9b57"/><circle cx="270" cy="172" r="32" fill="#4fae66"/>
+        <circle cx="262" cy="160" r="4" fill="#ff8fb3"/><circle cx="286" cy="182" r="4" fill="#fff"/>
+        <path d="M320 190 L400 190 L400 240 L320 240Z" fill="#d9a066"/><path d="M320 190 L400 190" stroke="#a8733d" stroke-width="4"/><path d="M345 206 L375 206" stroke="#a8733d" stroke-width="3" stroke-linecap="round"/></svg>
+    </div>`, p);
+    ask(J(p, G.round === 0 && T('Chyť Dina prstem a přetáhni ho.', 'Візьми Діно пальчиком і перетягни.')));
+    const sc = $('#sc'), wd = $('#wd');
+    draggable(wd, (x, y, tap) => {
+      if (tap) { say(J(T(`Dej Dina ${t.acc}.`, `Посади Діно ${t.ra}.`))); return false; }
+      const r = sc.getBoundingClientRect(), sx = (x - r.left) / r.width * 400, sy = (y - r.top) / r.height * 240;
+      const hit = PLACES.find(q => sx >= q.zone[0] && sx <= q.zone[2] && sy >= q.zone[1] && sy <= q.zone[3]);
+      if (!hit) { say(T('Ještě kousek. Zkus to znovu.', 'Ще трішки. Спробуй знову.')); return false; }
+      wd.style.transform = ''; wd.style.transition = '';
+      wd.style.left = hit.pos[0] / 4 + '%'; wd.style.top = hit.pos[1] / 2.4 + '%';
+      wd.style.transform = 'translate(-50%,-92%)';
+      wd.classList.toggle('behind', hit.z === 1);
+      if (hit === t) good(null, T(`Ano! Dino je ${t.loc}.`, `Так! Діно ${t.rl}.`));
+      else say(T(`Teď je Dino ${hit.loc}. Ale my chceme ${t.acc}.`, `Зараз Діно ${hit.rl}. А нам треба ${t.ra}.`));
+      return true;
+    });
   },
   share() {
     const n = [4, 6, 10][G.round] || 4;
     const it = any(SHARE_ITEMS);
     let mine = n, his = 0;
-    const p = T(`Rex nemá ${it.z}. Rozdělíš se s ním?`, `У Рекса нет ${it.r}. Поделишься с ним?`);
+    const p = T(`Rex nemá ${it.z}. Rozdělíš se s ním?`, `У Рекса немає ${it.r}. Поділишся з ним?`);
     shell(`<div class="share"><div class="side" id="mineSide"><div class="who" style="width:min(70%,150px);margin:0 auto">${DINO()}</div><div class="items" id="mine"></div></div>
       <div class="side" id="hisSide"><div class="who" id="rex" style="width:min(60%,130px);margin:0 auto">${REX(true)}</div><span id="face" class="hide"></span><div class="items" id="his"></div></div></div>`, p);
-    ask(J(p, G.round === 0 ? T('Přetáhni jeden Rexovi.', 'Перетащи одну Рексу.') : T('Ať mají oba stejně.', 'Чтобы у обоих было поровну.')));
+    ask(J(p, G.round === 0 ? T('Přetáhni jeden Rexovi.', 'Перетягни одну Рексу.') : T('Ať mají oba stejně.', 'Щоб в обох було порівну.')));
     const moved = toHim => {
       if (toHim) { mine--; his++; } else { mine++; his--; }
       draw();
-      if (mine === his) good($('#rex'), T('Teď mají oba stejně! Rex říká: děkuju! Dělit se je hezké.', 'Теперь у обоих поровну! Рекс говорит: спасибо! Делиться — это здорово.'));
-      else if (his > mine) say(T('Ajaj, teď má Rex víc než Dino. Vezmi jeden zpátky.', 'Ой, теперь у Рекса больше, чем у Дино. Забери одну обратно.'));
-      else say(any([T('Na!', 'На!'), T('Tady máš, Rexi!', 'Держи, Рекс!'), T('Ještě?', 'Ещё?')]));
+      if (mine === his) good($('#rex'), T('Teď mají oba stejně! Rex říká: děkuju! Dělit se je hezké.', 'Тепер в обох порівну! Рекс каже: дякую! Ділитися — це класно.'));
+      else if (his > mine) say(T('Ajaj, teď má Rex víc než Dino. Vezmi jeden zpátky.', 'Ой, тепер у Рекса більше, ніж у Діно. Забери одну назад.'));
+      else say(any([T('Na!', 'На!'), T('Tady máš, Rexi!', 'Тримай, Рексе!'), T('Ještě?', 'Ще?')]));
     };
     const draw = () => {
       $('#mine').innerHTML = Array.from({length: mine}, () => `<span class="obj" data-s="m">${it.e}</span>`).join('');
@@ -724,7 +770,7 @@ const ROUND = {
     const pairs = G.round === 0 ? 4 : 6;
     const chosen = pick(MEM, pairs);
     const deck = shuffle(chosen.concat(chosen));
-    const p = T('Najdi dva stejné obrázky.', 'Найди две одинаковые картинки.');
+    const p = T('Najdi dva stejné obrázky.', 'Знайди дві однакові картинки.');
     shell(`<div class="cards" style="--cols:4">${deck.map((c, i) => `<button class="card" data-i="${i}" aria-label="kartička">${c.e}</button>`).join('')}</div>`, p);
     ask(p);
     let first = null, lock = false, found = 0;
@@ -736,13 +782,13 @@ const ROUND = {
       if (first.c === c) {
         first.el.classList.add('matched'); el.classList.add('matched');
         found++; first = null;
-        const pair = T(`${cap(c.n)} a ${c.n}!`, `${cap(c.r)} и ${c.r}!`);
-        if (found === pairs) good(null, J(pair, T('Máš všechno!', 'Ты нашла все!')));
+        const pair = T(`${cap(c.n)} a ${c.n}!`, `${cap(c.r)} і ${c.r}!`);
+        if (found === pairs) good(null, J(pair, T('Máš všechno!', 'Ти знайшла всі!')));
         else say(J(pair, praise()));
       } else {
         lock = true;
         const f = first; first = null;
-        say(T(`${cap(c.n)}. To není stejné.`, `${cap(c.r)}. Не одинаковые.`));
+        say(T(`${cap(c.n)}. To není stejné.`, `${cap(c.r)}. Не однакові.`));
         setTimeout(() => { f.el.classList.remove('open'); el.classList.remove('open'); lock = false; }, 1600);
       }
     });
@@ -752,14 +798,14 @@ const ROUND = {
     do [main, other] = pick(CATS, 2); while (main === G.prev);
     G.prev = main;
     const set = shuffle(pick(main.items, G.round === 2 ? 4 : 3).map(x => ({...x, cat: main})).concat({...any(other.items), cat: other, odd: true}));
-    const p = T('Co sem nepatří?', 'Что здесь лишнее?');
+    const p = T('Co sem nepatří?', 'Що тут зайве?');
     shell(`<div class="items">${set.map((x, i) => `<button class="obj" data-i="${i}">${x.e}<span class="label">${esc(x.n)}</span></button>`).join('')}</div>`, p);
-    ask(J(p, G.round === 0 && T('Jeden obrázek je jiný než ostatní.', 'Одна картинка не такая, как остальные.')));
+    ask(J(p, G.round === 0 && T('Jeden obrázek je jiný než ostatní.', 'Одна картинка не така, як інші.')));
     view.querySelectorAll('.obj').forEach(b => b.onclick = () => {
       if (G.busy) return;
       const x = set[+b.dataset.i];
-      if (x.odd) good(b, T(`Ano! ${cap(x.n)}! Sem nepatří. Je to ${x.cat.one}.`, `Да! ${cap(x.r)}! Здесь лишнее. Это ${x.cat.r}.`));
-      else bad(b, T(`${cap(x.n)}! Sem patří. Je to ${x.cat.one}.`, `${cap(x.r)}! Подходит. Это ${x.cat.r}.`));
+      if (x.odd) good(b, T(`Ano! ${cap(x.n)}! Sem nepatří. Je to ${x.cat.one}.`, `Так! ${cap(x.r)}! Тут зайве. Це ${x.cat.r}.`));
+      else bad(b, T(`${cap(x.n)}! Sem patří. Je to ${x.cat.one}.`, `${cap(x.r)}! Підходить. Це ${x.cat.r}.`));
     });
   },
   listen() {
@@ -768,23 +814,23 @@ const ROUND = {
     if (G.round === 2) { // dvojitý úkol
       const [x, y] = pick(ACTIONS.slice(0, 6), 2), px = x.t(), py = y.t();
       const low = s => s.charAt(0).toLowerCase() + s.slice(1);
-      a = {e: x.e + y.e}; p = T(px.c + ' Potom… ' + low(py.c), px.r + ' Потом… ' + low(py.r));
+      a = {e: x.e + y.e}; p = T(px.c + ' Potom… ' + low(py.c), px.r + ' Потім…' + low(py.r));
     }
     shell(`<div class="items"><div class="obj" style="font-size:clamp(90px,18vw,150px)">${a.e}</div></div>
       <div class="answers"><button class="btn ok" id="ok">✔ Hotovo</button></div>
       <p style="text-align:center;color:var(--mute);font-size:15px;margin:10px 0 0">Папе: нажмите, когда она это сделала</p>`, p);
-    ask(J(G.round === 0 && T('Poslouchej pozorně!', 'Слушай внимательно!'), p));
-    $('#ok').onclick = () => { if (!G.busy) good($('#ok'), any([T('Dobře jsi poslouchala!', 'Ты хорошо слушала!'), T('Slyšela jsi to napoprvé!', 'Ты услышала с первого раза!'), T('Ty umíš krásně poslouchat!', 'Ты умеешь отлично слушать!')])); };
+    ask(J(G.round === 0 && T('Poslouchej pozorně!', 'Слухай уважно!'), p));
+    $('#ok').onclick = () => { if (!G.busy) good($('#ok'), any([T('Dobře jsi poslouchala!', 'Ти добре слухала!'), T('Slyšela jsi to napoprvé!', 'Ти почула з першого разу!'), T('Ty umíš krásně poslouchat!', 'Ти вмієш чудово слухати!')])); };
   },
   paint() {
     const pal = COLORS.slice(0, 6);
     let col = pal[0], strokes = 0;
-    const p = T('Vybarvi Dinovi vajíčko, jak chceš!', 'Раскрась Дино яичко, как хочешь!');
+    const p = T('Vybarvi Dinovi vajíčko, jak chceš!', 'Розфарбуй Діно яєчко, як хочеш!');
     shell(`<div class="paint"><div class="canvasbox"><canvas id="cv"></canvas>
         <svg viewBox="0 0 200 240"><path d="${EGG}" fill="none" stroke="#1d2b24" stroke-width="5"/></svg></div>
         <div class="pal">${pal.map((c, i) => `<button data-i="${i}" style="--c:${c.c}" aria-label="${c.f}" class="${i ? '' : 'on'}"></button>`).join('')}</div></div>
       <div class="answers"><button class="btn ok" id="ok" disabled>✔ Hotovo</button></div>`, p);
-    ask(J(p, T('Vyber si barvu a maluj prstem.', 'Выбери цвет и рисуй пальчиком.')));
+    ask(J(p, T('Vyber si barvu a maluj prstem.', 'Обери колір і малюй пальчиком.')));
     const cv = $('#cv'), box = cv.parentElement;
     const W = box.clientWidth, H = box.clientHeight, dpr = window.devicePixelRatio || 1;
     cv.width = W * dpr; cv.height = H * dpr;
@@ -799,7 +845,7 @@ const ROUND = {
     cv.addEventListener('pointermove', e => { if (!last) return; const q = loc(e); ctx.beginPath(); ctx.moveTo(...last); ctx.lineTo(...q); ctx.stroke(); last = q; });
     const up = () => {
       if (!last) return; last = null; strokes++;
-      if (strokes === 6) { $('#ok').disabled = false; say(T('To je krása! Až budeš hotová, ťukni na Hotovo.', 'Красота! Когда закончишь, нажми «Готово».')); }
+      if (strokes === 6) { $('#ok').disabled = false; say(T('To je krása! Až budeš hotová, ťukni na Hotovo.', 'Краса! Коли закінчиш, натисни «Готово».')); }
     };
     cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
     view.querySelectorAll('.pal button').forEach(b => b.onclick = () => {
@@ -807,7 +853,7 @@ const ROUND = {
       view.querySelectorAll('.pal button').forEach(x => x.classList.toggle('on', x === b));
       say(T(col.f + '!', col.rf + '!'));
     });
-    $('#ok').onclick = () => { if (!G.busy) good(cv, T('To je ale krásné vajíčko!', 'Какое красивое яичко!')); };
+    $('#ok').onclick = () => { if (!G.busy) good(cv, T('To je ale krásné vajíčko!', 'Яке гарне яєчко!')); };
   },
   seq() {
     const type = G.round === 0 ? 'AB' : G.round === 1 ? any(['AAB', 'ABB']) : 'ABC';
@@ -818,10 +864,10 @@ const ROUND = {
     const shown = full.slice(0, 5), answer = full[5];
     const others = shuffle(objs.filter(o => o !== answer)).concat(shuffle(MEM.filter(o => !objs.includes(o))));
     const opts = shuffle([answer, ...others.slice(0, 2)]);
-    const p = T('Co bude dál?', 'Что будет дальше?');
+    const p = T('Co bude dál?', 'Що буде далі?');
     shell(`<div class="seq">${shown.map(o => `<span>${o.e}</span>`).join('')}<span class="q" id="q">?</span></div>
       <div class="answers">${opts.map((o, i) => `<button class="obj" data-i="${i}">${o.e}<span class="label">${esc(o.n)}</span></button>`).join('')}</div>`, p);
-    ask(J(p, G.round === 0 && T('Ťukni na obrázek, který přijde potom.', 'Нажми на картинку, которая будет следующей.')));
+    ask(J(p, G.round === 0 && T('Ťukni na obrázek, který přijde potom.', 'Натисни на картинку, яка буде наступною.')));
     view.querySelectorAll('.answers .obj').forEach(b => b.onclick = () => {
       if (G.busy) return;
       const o = opts[+b.dataset.i];
@@ -846,7 +892,7 @@ function finale() {
     <p>Maminka děkuje za pomoc. Dostáváš velkou hvězdu! 🌟</p>
     <div class="row"><button class="btn big" id="newtrip">Nová cesta ↻</button></div>
     <div class="hint"><b>Папе:</b> путь пройден (всего прогулок: ${trips}). Самое время для обещанной награды — мультик или наклейка 🙂 Спросите по-чешски: <i>„Co tě nejvíc bavilo?“</i> (Что больше всего понравилось?)</div></section>`;
-  say(J(T('Hurá! Dino je doma u maminky! Maminka říká: děkuju, že jsi mu pomohla!', 'Ура! Дино дома у мамы! Мама говорит: спасибо, что ты ему помогла!'), praise(), T('Dostáváš velkou hvězdu!', 'Ты получаешь большую звезду!')));
+  say(J(T('Hurá! Dino je doma u maminky! Maminka říká: děkuju, že jsi mu pomohla!', 'Ура! Діно вдома у мами! Мама каже: дякую, що ти йому допомогла!'), praise(), T('Dostáváš velkou hvězdu!', 'Ти отримуєш велику зірку!')));
   $('#newtrip').onclick = () => { step = 0; store.set('step2', 0); story(); };
 }
 
