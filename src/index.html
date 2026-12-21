@@ -218,6 +218,8 @@ img{pointer-events:none}
 .wi .em{width:100%;height:auto}
 .hot::after{font-size:14cqw!important}
 .trace{background:linear-gradient(#b9e67c,#96d055)}
+.num .dots{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;align-content:flex-start;width:72px;height:26px;margin:8px auto 0;letter-spacing:0}
+.num .dots b{width:11px;height:11px;border-radius:50%;background:var(--red)}
 </style>
 </head>
 <body>
@@ -726,7 +728,7 @@ const ROUND = {
     let tapped = 0;
     const p = T(`Kolik je tu ${it.g}?`, `Скільки тут ${it.r}?`);
     shell(`<div class="items">${Array.from({length: n}, () => `<button class="obj${n > 6 ? ' sm' : ''}">${E(it.e)}</button>`).join('')}</div>
-      <div class="answers">${choices.map(k => `<button class="num" data-k="${k}">${k}${k <= 5 ? `<i>${'●'.repeat(k)}</i>` : ''}</button>`).join('')}</div>`, p);
+      <div class="answers">${choices.map(k => `<button class="num" data-k="${k}">${k}<i class="dots">${'<b></b>'.repeat(k)}</i></button>`).join('')}</div>`, p);
     ask(J(p, G.round === 0 && T('Ťukej na ně a počítej se mnou.', 'Натискай на них і рахуй зі мною.')));
     view.querySelectorAll('.obj').forEach(o => o.onclick = () => {
       if (G.busy || o.classList.contains('done')) return;
