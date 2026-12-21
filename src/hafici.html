@@ -29,7 +29,7 @@
 @keyframes hopp{50%{translate:0 -12%}}
 .story .walk{animation:walk 2.6s ease-out both}
 @keyframes walk{from{left:-14%}}
-.story .q{font:800 clamp(34px,8vw,80px)/1 'Baloo 2';color:#fff;-webkit-text-stroke:7px var(--brown);paint-order:stroke fill}
+.story .q{font:800 clamp(34px,8vw,80px)/1 'Baloo 2';color:#fff;text-shadow:var(--o3)}
 .ring{animation:ring .5s ease-in-out infinite;transform-origin:50% 5%}
 @keyframes ring{0%,100%{rotate:-14deg}50%{rotate:14deg}}
 .rain{inset:0;pointer-events:none;background:repeating-linear-gradient(102deg,transparent 0 16px,rgba(225,242,255,.75) 16px 18px,transparent 18px 41px);-webkit-mask:repeating-linear-gradient(#000 0 16px,transparent 16px 40px);mask:repeating-linear-gradient(#000 0 16px,transparent 16px 40px);animation:rain .5s linear infinite;position:absolute}
@@ -100,7 +100,7 @@
 .hid{position:absolute;transform:translate(-50%,-50%);z-index:1;line-height:0;text-align:center}
 .hid.on{z-index:4;animation:pop .5s}
 .hid img{width:100%;height:auto;display:block}
-.hid .word{display:none;color:#fff;margin-top:2px;-webkit-text-stroke:5px var(--brown);paint-order:stroke fill}.hid .word small{display:none}
+.hid .word{display:none;color:#fff;margin-top:2px;text-shadow:var(--o2)}.hid .word small{display:none}
 .hid.on .word{display:block}
 .homes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .hm{background:rgba(255,250,236,.8);border-radius:22px;padding:8px 6px;text-align:center;min-height:clamp(150px,24vh,210px);display:flex;flex-direction:column;justify-content:flex-end;box-shadow:inset 0 2px 8px rgba(150,90,30,.18)}
