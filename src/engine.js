@@ -165,6 +165,10 @@ function oops() { let p; do p = any(OOPS); while (p === lastO); lastO = p; retur
 
 /* ---------- přetahování ---------- */
 const inside = (x, y, el, pad = 24) => { const r = el.getBoundingClientRect(); return x > r.left - pad && x < r.right + pad && y > r.top - pad && y < r.bottom + pad; };
+const WORD = x => `<span class="word">${esc(x.n)}<small>${esc(x.r)}</small></span>`; // slovíčko pod obrázkem
+const PLUR = ['rukavice', 'boty', 'holinky', 'kraťasy', 'sluneční brýle', 'žabky'];
+const THIS = x => T(`${PLUR.includes(x.n) ? 'To jsou' : 'To je'} ${x.n}.`, `Це ${x.r}.`);
+const DRAGME = T('Chyť to prstem a přetáhni.', 'Візьми пальчиком і перетягни.');
 function draggable(el, onDrop, onMove) {
   el.classList.add('drag');
   el.addEventListener('pointerdown', e => {

@@ -360,12 +360,12 @@ const ROUND = {
     const sky = `<image href="${U(w === 'zima' ? 'winter' : 'bg')}" x="0" y="-26" width="400" height="267"/>`;
     shell(`<div class="dress"><div class="scene dsc"><svg viewBox="0 0 400 240" aria-hidden="true">${sky}</svg>
         <div class="dw ${w === 'zima' ? 'cold' : 'hot'}" id="dw">${DINO()}<div class="worn" id="worn"></div></div></div>
-      <div class="items clothes">${all.map((c, i) => `<button class="obj cl" data-i="${i}" aria-label="${c.n}">${E(c.e)}</button>`).join('')}</div></div>`, p);
+      <div class="items clothes">${all.map((c, i) => `<button class="obj cl" data-i="${i}" aria-label="${c.n}">${E(c.e)}${WORD(c)}</button>`).join('')}</div></div>`, p);
     ask(J(p, G.round === 0 && T('Přetáhni oblečení na Dina.', 'Перетягни одяг на Діно.')));
     const dw = $('#dw');
     view.querySelectorAll('.cl').forEach(b => draggable(b, (x, y, tap) => {
       const c = all[+b.dataset.i];
-      if (tap) { say(T(cap(c.n) + '.', cap(c.r) + '.')); return false; }
+      if (tap) { say(THIS(c)); return false; }
       if (!inside(x, y, dw, 30)) return false;
       if (!right.includes(c)) {
         bad(b, w === 'zima' ? T(`${cap(c.n)} v zimě? Brr, to by Dinovi byla zima!`, `${cap(c.r)} взимку? Бррр, Діно змерзне!`)
@@ -455,7 +455,8 @@ const ROUND = {
         const fromMe = o.dataset.s === 'm';
         draggable(o, (x, y, tap) => {
           if (G.busy) return false;
-          if (tap || inside(x, y, fromMe ? $('#hisSide') : $('#mineSide'), 0)) { moved(fromMe); return true; }
+          if (tap) { say(DRAGME); return false; }
+          if (inside(x, y, fromMe ? $('#hisSide') : $('#mineSide'), 0)) { moved(fromMe); return true; }
           return false;
         });
       });

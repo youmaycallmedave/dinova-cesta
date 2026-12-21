@@ -303,12 +303,12 @@ function dressUp(who, w, right, wrong) {
                  : T(`Venku je zima a sníh. Obleč ${who.a}, ať mu není zima!`, `Надворі зима і сніг. Одягни ${who.uaa}, щоб йому не було холодно!`);
   shell(`<div class="dress"><div class="scene dsc"><svg viewBox="0 0 400 240" aria-hidden="true"><image href="${U(rain ? 'les' : 'winter')}" x="0" y="-26" width="400" height="267"/></svg>
       <div class="dw ${rain ? '' : 'cold'}" id="dw" style="width:28%;bottom:7%">${who.img()}<div class="worn" id="worn"></div></div>${rain ? RAIN : ''}</div>
-    <div class="items clothes">${all.map(k => `<button class="obj cl" data-k="${k}" aria-label="${WEAR[k].n}">${I(k)}</button>`).join('')}</div></div>`, p);
+    <div class="items clothes">${all.map(k => `<button class="obj cl" data-k="${k}" aria-label="${WEAR[k].n}">${I(k)}${WORD(WEAR[k])}</button>`).join('')}</div></div>`, p);
   ask(J(p, G.round === 0 && T(`Přetáhni oblečení na ${who.a}.`, `Перетягни одяг на ${who.uaa}.`)));
   const dw = $('#dw');
   view.querySelectorAll('.cl').forEach(b => draggable(b, (x, y, tap) => {
     const k = b.dataset.k, c = WEAR[k];
-    if (tap) { say(T(cap(c.n) + '.', cap(c.r) + '.')); return false; }
+    if (tap) { say(THIS(c)); return false; }
     if (!inside(x, y, dw, 40)) return false;
     if (!right.includes(k)) {
       bad(b, rain ? T(`${cap(c.n)} do deště? Ajaj, ${who.n} by zmokl!`, `${cap(c.r)} у дощ? Ой, ${who.ua} промокне!`)
@@ -333,8 +333,9 @@ function exactly({n, total, img, btn, box, holder, p, first, wrong, right}) {
   const told = () => { const k = cnt(); say(k ? T(cap(FEMN[k - 1]) + '!', cap(UFEMN[k - 1]) + '!') : T('Prázdno!', 'Порожньо!')); };
   pile.querySelectorAll('button').forEach(b => draggable(b, (x, y, tap) => {
     if (G.busy) return false;
+    if (tap) { say(DRAGME); return false; }
     const inIt = b.parentElement === put;
-    if (inIt ? (tap || !inside(x, y, zone, 10)) : (tap || inside(x, y, zone, 30))) { (inIt ? pile : put).appendChild(b); told(); return true; }
+    if (inIt ? !inside(x, y, zone, 10) : inside(x, y, zone, 30)) { (inIt ? pile : put).appendChild(b); told(); return true; }
     return false;
   }));
   $('#ok').onclick = () => {
@@ -464,7 +465,7 @@ const ROUND = {
       if (!hits.length) { fb(false, [x, y]); say(J(T('Žbluňk! To je voda.', 'Хлюп! Це вода.'), phr())); return false; }
       return step1(hits[0]);
     });
-    sc.querySelectorAll('.stone').forEach(s => s.onclick = () => { if (!G.busy) step1(s); });
+    sc.querySelectorAll('.stone').forEach(s => s.onclick = () => { if (!G.busy) say(J(T('Přetáhni Bobíka na kámen.', 'Перетягни Бобіка на камінь.'), phr())); });
   },
   sizes() {
     const it = G.round === 0 ? {i: 'leaf', c: 'listy', u: 'Велике листя — для великої черепахи, маленьке — для маленької.'} : {i: 'strawberry', c: 'jahody', u: 'Великі полуниці — для великої черепахи, маленькі — для маленької.'};
@@ -508,8 +509,8 @@ const ROUND = {
         const from = +o.dataset.s;
         draggable(o, (x, y, tap) => {
           if (G.busy) return false;
-          let to = who.findIndex((_, i) => inside(x, y, $('#s' + i), 0));
-          if (tap) to = from ? 0 : has.indexOf(Math.min(...has.slice(1)), 1);
+          if (tap) { say(DRAGME); return false; }
+          const to = who.findIndex((_, i) => inside(x, y, $('#s' + i), 0));
           if (to < 0 || to === from) return false;
           has[from]--; has[to]++; draw();
           if (has.every(h => h === even)) good(null, three ? T('Všichni mají stejně! Děkujeme! Dělit se je hezké.', 'У всіх порівну! Дякуємо! Ділитися — це класно.') : T('Oba mají stejně! Flíček říká: děkuju!', 'В обох порівну! Флічек каже: дякую!'));
@@ -545,7 +546,7 @@ const ROUND = {
     let left = set.length;
     const p = T('Kdo je to ve tmě? Najdi každému jeho stín.', 'Хто це в темряві? Знайди кожному його тінь.');
     shell(`<div class="shadows">${set.map(q => `<div class="sh" data-i="${q.i}">${IMG(q.i, '')}</div>`).join('')}</div>
-      <div class="items chars">${low.map(q => `<button class="obj" data-i="${q.i}" aria-label="${q.n}">${I(q.i)}</button>`).join('')}</div>`, p);
+      <div class="items chars">${low.map(q => `<button class="obj" data-i="${q.i}" aria-label="${q.n}">${I(q.i)}${WORD(q)}</button>`).join('')}</div>`, p);
     ask(J(p, G.round === 0 && T('Přetáhni obrázek na jeho stín.', 'Перетягни картинку на її тінь.')));
     view.querySelectorAll('.chars .obj').forEach(b => draggable(b, (x, y, tap) => {
       const q = set.find(z => z.i === b.dataset.i);
@@ -593,7 +594,8 @@ const ROUND = {
     ask(J(p, G.round === 0 && T('Přetáhni správnou ozdobu na otazník.', 'Перетягни правильну прикрасу на знак питання.')));
     view.querySelectorAll('.answers .obj').forEach(b => draggable(b, (x, y, tap) => {
       const o = opts.find(z => z.i === b.dataset.i);
-      if (!tap && !inside(x, y, $('#q'), 30)) return false;
+      if (tap) { say(DRAGME); return false; }
+      if (!inside(x, y, $('#q'), 30)) return false;
       if (o !== answer) { bad(b, T(`${cap(o.n)} sem nepatří. Řekni si to nahlas.`, `${cap(o.r)} сюди не підходить. Промов ряд уголос.`)); return false; }
       const q = $('#q'); q.innerHTML = I(o.i); q.style.border = '0'; b.style.visibility = 'hidden';
       good(q, T(full.map(z => z.n).join(', ') + '!', full.map(z => z.r).join(', ') + '!'));
