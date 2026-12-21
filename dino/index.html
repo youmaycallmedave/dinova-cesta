@@ -667,13 +667,13 @@ function map(fresh) {
   G = null;
   $('#home').classList.add('hide');
   $('#again').classList.toggle('hide', !voiceOn);
-  const pts = [START, ...STOPS, GOAL].slice(0, step + 2); // jen hotové zastávky a ta další
+  const pts = [START, ...STOPS, GOAL]; // celá cesta a cíl jsou vidět, budoucí úkoly ne
   const here = posOf(Math.min(step, STOPS.length));
   const atGoal = step >= STOPS.length;
   view.innerHTML = `<div class="map" id="map">
       ${SCENERY(pts)}
       ${STOPS.slice(0, step + 1).map((s, i) => `<button class="st ${i < step ? 'done' : 'cur'}" data-i="${i}" style="left:${s.x}%;top:${s.y}%">${E(s.pic)}</button>`).join('')}
-      ${atGoal ? `<button class="goal cur" id="goal" style="left:${GOAL.x}%;top:${GOAL.y}%" aria-label="maminka">${MOM()}</button>` : ''}
+      <button class="goal ${atGoal ? 'cur' : ''}" id="goal" style="left:${GOAL.x}%;top:${GOAL.y}%" aria-label="maminka">${MOM()}</button>
       <div class="dino" id="dino" style="left:${here.x}%;top:${here.y}%"><span class="dh can" id="dh"><span class="di">${DINO(step === 0)}</span></span></div>
       <span class="hand" id="hand" style="--x0:${here.x}%;--y0:${here.y - 3}%;--x1:${(atGoal ? GOAL : STOPS[step]).x}%;--y1:${(atGoal ? GOAL : STOPS[step]).y}%">👆</span>
     </div>`;
@@ -706,7 +706,7 @@ function map(fresh) {
     if (i < step) say(J(T('Tady už jsme byli.', 'Тут ми вже були.'), praise()));
     else say(T('Přetáhni sem Dina prstem!', 'Перетягни сюди Діно пальчиком!'));
   });
-  if (atGoal) $('#goal').onclick = () => { if (!G) say(T('Přetáhni Dina domů k mamince!', 'Перетягни Діно додому до мами!')); };
+  $('#goal').onclick = () => { if (!G) say(atGoal ? T('Přetáhni Dina domů k mamince!', 'Перетягни Діно додому до мами!') : T('Tam čeká maminka. K ní jdeme!', 'Там чекає мама. Ми йдемо до неї!')); };
 
   let msg;
   if (atGoal) msg = T('Dino je skoro doma! Přetáhni ho k mamince na sopku.', 'Діно майже вдома! Перетягни його до мами на вулкан.');
