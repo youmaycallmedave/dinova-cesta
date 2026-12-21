@@ -1,9 +1,9 @@
-"""Sestaví stránky: src/*.html -> index.html, dino/index.html, pejsek/index.html.
+"""Sestaví stránky: src/*.html -> index.html, dino/index.html, pejsek/index.html, hafici/index.html.
 Do každé vloží společný styl, engine a jen ty obrázky z img/, které používá. Spuštění: python3 src/build.py"""
 import base64, json, pathlib, re
 root = pathlib.Path(__file__).resolve().parent.parent
 MIME = {'.webp': 'image/webp', '.svg': 'image/svg+xml'}
-for name, out in (('index', 'index.html'), ('dino', 'dino/index.html'), ('pejsek', 'pejsek/index.html')):
+for name, out in (('index', 'index.html'), ('dino', 'dino/index.html'), ('pejsek', 'pejsek/index.html'), ('hafici', 'hafici/index.html')):
     s = (root / f'src/{name}.html').read_text(encoding='utf-8')
     for f in ('common.css', 'engine.js'):
         s = s.replace(f'/*@{f}*/', (root / 'src' / f).read_text(encoding='utf-8'))

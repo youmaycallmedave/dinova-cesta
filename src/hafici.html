@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Hafíci">
+<meta name="theme-color" content="#7cc4f5">
+<link rel="icon" href="../img/icon.png"><link rel="apple-touch-icon" href="../img/icon.png">
+<title>Hafíci na pomoc!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/*@common.css*/
+/* ===== Hafíci na pomoc! ===== */
+.i{display:block;width:clamp(56px,10vw,96px);height:clamp(56px,10vw,96px);object-fit:contain;margin:0 auto}
+.obj{line-height:0}.obj .label{line-height:1.2}
+.sad{position:relative;display:block}
+.sad .tear{position:absolute;left:33%;top:33%;width:7%;animation:tear 2.2s ease-in infinite}
+@keyframes tear{0%{translate:0 0;opacity:0}20%{opacity:1}80%{opacity:1}100%{translate:0 170%;opacity:0}}
+.dw .chr{aspect-ratio:auto}
+.story{background-size:cover;background-position:center;width:min(100%,calc((100vh - 325px) * 1.6))}
+.storybar{margin-top:12px}
+.story .p{transform:translateX(-50%);line-height:0}
+.story .hop{animation:hopp .7s ease-in-out infinite}
+.story .hop.d{animation-delay:.25s}
+@keyframes hopp{50%{translate:0 -12%}}
+.story .walk{animation:walk 2.6s ease-out both}
+@keyframes walk{from{left:-14%}}
+.story .q{font:800 clamp(34px,8vw,80px)/1 'Baloo 2';color:#fff;-webkit-text-stroke:7px var(--brown);paint-order:stroke fill}
+.ring{animation:ring .5s ease-in-out infinite;transform-origin:50% 5%}
+@keyframes ring{0%,100%{rotate:-14deg}50%{rotate:14deg}}
+.rain{inset:0;pointer-events:none;background:repeating-linear-gradient(102deg,transparent 0 16px,rgba(225,242,255,.75) 16px 18px,transparent 18px 41px);-webkit-mask:repeating-linear-gradient(#000 0 16px,transparent 16px 40px);mask:repeating-linear-gradient(#000 0 16px,transparent 16px 40px);animation:rain .5s linear infinite;position:absolute}
+@keyframes rain{from{-webkit-mask-position:0 0;mask-position:0 0}to{-webkit-mask-position:-8px 40px;mask-position:-8px 40px}}
+.pup{position:relative;display:block}.pup > img.chr{display:block;width:100%}
+.wi img{width:100%;display:block}
+/* auto s posádkou */
+.ride{position:relative;aspect-ratio:240/178}
+.ride .v{position:absolute;left:0;bottom:0;width:100%}
+.ride .crew{position:absolute;bottom:40%;width:25%}
+/* základna */
+.base{position:relative;height:min(36vh,330px);border-radius:30px;border:10px solid #d39a55;background:center 70%/cover;box-shadow:inset 0 0 0 3px #f6d39a,0 8px 0 #9a5f26;overflow:hidden}
+.base .p{position:absolute;transform:translateX(-50%);line-height:0}
+.base .hs img{height:100%;width:auto}
+.calls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:20px}
+.call{position:relative;font:inherit;border:0;cursor:pointer;background:var(--wood);box-shadow:var(--woodsh);border-radius:26px;padding:10px 8px 14px;color:#5a3210}
+.call:active{transform:translateY(3px)}
+.call .pic{height:clamp(96px,17vh,150px);border-radius:18px;background:center/cover;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;margin-bottom:8px}
+.call .pic img{height:82%;max-width:82%;object-fit:contain}
+.call b{display:block;font-size:clamp(19px,2.4vw,25px);line-height:1.1}
+.call small{display:block;font:500 14px/1.25 system-ui,sans-serif;color:#7d6248;margin-top:3px}
+.call .bell{position:absolute;right:-4px;top:-16px;width:52px}
+.call .bell img{width:100%;display:block}
+.call.next{outline:5px solid #ffb02e;outline-offset:2px}
+@media(max-width:820px){.calls{grid-template-columns:1fr 1fr}}
+/* scény */
+.sc2{max-width:none;width:min(100%,calc((100vh - var(--off,470px)) * 1.667));min-width:min(100%,430px)}
+.scene .it{position:absolute;transform:translate(-50%,-50%);border:0;background:none;padding:0;line-height:0;z-index:3}
+.scene .it > img,.scene .d > img{max-width:none;width:100%;height:auto;display:block}
+.scene .d{position:absolute;transform:translate(-50%,-50%);line-height:0;pointer-events:none}
+.scene .zone{position:absolute;transform:translate(-50%,-50%);line-height:0}
+.scene .zone.lit{border:4px dashed #fff;border-radius:24px;background:rgba(255,255,255,.22)}
+.got{position:absolute;left:4%;right:4%;top:4%;height:52%;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;z-index:2;pointer-events:none}
+.got img{width:22%;height:auto;margin:0 1%}
+.tools{gap:4px clamp(8px,2.4vw,26px);margin-top:12px}
+.tools .obj{padding:6px 8px}
+.packrow{display:flex;align-items:center;justify-content:center;gap:clamp(12px,4vw,50px)}
+.packrow .who{width:clamp(110px,20vw,190px)}
+.bag2{position:relative;width:clamp(150px,27vw,240px)}
+.bag2 > img{width:100%;display:block}
+.bag2 .in{display:flex;justify-content:center;height:clamp(44px,7vw,66px);margin-bottom:-14px}
+.bag2 .in img{width:clamp(44px,7vw,66px);height:100%;object-fit:contain;margin:0 -4px;animation:pop .4s}
+.plank{display:grid;place-items:center;font:800 clamp(24px,4vw,38px)/1 'Baloo 2',sans-serif;color:#5a3210;background:linear-gradient(#f3c277,#d9913f);border:4px solid #2b1a10;border-radius:12px;box-shadow:0 5px 0 rgba(0,0,0,.2);height:clamp(48px,7vw,62px);padding:0;cursor:grab}
+.rung{width:clamp(84px,14vw,130px)}
+.lad{position:absolute;left:52%;top:27%;width:15%;height:68%;z-index:2}
+.lad::before,.lad::after{content:"";position:absolute;top:0;bottom:0;width:12%;background:#d08c3c;border:3px solid #2b1a10;border-radius:8px}
+.lad::before{left:-3%}.lad::after{right:-3%}
+.lad i{position:absolute;left:4%;right:4%;height:14%;border:3px dashed rgba(255,255,255,.9);border-radius:8px;display:grid;place-items:center;font:800 clamp(14px,2.4vw,24px)/1 'Baloo 2',sans-serif;color:#fff}
+.lad i.on{background:linear-gradient(#f3c277,#d9913f);border:3px solid #2b1a10;color:#5a3210}
+.climb{transition:top 1.2s ease-in-out,left .5s}
+.healbox{position:relative;width:min(56vw,calc((100vh - 470px) * .74),300px);min-width:200px}
+.healbox > img{width:100%;display:block}
+.healbox .pl{position:absolute;width:24%;transform:translate(-50%,-50%);animation:pop .4s}
+.healrow{display:flex;align-items:center;justify-content:center;gap:clamp(20px,8vw,90px)}
+.healrow .obj .i{width:clamp(84px,14vw,130px);height:clamp(60px,10vw,90px)}
+.gap{position:absolute;height:9%;top:51%;border:3px dashed #fff;background:rgba(255,255,255,.3);border-radius:8px;z-index:2}
+.gap.on{border:3px solid #2b1a10;background:linear-gradient(#f3c277,#d9913f)}
+.planks{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:10px 26px;margin-top:14px}
+.planks .pk{border:0;background:none;padding:4px 0;cursor:grab;line-height:1}
+.pk .plank{width:100%;height:clamp(26px,4vw,38px)}
+.night{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(circle at var(--lx,50%) var(--ly,80%),transparent 0 11%,rgba(10,12,50,.93) 19%)}
+.torch{position:absolute;width:13%;z-index:6!important;transform:translate(-50%,-50%);line-height:0;border:0;background:none;padding:0}
+.torch img{width:100%;height:auto;display:block}
+.hid{position:absolute;transform:translate(-50%,-50%);z-index:1;line-height:0;text-align:center}
+.hid.on{z-index:4;animation:pop .5s}
+.hid img{width:100%;height:auto;display:block}
+.hid .word{display:none;color:#fff;margin-top:2px;-webkit-text-stroke:5px var(--brown);paint-order:stroke fill}.hid .word small{display:none}
+.hid.on .word{display:block}
+.homes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.hm{background:rgba(255,250,236,.8);border-radius:22px;padding:8px 6px;text-align:center;min-height:clamp(150px,24vh,210px);display:flex;flex-direction:column;justify-content:flex-end;box-shadow:inset 0 2px 8px rgba(150,90,30,.18)}
+.hm .i{width:min(100%,130px);height:clamp(64px,10vh,100px)}
+.hm .slot{height:clamp(56px,10vh,90px)}.hm .slot img{height:100%;max-width:100%;object-fit:contain;animation:pop .4s}
+.share{grid-template-columns:repeat(var(--k),minmax(0,1fr))}
+.side{min-height:200px}
+.side .face{width:min(64%,130px);height:clamp(84px,15vw,140px);margin:0 auto;display:flex;align-items:flex-end;justify-content:center}
+.side .face .chr{max-height:clamp(84px,15vw,140px);object-fit:contain}
+.side .obj .i{width:clamp(38px,6.4vw,60px);height:clamp(38px,6.4vw,60px)}
+.exact{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px clamp(14px,4vw,44px)}
+#pile{min-height:clamp(70px,12vw,116px)}
+.feed{display:flex;align-items:flex-end;justify-content:center;gap:clamp(10px,3vw,30px);margin-top:14px}
+.feed .who{width:clamp(90px,16vw,150px)}
+.bowl{position:relative;width:clamp(210px,40vw,340px);padding-top:64px}
+.bowl > img{display:block;width:100%}
+.bowl .in{position:absolute;left:8%;right:8%;top:0;height:84px;display:flex;justify-content:center;align-items:flex-end}
+.bowl .in .obj{padding:2px;margin:0 -5px}.bowl .in .i{width:clamp(38px,6vw,56px);height:clamp(38px,6vw,56px)}
+.shout{max-width:200px;margin:0 auto}
+.conf img{width:100%}
+</style>
+</head>
+<body>
+<div id="bgart" aria-hidden="true"></div>
+<header>
+  <button class="btn hide" id="home" aria-label="Základna">🏠</button>
+  <a class="btn" id="books" href="../" aria-label="Příběhy">📚</a>
+  <h1>Hafíci na pomoc!</h1>
+  <span class="stars" id="stars">⭐ 0</span>
+  <button class="btn hide" id="again" aria-label="Zopakovat">🔊</button>
+</header>
+<main>
+  <section class="hero" id="start">
+    <div class="art" id="heroArt" style="width:min(88%,400px)"></div>
+    <h2>Hafíci na pomoc!</h2>
+    <p>Tři pejsci pomáhají každému, kdo to potřebuje.</p>
+    <button class="btn big" id="go">Jedeme! ▶</button>
+  </section>
+  <div id="view"></div>
+</main>
+<div id="cap"></div>
+
+<script>
+{
+const CSSIMG = {bg: 'les', star: 'star'};
+const PREFIX = 'hafici_', HERO = {c: 'Hafíci mají radost!', r: 'Гафчики радіють!'};
+/*@engine.js*/
+
+/* ---------- tým ---------- */
+const I = (n, cls = 'i') => IMG(n, cls);
+/* oblečení: n = česky, a = koho/co, r/ra = ukrajinsky, s = [x, y, šířka] v % postavy */
+const WEAR = {
+  plastenka: {n: 'pláštěnka', r: 'дощовик', s: [50, 74, 78]}, holinky: {n: 'holinky', r: 'гумові чобітки', s: [50, 94, 50]}, destnik: {n: 'deštník', r: 'парасолька', s: [84, 14, 104]},
+  bunda: {n: 'bunda', r: 'куртка', s: [50, 74, 78]}, sala: {n: 'šála', r: 'шарф', s: [52, 67, 44]}, rukavice: {n: 'rukavice', r: 'рукавиці', s: [50, 84, 62]}, boty: {n: 'boty', r: 'черевики', s: [50, 94, 54]},
+  tricko: {n: 'tričko', r: 'футболка', s: [50, 76, 74]}, zabky: {n: 'žabky', r: 'шльопанці', s: [50, 94, 34]}, bryle: {n: 'sluneční brýle', r: 'сонячні окуляри', s: [50, 31, 54]}, klobouk: {n: 'klobouk', r: 'капелюх', s: [50, 7, 76]},
+  kratasy: {n: 'kraťasy', r: 'шорти'}, vesta: {n: 'reflexní vesta', r: 'світловідбивний жилет', s: [50, 76, 62]}, helma: {n: 'helma', r: 'каска', s: [50, 8, 62]}
+};
+const ZW = {satek1: 3, satek2: 3, satek3: 3, zabky: 1, boty: 1, holinky: 1, plastenka: 2, bunda: 2, tricko: 2, vesta: 2, sala: 4, rukavice: 4, bryle: 4, klobouk: 5, helma: 5, destnik: 6};
+const SCARF = [50, 64, 50];
+const worn = k => { const [x, y, w] = WEAR[k] ? WEAR[k].s : SCARF; return `<span class="wi" style="left:${x}%;top:${y}%;width:${w}%;z-index:${ZW[k]}">${IMG(k, '')}</span>`; };
+const pup = (img, scarf) => (...on) => `<span class="pup">${IMG(img)}<span class="worn">${worn(scarf)}${on.map(worn).join('')}</span></span>`;
+const BOB = pup('dog1', 'satek1'), FLI = pup('dog2', 'satek2'), ZLA = pup('dog3', 'satek3');
+const B = {n: 'Bobík', a: 'Bobíka', d: 'Bobíkovi', ua: 'Бобік', uaa: 'Бобіка', uad: 'Бобіку', img: BOB};
+const F = {n: 'Flíček', a: 'Flíčka', d: 'Flíčkovi', ua: 'Флічек', uaa: 'Флічека', uad: 'Флічеку', img: FLI};
+const Z = {n: 'Zlatka', a: 'Zlatku', d: 'Zlatce', ua: 'Златка', uaa: 'Златку', uad: 'Златці', img: ZLA};
+const sadly = img => `<span class="sad">${img}<img class="tear" src="${U('slza')}" alt=""></span>`;
+const RIDE = (v, extra = '') => `<div class="ride">${[[ZLA, 17], [FLI, 37], [BOB, 57]].map(([d, x]) => `<div class="crew" style="left:${x - 12.5}%">${d()}</div>`).join('')}${extra}<img class="v" src="${U(v)}" alt="" draggable="false"></div>`;
+
+/* ---------- obrázky příběhu ---------- */
+const P = (h, x, b, w, cls = '') => `<div class="p ${cls}" style="left:${x}%;bottom:${b}%;width:${w}%">${h}</div>`;
+const Q = (x, y) => `<div class="q" style="left:${x}%;top:${y}%">?</div>`;
+const RAIN = '<div class="rain"></div>';
+const BELL = P(IMG('zvonek'), 50, 62, 13, 'ring');
+
+/* ---------- společné úkoly ---------- */
+const FEM = ['jednu', 'dvě', 'tři', 'čtyři', 'pět', 'šest'];
+const FEMN = ['jedna', 'dvě', 'tři', 'čtyři', 'pět', 'šest'];
+const UFEM = ['одну', 'дві', 'три', 'чотири', 'п’ять', 'шість'];
+const UFEMN = ['одна', 'дві', 'три', 'чотири', 'п’ять', 'шість'];
+
+const SHOUT = () => { // společné zvolání
+  const p = T('Zavolej s námi: Hafíci, na pomoc!', 'Гукни разом з нами: «Гафчики, на допомогу!»');
+  shell(`<div class="shout">${IMG('zvonek')}</div><div class="answers"><button class="btn ok" id="ok">✔ Hotovo</button></div>`, p);
+  ask(p);
+  $('#ok').onclick = () => { if (!G.busy) good($('#ok'), T('Haf, haf! Slyšíme tě!', 'Гав-гав! Ми тебе чуємо!')); };
+};
+const TELL = (img, p, ok) => () => { // řekni to nahlas
+  shell(`<div class="shout">${img()}</div><div class="answers"><button class="btn ok" id="ok">✔ Hotovo</button></div>`, p);
+  ask(p);
+  $('#ok').onclick = () => { if (!G.busy) good($('#ok'), ok); };
+};
+
+const WX = {
+  rain: {bg: 'les', p: ['Venku prší.', 'Надворі дощ.'], no: ['V dešti nám nepomůže.', 'Під дощем не допоможе.'], ok: ['nezmokne', 'не промокне']},
+  snow: {bg: 'winter', p: ['Venku je zima a sníh.', 'Надворі зима і сніг.'], no: ['Ve sněhu by byla zima!', 'У снігу буде холодно!'], ok: ['nezmrzne', 'не змерзне']},
+  sun: {bg: 'les', p: ['Venku svítí sluníčko a je horko.', 'Надворі світить сонечко і спекотно.'], no: ['V tom by bylo moc horko!', 'У цьому буде дуже спекотно!'], ok: ['je připravená', 'готова']},
+  night: {bg: 'vecer', p: ['Venku je tma.', 'Надворі темно.'], no: ['To ve tmě nepotřebujeme.', 'У темряві це не потрібно.'], ok: ['bude vidět i ve tmě', 'буде видно і в темряві']}
+};
+const DRESS = (who, w, right, wrong) => () => {
+  const wx = WX[w], all = shuffle([...right, ...wrong]);
+  let need = right.length;
+  const p = T(`${wx.p[0]} Co si ${who.n} oblékne?`, `${wx.p[1]} Що ${who.ua} одягне?`);
+  shell(`<div class="dress"><div class="scene dsc"><svg viewBox="0 0 400 240" aria-hidden="true"><image href="${U(wx.bg)}" x="0" y="-26" width="400" height="267"/></svg>
+      <div class="dw ${w === 'snow' ? 'cold' : ''}" id="dw" style="width:28%;bottom:7%">${who.img()}<div class="worn" id="worn"></div></div>${w === 'rain' ? RAIN : ''}</div>
+    <div class="items clothes">${all.map(k => `<button class="obj cl" data-k="${k}" aria-label="${WEAR[k].n}">${I(k)}${WORD(WEAR[k])}</button>`).join('')}</div></div>`, p);
+  ask(J(p, T(`Přetáhni oblečení na ${who.a}.`, `Перетягни одяг на ${who.uaa}.`)));
+  const dw = $('#dw');
+  view.querySelectorAll('.cl').forEach(b => draggable(b, (x, y, tap) => {
+    const k = b.dataset.k, c = WEAR[k];
+    if (tap) { say(THIS(c)); return false; }
+    if (!inside(x, y, dw, 40)) return false;
+    if (!right.includes(k)) { bad(b, J(THIS(c), T(...wx.no))); return false; }
+    $('#worn').insertAdjacentHTML('beforeend', worn(k)); b.remove();
+    if (--need === 0) { dw.classList.remove('cold'); good(dw, T(`Hotovo! ${who.n} ${wx.ok[0]}.`, `Готово! ${who.ua} ${wx.ok[1]}.`)); }
+    else { fb(true, dw); say(T(`${cap(c.n)}! Správně.`, `${cap(c.r)}! Правильно.`)); }
+    return true;
+  }));
+};
+
+const TOOLS = { // n = kdo/co, a = koho/co
+  zebrik: {n: 'žebřík', a: 'žebřík', r: 'драбина', ra: 'драбину', why: ['Vylezeme po něm nahoru.', 'По ній виліземо нагору.']},
+  lano: {n: 'lano', a: 'lano', r: 'мотузка', ra: 'мотузку', why: ['Lano drží pevně.', 'Мотузка міцно тримає.']},
+  naplast: {n: 'náplast', a: 'náplast', r: 'пластир', ra: 'пластир', why: ['Ta pomůže, když něco bolí.', 'Він допоможе, коли щось болить.']},
+  lopata: {n: 'lopata', a: 'lopatu', r: 'лопата', ra: 'лопату', why: ['Budeme kopat sníh.', 'Будемо копати сніг.']},
+  termoska: {n: 'termoska', a: 'termosku', r: 'термос', ra: 'термос', why: ['Je v ní teplý čaj.', 'У ньому теплий чай.']},
+  kladivo: {n: 'kladivo', a: 'kladivo', r: 'молоток', ra: 'молоток', why: ['Ťuk, ťuk! Opravíme most.', 'Тук-тук! Полагодимо міст.']},
+  baterka: {n: 'baterka', a: 'baterku', r: 'ліхтарик', ra: 'ліхтарик', why: ['Posvítí nám ve tmě.', 'Посвітить нам у темряві.']}
+};
+const PACK = (who, need, extra) => () => {
+  const all = shuffle([...need, ...extra]);
+  let at = 0;
+  const phr = () => T(`Dej do batohu ${TOOLS[need[at]].a}.`, `Поклади в рюкзак ${TOOLS[need[at]].ra}.`);
+  shell(`<div class="packrow"><div class="who">${who.img()}</div><div class="bag2" id="bag"><div class="in"></div>${IMG('batoh', '')}</div></div>
+    <div class="items tools">${all.map(k => `<button class="obj" data-k="${k}" aria-label="${TOOLS[k].n}">${I(k)}${WORD(TOOLS[k])}</button>`).join('')}</div>`, phr());
+  ask(phr());
+  const bag = $('#bag');
+  view.querySelectorAll('.tools .obj').forEach(b => draggable(b, (x, y, tap) => {
+    if (G.busy) return false;
+    const k = b.dataset.k, t = TOOLS[k];
+    if (tap) { say(THIS(t)); return false; }
+    if (!inside(x, y, bag, 24)) return false;
+    if (k !== need[at]) { bad(b, J(THIS(t), T(`Hledáme ${TOOLS[need[at]].a}.`, `Шукаємо ${TOOLS[need[at]].ra}.`))); return false; }
+    b.remove(); bag.querySelector('.in').insertAdjacentHTML('beforeend', IMG(k, ''));
+    const done = T(`${cap(t.n)}! ${t.why[0]}`, `${cap(t.r)}! ${t.why[1]}`);
+    if (++at === need.length) good(bag, done);
+    else { fb(true, bag); $('.prompt').textContent = phr().c; ask(J(done, phr())); }
+    return true;
+  }));
+};
+
+/* jízda po cestě */
+const DRIVE = ({v, bg, d, end, w = 40, h = 40, to, arr}) => () => {
+  const bus = v === 'hafobus', p = T(`Jedeme ${to[0]}!`, `Їдемо ${to[1]}!`);
+  const snow = bg === 'winter', dark = bg === 'vecer';
+  shell(`<svg class="trace" id="tr" viewBox="0 0 300 150" style="background:${snow ? 'linear-gradient(#e6f5ff,#c5e3f6)' : dark ? 'linear-gradient(#35407a,#3c5b52)' : ''}">
+      ${[[30, 20], [262, 128], [140, 16], [196, 136]].map(([x, y]) => `<image href="${U('bush')}" x="${x - 14}" y="${y - 12}" width="28" height="22" ${snow ? 'style="filter:grayscale(.7) brightness(1.5)"' : dark ? 'style="filter:brightness(.55)"' : ''}/>`).join('')}
+      <path d="${d}" fill="none" stroke="${snow ? '#9fc6df' : '#a98d5c'}" stroke-width="37" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="${d}" fill="none" stroke="${snow ? '#fff' : '#ecd9ab'}" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
+      <path id="done" d="${d}" fill="none" stroke="#8fce7a" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="${d}" fill="none" stroke="#b98a4f" stroke-width="2" stroke-dasharray="6 7" stroke-linecap="round"/>
+      <path id="ref" d="${d}" fill="none" stroke="none"/><image id="endT" href="${U(end)}" width="${w}" height="${h}"/>
+      <g id="car">${[['dog3', -20], ['dog2', -9], ['dog1', 2]].map(([n, x]) => `<image href="${U(n)}" x="${x}" y="-28" width="16" height="20"/>`).join('')}<image href="${U(v)}" x="-28" y="-24" width="56" height="35"/></g>
+    </svg>`, p);
+  const what = bus ? ['autobus', 'автобус', 'autobusu', 'автобуса'] : ['sáně', 'санчата', 'saní', 'санчат'];
+  ask(J(p, T(`Polož prst na ${what[0]} a pomalu jeď po cestě.`, `Постав пальчик на ${what[1]} і повільно їдь по дорозі.`)));
+  const svg = $('#tr'), ref = $('#ref'), done = $('#done'), L = ref.getTotalLength(), N = 30;
+  const pt = Array.from({length: N + 1}, (_, i) => ref.getPointAtLength(L * i / N));
+  $('#endT').setAttribute('x', pt[N].x - w / 2); $('#endT').setAttribute('y', pt[N].y - h * .7);
+  let idx = 0, drawing = false, cheered = false;
+  const put = () => { $('#car').setAttribute('transform', `translate(${pt[idx].x} ${pt[idx].y})`); done.setAttribute('stroke-dasharray', idx ? `${L * idx / N} ${L}` : `0 ${L * 2}`); done.style.opacity = idx ? 1 : 0; };
+  put();
+  const toSvg = e => { const q = svg.createSVGPoint(); q.x = e.clientX; q.y = e.clientY; return q.matrixTransform(svg.getScreenCTM().inverse()); };
+  svg.addEventListener('pointerdown', e => {
+    e.preventDefault(); if (G.busy) return;
+    const q = toSvg(e);
+    if (Math.hypot(q.x - pt[idx].x, q.y - pt[idx].y + 8) > 40) { say(T(`Začni u ${what[2]}.`, `Почни від ${what[3]}.`)); return; }
+    drawing = true; try { svg.setPointerCapture(e.pointerId); } catch (_) {}
+  });
+  svg.addEventListener('pointermove', e => {
+    if (!drawing || G.busy) return;
+    const q = toSvg(e);
+    while (idx < N && Math.hypot(q.x - pt[idx + 1].x, q.y - pt[idx + 1].y) < 28) idx++;
+    put();
+    if (idx >= N / 2 && !cheered) { cheered = true; say(bus ? T('Tú, tú! Už jsme v půlce cesty!', 'Бі-біп! Ми вже на половині дороги!') : T('Jupí, to klouže! Už jsme v půlce!', 'Юху, як ковзає! Ми вже на половині!')); }
+    if (idx >= N) { drawing = false; good(null, T(...arr)); }
+  });
+  const stop = () => { if (drawing && idx < N) say(T(`Pokračuj od ${what[2]}.`, `Продовжуй від ${what[3]}.`)); drawing = false; };
+  svg.addEventListener('pointerup', stop); svg.addEventListener('pointercancel', stop);
+};
+
+/* odnes všechno na místo: items [{i, x, y, w, t}], zone {x, y, w, h?, html} */
+const CARRY = ({bg, back = '', items, zone, p, hint, each, done, collect, fx = ''}) => () => {
+  shell(`<div class="scene sc2" id="sc" style="--off:380px;background:center/cover url('${U(bg)}')">${back}
+      <div class="zone ${zone.html ? '' : 'lit'}" id="zone" style="left:${zone.x}%;top:${zone.y}%;width:${zone.w}%;${zone.h ? `height:${zone.h}%` : ''}">${zone.html || ''}${collect ? '<div class="got"></div>' : ''}</div>
+      ${items.map((q, i) => `<button class="it" data-i="${i}" style="left:${q.x}%;top:${q.y}%;width:${q.w}%">${IMG(q.i, '')}</button>`).join('')}${fx}</div>`, p);
+  ask(J(p, hint));
+  let n = 0;
+  view.querySelectorAll('.it').forEach(b => draggable(b, (x, y, tap) => {
+    if (G.busy) return false;
+    const q = items[+b.dataset.i];
+    if (tap) { say(q.t || DRAGME); return false; }
+    if (!inside(x, y, $('#zone'), 14)) return false;
+    n++; b.remove();
+    if (collect) $('#zone .got').insertAdjacentHTML('beforeend', IMG(q.i, ''));
+    if (n === items.length) good($('#zone'), done);
+    else { fb(true, $('#zone')); say(each(n, q)); }
+    return true;
+  }));
+};
+
+/* rozděl spravedlivě */
+const SHARE = (it, who, n, p, done) => () => {
+  const even = n / who.length, has = who.map((_, i) => i ? 0 : n);
+  shell(`<div class="share" style="--k:${who.length}">${who.map((w, i) => `<div class="side" id="s${i}"><div class="face"><div style="width:100%">${w()}</div></div><div class="items"></div></div>`).join('')}</div>`, p);
+  ask(J(p, DRAGME));
+  const draw = () => {
+    who.forEach((_, i) => { $(`#s${i} .items`).innerHTML = Array.from({length: has[i]}, () => `<span class="obj" data-s="${i}">${I(it)}</span>`).join(''); });
+    view.querySelectorAll('.share .obj').forEach(o => {
+      const from = +o.dataset.s;
+      draggable(o, (x, y, tap) => {
+        if (G.busy) return false;
+        if (tap) { say(DRAGME); return false; }
+        const to = who.findIndex((_, i) => inside(x, y, $('#s' + i), 0));
+        if (to < 0 || to === from) return false;
+        has[from]--; has[to]++; draw();
+        if (has.every(h => h === even)) good(null, done);
+        else if (to && has[to] > even) { fb(false, $('#s' + to)); say(T('Ajaj, to je moc! Vezmi jednu zpátky.', 'Ой, забагато! Забери одну назад.')); }
+        else say(any([T('Na, tady máš!', 'На, тримай!'), T('Pro tebe!', 'Це тобі!'), T('Dobrou chuť!', 'Смачного!')]));
+        return true;
+      });
+    });
+  };
+  draw();
+};
+
+/* dej přesně tolik */
+const GIVE = (n, total, it, who, p, few, many, right) => () => {
+  shell(`<div class="items" id="pile">${Array.from({length: total}, () => `<button class="obj">${I(it)}</button>`).join('')}</div>
+    <div class="exact"><div class="feed"><div class="who">${who()}</div><div class="bowl"><img src="${U('miska')}" alt="" draggable="false"><div class="in" id="bin"></div></div></div><button class="btn ok" id="ok">✔ Hotovo</button></div>`, p);
+  ask(J(p, T('Pak ťukni na Hotovo.', 'Потім натисни «Hotovo».')));
+  const pile = $('#pile'), put = $('#bin'), zone = put.parentElement, cnt = () => put.children.length;
+  pile.querySelectorAll('button').forEach(b => draggable(b, (x, y, tap) => {
+    if (G.busy) return false;
+    if (tap) { say(DRAGME); return false; }
+    const inIt = b.parentElement === put;
+    if (inIt ? inside(x, y, zone, 10) : !inside(x, y, zone, 30)) return false;
+    (inIt ? pile : put).appendChild(b);
+    const k = cnt();
+    say(k > 6 ? many : k ? T(cap(FEMN[k - 1]) + '!', cap(UFEMN[k - 1]) + '!') : T('Prázdno!', 'Порожньо!'));
+    return true;
+  }));
+  $('#ok').onclick = () => { if (G.busy) return; const k = cnt(); if (k === n) good(zone, right); else bad(zone, k < n ? few : many); };
+};
+
+/* ---------- jedinečné úkoly ---------- */
+const LADDER = () => {
+  const p = T('Postav žebřík! Příčky dej od jedné do pěti.', 'Збудуй драбину! Щаблі став від одного до п’яти.');
+  let at = 1;
+  shell(`<div class="scene sc2" id="sc" style="background:center/cover url('${U('les')}')">
+      <div class="d" style="left:33%;top:50%;width:46%">${IMG('tree', '')}</div><div class="d" style="left:45%;top:27%;width:10%;z-index:3">${IMG('cat1', '')}</div>
+      <div class="lad" id="lad">${[1, 2, 3, 4, 5].map(n => `<i data-n="${n}" style="bottom:${(n - 1) * 19 + 5}%">${n}</i>`).join('')}</div>
+      <div class="d climb" id="bob" style="left:80%;top:76%;width:14%;z-index:4">${BOB()}</div></div>
+    <div class="planks">${shuffle([1, 2, 3, 4, 5]).map(n => `<button class="plank rung" data-n="${n}">${n}</button>`).join('')}</div>`, p);
+  ask(J(p, T('Kde je jednička?', 'Де одиничка?')));
+  view.querySelectorAll('.rung').forEach(b => draggable(b, (x, y, tap) => {
+    if (G.busy) return false;
+    const n = +b.dataset.n;
+    if (tap) { say(T(`To je ${NUMS[n - 1]}.`, `Це ${RNUMS[n - 1]}.`)); return false; }
+    if (!inside(x, y, $('#lad'), 40)) return false;
+    if (n !== at) { bad(b, T(`To je ${NUMS[n - 1]}. Teď hledáme ${at === 1 ? 'jedničku' : 'číslo ' + NUMS[at - 1]}.`, `Це ${RNUMS[n - 1]}. Зараз шукаємо число ${RNUMS[at - 1]}.`)); return false; }
+    const s = $(`#lad i[data-n="${n}"]`); s.classList.add('on'); b.style.visibility = 'hidden';
+    if (++at > 5) { const c = $('#bob'); c.style.left = '59%'; c.style.top = '38%'; good(null, T('Jedna, dva, tři, čtyři, pět! Bobík leze nahoru.', 'Один, два, три, чотири, п’ять! Бобік лізе нагору.')); }
+    else { fb(true, s); say(T(`${cap(NUMS[n - 1])}! A co je dál?`, `${cap(RNUMS[n - 1])}! А що далі?`)); }
+    return true;
+  }));
+};
+
+const PARTS = [
+  {n: 'ouško', d: 'na ouško', r: 'вушко', rd: 'на вушко', at: [[25, 16], [73, 14]]}, {n: 'nosík', d: 'na nosík', r: 'носик', rd: 'на носик', at: [[52, 38]]},
+  {n: 'bříško', d: 'na bříško', r: 'животик', rd: 'на животик', at: [[54, 68]]}, {n: 'ocásek', d: 'na ocásek', r: 'хвостик', rd: 'на хвостик', at: [[13, 72]]}, {n: 'tlapka', d: 'na tlapku', r: 'лапка', rd: 'на лапку', at: [[40, 93], [66, 93]]}
+];
+const HEAL = () => {
+  const todo = pick(PARTS, 3);
+  let at = 0;
+  const phr = () => T(`Dej náplast ${todo[at].d}.`, `Наклей пластир ${todo[at].rd}.`);
+  shell(`<div class="healrow"><div class="healbox" id="hb">${IMG('cat1', '')}</div><button class="obj" id="np">${I('naplast')}${WORD({n: 'náplast', r: 'пластир'})}</button></div>`, phr());
+  ask(J(phr(), T('Přetáhni ji tam, kde to bolí.', 'Перетягни його туди, де болить.')));
+  const hb = $('#hb');
+  draggable($('#np'), (x, y, tap) => {
+    if (G.busy) return false;
+    if (tap) { say(phr()); return false; }
+    if (!inside(x, y, hb, 14)) return false;
+    const r = hb.getBoundingClientRect(), px = (x - r.left) / r.width * 100, py = (y - r.top) / r.height * 100;
+    let best = null, bd = 1e9;
+    PARTS.forEach(q => q.at.forEach(a => { const d = Math.hypot((px - a[0]), (py - a[1]) * 1.3); if (d < bd) { bd = d; best = {q, a}; } }));
+    if (bd > 30) { say(phr()); return false; }
+    if (best.q !== todo[at]) { fb(false, [x, y]); say(T(`Tady je ${best.q.n}. Dej náplast ${todo[at].d}.`, `Тут ${best.q.r}. Наклей пластир ${todo[at].rd}.`)); return false; }
+    hb.insertAdjacentHTML('beforeend', `<img class="pl" src="${U('naplast')}" alt="" style="left:${best.a[0]}%;top:${best.a[1]}%">`);
+    if (++at === 3) good(hb, T('Už to nebolí! Micka přede: vrrr.', 'Вже не болить! Міцка муркоче: мур-р-р.'));
+    else { fb(true, [x, y]); $('.prompt').textContent = phr().c; ask(J(T('Pofouknout… a už to nebolí!', 'Подмухати… і вже не болить!'), phr())); }
+    return false;
+  });
+};
+
+const LENS = [{k: 0, n: 'krátké', r: 'коротка', w: 11}, {k: 1, n: 'střední', r: 'середня', w: 18}, {k: 2, n: 'dlouhé', r: 'довга', w: 27}];
+const BRIDGE = () => {
+  const order = shuffle(LENS), p = T('Oprav most! Které prkno se kam hodí?', 'Полагодь міст! Яка дошка куди підходить?');
+  let x0 = 18, left = 3;
+  const gaps = order.map(q => { const g = `<div class="gap" data-k="${q.k}" style="left:${x0}%;width:${q.w}%"></div>`; x0 += q.w + 4; return g; }).join('');
+  shell(`<div class="scene sc2" id="sc"><svg viewBox="0 0 400 240" aria-hidden="true"><image href="${U('les')}" x="0" y="-70" width="400" height="267"/><rect y="126" width="400" height="114" fill="#84c23c"/>
+        <path d="M62 126H338L322 240H78Z" fill="#4fb4ee" stroke="#8a5a2b" stroke-width="7"/><g stroke="#e4f6ff" stroke-width="4" stroke-linecap="round" fill="none"><path d="M110 176q12-8 24 0M190 196q12-8 24 0M260 170q12-8 24 0M150 222q12-8 24 0M236 222q12-8 24 0"/></g>
+        <g fill="#8a5226" stroke="#2b1a10" stroke-width="3">${[66, 334].map(x => `<rect x="${x - 6}" y="108" width="12" height="70" rx="3"/>`).join('')}</g><path d="M66 112H334" stroke="#2b1a10" stroke-width="5" opacity=".5"/></svg>
+      ${gaps}<div class="d" style="left:8%;top:40%;width:17%;z-index:3" id="din">${IMG('dino-sad')}</div><div class="d" style="left:92%;top:32%;width:20%"><div style="scale:-1 1">${IMG('mom')}</div></div></div>
+    <div class="planks" id="pks">${shuffle(LENS).map(q => `<button class="pk" data-k="${q.k}" style="width:${q.w}%"><span class="plank"></span>${WORD(q)}</button>`).join('')}</div>`, p);
+  ask(T('Které prkno se vejde do mezery? Přetáhni ho.', 'Яка дошка влізе в проміжок? Перетягни її.'));
+  const sync = () => { const w = $('#sc') && $('#sc').offsetWidth; if (w) view.querySelectorAll('.pk').forEach(b => { b.style.width = LENS[+b.dataset.k].w * w / 100 + 'px'; }); };
+  sync();
+  view.querySelectorAll('.pk').forEach(b => draggable(b, (x, y, tap) => {
+    if (G.busy) return false;
+    const q = LENS[+b.dataset.k];
+    if (tap) { say(T(`To je ${q.n} prkno.`, `Це ${q.r} дошка.`)); return false; }
+    const g = [...view.querySelectorAll('.gap:not(.on)')].filter(z => inside(x, y, z, 34)).sort((a, c) => dist(a, x, y) - dist(c, x, y))[0];
+    if (!g) return false;
+    const k = +g.dataset.k;
+    if (k !== q.k) { bad(b, k > q.k ? T('To prkno je moc krátké.', 'Ця дошка закоротка.') : T('To prkno je moc dlouhé.', 'Ця дошка задовга.')); return false; }
+    g.classList.add('on'); b.style.visibility = 'hidden';
+    if (--left === 0) good(null, T('Ťuk, ťuk, ťuk! Most je opravený.', 'Тук-тук-тук! Міст полагоджено.'));
+    else { fb(true, g); say(T(`${cap(q.n)} prkno! Přesně sedí.`, `${cap(q.r)} дошка! Якраз підходить.`)); }
+    return true;
+  }));
+};
+
+const LOST = [
+  {i: 'ladybug', n: 'beruška', r: 'сонечко', w: 8, home: 'leaf', hn: 'list', hr: 'листок', where: 'na listu', ur: 'на листку'}, {i: 'butterfly', n: 'motýl', r: 'метелик', w: 10, home: 'kvitek', hn: 'kytička', hr: 'квіточка', where: 'na kytičce', ur: 'на квіточці'},
+  {i: 'turtle', n: 'želvička', r: 'черепашка', w: 13, home: 'rybnik', hn: 'rybník', hr: 'ставок', where: 'u rybníka', ur: 'біля ставка'}, {i: 'cat3', n: 'koťátko', r: 'кошеня', w: 10, home: 'basket', hn: 'košík', hr: 'кошик', where: 'v košíku', ur: 'у кошику'}
+];
+const TORCH = () => {
+  const p = T('Posviť baterkou a najdi všechny čtyři!', 'Посвіти ліхтариком і знайди всіх чотирьох!');
+  const pos = shuffle([[16, 30], [38, 58], [62, 28], [84, 56]]);
+  let n = 0;
+  shell(`<div class="scene sc2" id="sc" style="--off:330px;background:center/cover url('${U('les')}')">
+      ${LOST.map((q, i) => `<div class="hid" data-i="${i}" style="left:${pos[i][0]}%;top:${pos[i][1]}%;width:${q.w + 3}%">${IMG(q.i, '')}${WORD(q)}</div>`).join('')}
+      <div class="night" id="night"></div><button class="torch" id="to" style="left:50%;top:86%">${IMG('baterka', '')}</button></div>`, p);
+  ask(T('Chyť baterku a posviť kolem sebe.', 'Візьми ліхтарик і посвіти навколо.'));
+  const sc = $('#sc'), night = $('#night'), to = $('#to');
+  const light = (x, y) => { // světlo je kousek nad prstem, aby ho ruka nezakrývala
+    if (G.busy) return;
+    const r = sc.getBoundingClientRect(), lx = (x - r.left) / r.width * 100 + 3, ly = (y - r.top) / r.height * 100 - 16;
+    night.style.setProperty('--lx', lx + '%'); night.style.setProperty('--ly', ly + '%');
+    view.querySelectorAll('.hid:not(.on)').forEach(h => {
+      const i = +h.dataset.i;
+      if (Math.hypot(lx - pos[i][0], (ly - pos[i][1]) * .6) > 8) return;
+      h.classList.add('on'); n++;
+      const q = LOST[i], c = T(`${cap(q.n)}! Už tě vidíme!`, `${cap(q.r)}! Ми тебе бачимо!`);
+      if (n === 4) good(h, c); else { fb(true, h); say(c); }
+    });
+  };
+  const r0 = sc.getBoundingClientRect(); light(r0.left + r0.width * .5, r0.top + r0.height * .95);
+  draggable(to, (x, y, tap) => {
+    if (tap) { say(DRAGME); return false; }
+    const r = sc.getBoundingClientRect(), cl = (v, a, b) => Math.max(a, Math.min(b, v));
+    to.style.left = cl((x - r.left) / r.width * 100, 6, 94) + '%'; to.style.top = cl((y - r.top) / r.height * 100, 10, 92) + '%';
+    return true;
+  }, light);
+};
+
+const HOMES = () => {
+  const set = shuffle(LOST), p = T('Kdo kde bydlí? Odnes každého domů.', 'Хто де живе? Віднеси кожного додому.');
+  let left = 4;
+  shell(`<div class="homes">${set.map(q => `<div class="hm" data-i="${q.i}"><div class="slot"></div>${I(q.home)}${WORD({n: q.hn, r: q.hr})}</div>`).join('')}</div>
+    <div class="items tools">${shuffle(set).map(q => `<button class="obj" data-i="${q.i}">${I(q.i)}${WORD(q)}</button>`).join('')}</div>`, p);
+  ask(p);
+  view.querySelectorAll('.tools .obj').forEach(b => draggable(b, (x, y, tap) => {
+    const q = LOST.find(z => z.i === b.dataset.i);
+    if (tap) { say(THIS(q)); return false; }
+    const h = [...view.querySelectorAll('.hm')].find(z => inside(x, y, z, 4));
+    if (!h) return false;
+    if (h.dataset.i !== q.i) { const o = LOST.find(z => z.i === h.dataset.i); bad(b, T(`${cap(q.n)} nebydlí ${o.where}.`, `${cap(q.r)} не живе ${o.ur}.`)); return false; }
+    h.querySelector('.slot').innerHTML = IMG(q.i, ''); b.style.visibility = 'hidden';
+    const c = T(`${cap(q.n)} bydlí ${q.where}.`, `${cap(q.r)} живе ${q.ur}.`);
+    if (--left === 0) good(h, c); else { fb(true, h); say(c); }
+    return true;
+  }));
+};
+function dist(el, x, y) { const r = el.getBoundingClientRect(); return Math.hypot(r.left + r.width / 2 - x, r.top + r.height / 2 - y); }
+
+/* ---------- výpravy ---------- */
+const S = (bg, c, r, s) => ({bg, t: T(c, r), s});
+const COUNT = (w, uw) => n => T(`${cap(NUMS[n - 1])}! Ještě ${w}!`, `${cap(RNUMS[n - 1])}! Ще ${uw}!`);
+const MISSIONS = [
+  {id: 'strom', n: 'Micka na stromě', r: 'Міцка на дереві', bg: 'les', pic: 'cat1', steps: [
+    [S('les', 'Crrr! Zvoní zvonek. Někdo potřebuje pomoc!', 'Дзень-дзень! Дзвонить дзвоник. Комусь потрібна допомога!', () => BELL + P(ZLA(), 25, 8, 17) + P(BOB(), 50, 8, 18) + P(FLI(), 75, 8, 17)),
+     S('les', 'Kočička Micka vylezla na strom a neumí dolů. A ještě k tomu prší!', 'Кицька Міцка вилізла на дерево і не вміє злізти. Та ще й дощ іде!', () => P(IMG('tree'), 50, 6, 48) + P(IMG('cat1'), 60, 58, 11) + RAIN)],
+    SHOUT,
+    DRESS(B, 'rain', ['plastenka', 'holinky', 'helma'], ['bryle', 'zabky', 'kratasy']),
+    PACK(B, ['zebrik', 'naplast'], ['lopata', 'baterka']),
+    DRIVE({v: 'hafobus', bg: 'les', d: 'M36 108 Q80 30 135 86 T262 58', end: 'tree', to: ['k Micce', 'до Міцки'], arr: ['Jsme tady! Micko, neboj se!', 'Ми тут! Міцко, не бійся!']}),
+    LADDER,
+    CARRY({bg: 'les', back: `<div class="d" style="left:30%;top:50%;width:50%">${IMG('tree', '')}</div><div class="d" style="left:56%;top:74%;width:13%">${BOB('helma')}</div>`, items: [{i: 'cat1', x: 40, y: 26, w: 13, t: T('Mňau! Pomozte mi dolů!', 'Няв! Допоможіть мені злізти!')}], zone: {x: 80, y: 78, w: 26, html: IMG('basket', '')}, p: T('Přenes Micku dolů do košíku.', 'Перенеси Міцку вниз у кошик.'), hint: DRAGME, done: T('Micka je v bezpečí!', 'Міцка в безпеці!'), collect: true}),
+    [S('les', 'Micka je dole! Ale trochu se poškrábala o větev.', 'Міцка внизу! Але трошки подряпалася об гілку.', () => P(sadly(IMG('cat1')), 40, 8, 22) + P(BOB('helma'), 68, 8, 20))],
+    HEAL,
+    SHARE('cookie', [BOB, () => IMG('cat1')], 6, T('Rozděl sušenky, ať mají oba stejně.', 'Поділи печиво, щоб в обох було порівну.'), T('Oba mají stejně! Micka říká: děkuju!', 'В обох порівну! Міцка каже: дякую!')),
+    [S('les', '„Děkuju, Hafíci! Příště polezu jen kousek,“ řekla Micka.', '«Дякую, Гафчики! Наступного разу полізу тільки трішки», — сказала Міцка.', () => P(IMG('cat1'), 78, 8, 18, 'hop') + P(RIDE('hafobus'), 36, 6, 52))]
+  ]},
+  {id: 'snih', n: 'Julinka ve sněhu', r: 'Юлінка в снігу', bg: 'winter', pic: 'turtle', steps: [
+    [S('winter', 'Crrr! Zvoní zvonek. Napadlo moc sněhu!', 'Дзень-дзень! Дзвонить дзвоник. Випало багато снігу!', () => BELL + P(ZLA(), 25, 7, 17) + P(BOB(), 50, 7, 17) + P(FLI(), 75, 7, 18)),
+     S('winter', 'Želva Julinka uvízla ve sněhu. Kouká jí jen hlava!', 'Черепаха Юлінка застрягла в снігу. Видно тільки голову!', () => P(IMG('turtle'), 50, 10, 30) + P(IMG('snih'), 60, 4, 30) + P(IMG('snih'), 44, 0, 26))],
+    SHOUT,
+    DRESS(F, 'snow', ['bunda', 'sala', 'boty', 'rukavice'], ['zabky', 'tricko']),
+    PACK(F, ['lopata', 'termoska'], ['kladivo', 'baterka']),
+    DRIVE({v: 'sane', bg: 'winter', d: 'M34 48 Q85 130 140 76 T262 100', end: 'turtle', w: 44, h: 34, to: ['k Julince', 'до Юлінки'], arr: ['Brzdíme! Julinko, už jsme tady!', 'Гальмуємо! Юлінко, ми вже тут!']}),
+    CARRY({bg: 'winter', back: `<div class="d" style="left:36%;top:66%;width:32%">${IMG('turtle', '')}</div><div class="d" style="left:10%;top:68%;width:13%">${FLI('sala')}</div>`,
+      items: [[29, 82], [40, 57], [48, 68], [37, 72], [39, 88], [49, 85]].map(([x, y]) => ({i: 'snih', x, y, w: 15, t: T('To je sníh. Studí!', 'Це сніг. Холодний!')})), zone: {x: 79, y: 62, w: 32, h: 56}, collect: true,
+      p: T('Odházej sníh z Julinky!', 'Відкидай сніг від Юлінки!'), hint: T('Přetáhni sníh na hromadu vedle.', 'Перетягни сніг на купу поруч.'), each: COUNT('kousek', 'трішки'), done: T('Šest! Julinka je venku!', 'Шість! Юлінка на волі!')}),
+    GIVE(4, 7, 'strawberry', () => IMG('turtle'), T('Julinka má hlad. Dej jí do misky čtyři jahody.', 'Юлінка голодна. Поклади їй у миску чотири полунички.'), T('To je málo. Julinka chce čtyři.', 'Замало. Юлінка хоче чотири.'), T('To je moc. Julinka chce jen čtyři.', 'Забагато. Юлінка хоче тільки чотири.'), T('Ano, čtyři! Mňam, mňam.', 'Так, чотири! Ням-ням.')),
+    TELL(() => IMG('termoska', 'i') + IMG('turtle'), T('Čaj je horký. Foukni na něj: fúúú!', 'Чай гарячий. Подмухай на нього: фууу!'), T('Teď je čaj akorát. Julince už je teplo.', 'Тепер чай саме такий, як треба. Юлінці вже тепло.')),
+    [S('winter', '„Děkuju, Hafíci!“ řekla Julinka. A všichni jeli na saních domů. Jupí!', '«Дякую, Гафчики!» — сказала Юлінка. І всі поїхали на санчатах додому. Юху!', () => P(RIDE('sane'), 40, 8, 56, 'walk') + P(IMG('turtle'), 82, 7, 22, 'hop'))]
+  ]},
+  {id: 'most', n: 'Rozbitý most', r: 'Зламаний міст', bg: 'les', pic: 'dino', steps: [
+    [S('les', 'Crrr! Zvoní zvonek. Volá maminka dinosaurka Dina!', 'Дзень-дзень! Дзвонить дзвоник. Це мама динозаврика Діно!', () => BELL + P(FLI(), 25, 8, 17) + P(ZLA(), 50, 8, 18) + P(BOB(), 75, 8, 17)),
+     S('les', 'Most přes řeku se rozbil. Dino je na jedné straně a maminka na druhé!', 'Міст через річку зламався. Діно на одному боці, а мама на другому!', () => P(`<svg viewBox="0 0 160 100"><path d="M10 0H150L130 100H30Z" fill="#4fb4ee" stroke="#8a5a2b" stroke-width="5"/><path d="M50 40q9-6 18 0M90 66q9-6 18 0" stroke="#e4f6ff" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`, 50, 0, 44) + P(IMG('dino-sad'), 15, 20, 24) + P(`<div style="scale:-1 1">${IMG('mom')}</div>`, 84, 20, 28))],
+    SHOUT,
+    DRESS(Z, 'sun', ['klobouk', 'bryle', 'zabky'], ['bunda', 'sala', 'rukavice']),
+    PACK(Z, ['kladivo', 'lano'], ['termoska', 'lopata']),
+    DRIVE({v: 'hafobus', bg: 'les', d: 'M36 40 L92 108 L150 42 L206 108 L262 60', end: 'dino', to: ['k Dinovi', 'до Діно'], arr: ['Jsme u řeky! Dino už na nás mává.', 'Ми біля річки! Діно вже нам махає.']}),
+    BRIDGE,
+    [S('les', 'Dup, dup, dup! Dino běží přes most. „Maminko!“ „Dino!“', 'Туп-туп-туп! Діно біжить через міст. «Мамо!» — «Діно!»', () => P(IMG('dino'), 40, 9, 26, 'walk') + P(`<div style="scale:-1 1">${IMG('mom')}</div>`, 72, 9, 34))],
+    SHARE('apple', [ZLA, () => IMG('dino'), () => IMG('mom')], 6, T('Rozděl jablíčka, ať mají všichni tři stejně.', 'Поділи яблучка, щоб у всіх трьох було порівну.'), T('Všichni mají stejně! Dělit se je hezké.', 'У всіх порівну! Ділитися — це класно.')),
+    [S('les', '„Děkujeme, Hafíci!“ řekl Dino a dal mamince velkou pusu.', '«Дякуємо, Гафчики!» — сказав Діно і міцно поцілував маму.', () => P(RIDE('hafobus'), 30, 6, 48) + P(IMG('dino'), 64, 8, 18, 'hop') + P(`<div style="scale:-1 1">${IMG('mom')}</div>`, 86, 8, 25))]
+  ]},
+  {id: 'noc', n: 'Ztracení v noci', r: 'Загублені вночі', bg: 'vecer', pic: 'cat3', steps: [
+    [S('vecer', 'Crrr! Je večer a zvonek zvoní. Kdo to volá?', 'Дзень-дзень! Вечір, а дзвоник дзвонить. Хто це?', () => BELL + P(ZLA(), 25, 8, 17) + P(BOB(), 50, 8, 18) + P(FLI(), 75, 8, 17)),
+     S('vecer', 'Čtyři malí kamarádi si hráli v lese a ztratili se ve tmě. Musíme je najít!', 'Четверо маленьких друзів гралися в лісі й загубилися в темряві. Треба їх знайти!', () => P(IMG('tree'), 18, 8, 28) + P(IMG('bush'), 80, 6, 30) + Q(34, 40) + Q(50, 28) + Q(64, 44))],
+    SHOUT,
+    DRESS(B, 'night', ['vesta', 'helma', 'boty'], ['bryle', 'klobouk', 'zabky']),
+    PACK(B, ['baterka', 'lano'], ['lopata', 'kladivo']),
+    DRIVE({v: 'hafobus', bg: 'vecer', d: 'M36 100 Q70 20 130 60 T200 110 T262 50', end: 'tree', to: ['do lesa', 'до лісу'], arr: ['Jsme v lese. Pšt, někdo tam šustí!', 'Ми в лісі. Тсс, там хтось шурхотить!']}),
+    TORCH,
+    CARRY({bg: 'vecer', back: '', items: [{i: 'ladybug', x: 12, y: 74, w: 8}, {i: 'butterfly', x: 24, y: 44, w: 11}, {i: 'turtle', x: 30, y: 82, w: 14}, {i: 'cat3', x: 44, y: 66, w: 11}].map((q, i) => ({...q, t: THIS(LOST[i])})), zone: {x: 74, y: 58, w: 44, html: RIDE('hafobus')}, collect: true,
+      p: T('Posaď všechny do autobusu!', 'Посади всіх в автобус!'), hint: DRAGME, each: (n, q) => T(`${cap(NUMS[n - 1])}! Pojď, nastup si!`, `${cap(RNUMS[n - 1])}! Ходи, сідай!`), done: T('Jedna, dva, tři, čtyři! Jsou tu všichni.', 'Один, два, три, чотири! Усі тут.')}),
+    HOMES,
+    TELL(() => IMG('cat3'), T('Řekni jim potichoučku: Dobrou noc!', 'Скажи їм тихесенько: «Добраніч!»'), T('Pšššt. Už všichni spí.', 'Тссс. Усі вже сплять.')),
+    [S('vecer', 'Všichni jsou doma. Hafíci jsou unavení, ale šťastní.', 'Усі вдома. Гафчики втомлені, але щасливі.', () => P(IMG('house'), 80, 12, 30) + P(RIDE('hafobus'), 36, 7, 52, 'walk'))]
+  ]}
+];
+const STOPS = MISSIONS.map(m => ({...m, rounds: m.steps.length, end: () => medal(m)}));
+const ROUND = {};
+MISSIONS.forEach(m => { ROUND[m.id] = () => {
+  const s = m.steps[G.round];
+  sky(m.bg);
+  if (Array.isArray(s)) slides(s, () => { G.round++; nextRound(); }); else s();
+}; });
+
+$('#heroArt').innerHTML = RIDE('hafobus');
+function setStars() { $('#stars').textContent = '⭐ ' + stars; }
+setStars();
+function sky(bg = 'les') { $('#bgart').style.backgroundImage = `url('${U(bg)}')`; }
+
+function slides(list, done) {
+  let i = 0;
+  const show = () => {
+    const sl = list[i];
+    view.innerHTML = `<div class="story" style="background-image:url('${U(sl.bg)}')">${sl.s()}</div><div class="storybar"><button class="btn big" id="next">Dál ▶</button></div>`;
+    ask(sl.t);
+    $('#next').onclick = () => { if (++i === list.length) done(); else show(); };
+  };
+  show();
+}
+
+/* ---------- základna: kdo volá o pomoc ---------- */
+function map() {
+  G = null; sky();
+  $('#home').classList.add('hide');
+  const done = store.get('done', {}), next = MISSIONS.findIndex(m => !done[m.id]);
+  view.innerHTML = `<div class="base" style="background-image:url('${U('les')}')">
+      <div class="p hs" style="left:20%;bottom:8%;height:76%">${IMG('house', '')}</div>
+      <div class="p" style="left:64%;bottom:5%;width:min(54%,46vh)">${RIDE('hafobus')}</div></div>
+    <div class="calls">${MISSIONS.map((m, i) => `<button class="call ${i === next ? 'next' : ''}" data-i="${i}"><span class="bell ${done[m.id] ? '' : 'ring'}">${IMG(done[m.id] ? 'odznak' : 'zvonek', '')}</span>
+      <div class="pic" style="background-image:url('${U(m.bg)}')">${IMG(m.pic, '')}</div><b>${m.n}</b><small>${m.r}</small></button>`).join('')}</div>`;
+  view.querySelectorAll('.call').forEach(b => b.onclick = () => startGame(+b.dataset.i));
+  ask(next < 0 ? T('Všem jsme pomohli! Komu pomůžeme znovu?', 'Ми всім допомогли! Кому допоможемо ще раз?') : T('Kdo volá o pomoc? Vyber si, komu pomůžeme.', 'Хто кличе на допомогу? Обери, кому допоможемо.'));
+}
+
+/* ---------- odznak na konci výpravy ---------- */
+function medal(m) {
+  G = {final: true}; sky(m.bg);
+  $('#home').classList.add('hide');
+  const d = store.get('done', {}); d[m.id] = 1; store.set('done', d);
+  const all = MISSIONS.every(q => d[q.id]);
+  const conf = Array.from({length: 16}, (_, i) => `<span class="conf" style="width:${[34, 28, 32][i % 3]}px;left:${rnd(96)}%;animation-duration:${3 + Math.random() * 3}s;animation-delay:${Math.random() * 3}s">${IMG(['star', 'kvitek', 'bone'][i % 3], '')}</span>`).join('');
+  view.innerHTML = `<section class="win">${conf}
+    <div style="width:min(30vw,24vh);margin:0 auto">${IMG('odznak', 'chr')}</div>
+    <h2>${all ? 'Zachránili jsme všechny!' : 'Zachráněno!'}</h2>
+    <div style="width:min(70vw,34vh);margin:0 auto 16px">${RIDE(m.bg === 'winter' ? 'sane' : 'hafobus')}</div>
+    <div class="row"><button class="btn big" id="base">Zpátky na základnu ▶</button></div></section>`;
+  say(all ? T('Pomohla jsi úplně všem! Jsi opravdová zachránkyně.', 'Ти допомогла геть усім! Ти справжня рятувальниця.') : T('Děkujeme za pomoc! Tady je tvůj odznak.', 'Дякуємо за допомогу! Ось твоя відзнака.'));
+  $('#base').onclick = map;
+}
+
+for (const ev of ['contextmenu', 'selectstart', 'dragstart']) addEventListener(ev, e => e.preventDefault());
+function resume() {
+  $('#start').classList.add('hide');
+  const cur = store.get('cur', null);
+  if (cur && STOPS[cur.idx]) startGame(cur.idx, Math.min(cur.round, STOPS[cur.idx].rounds - 1)); else map();
+}
+$('#go').onclick = resume;
+$('#home').onclick = () => { store.set('cur', null); map(); };
+if (step > 0 || store.get('cur', null)) resume();
+}
+</script>
+</body>
+</html>
