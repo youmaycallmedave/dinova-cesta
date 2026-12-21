@@ -7,7 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Dino">
 <meta name="theme-color" content="#1b4a2c">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E🦕%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="img/icon.png"><link rel="apple-touch-icon" href="img/icon.png">
 <title>Dinova cesta</title>
 <meta name="claude:search" content="A Czech-language adventure game for preschool children: the child drags a little dinosaur along a jungle map to get home to its mother, and at each stop solves a spoken task. Stops include counting eggs, dragging coloured eggs into a nest, tracing a path with a finger, sharing treats with a friend, a memory pairs game (pexeso), odd one out, listen-and-do tasks with a parent, colouring an egg and what comes next patterns. Every spoken line is shown as Czech text with a Russian translation for the parent.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -131,7 +131,7 @@ svg.chr{display:block;width:100%;height:auto;overflow:visible}
 .scene{position:relative;aspect-ratio:400/240;width:100%;max-width:760px;margin:0 auto;border-radius:22px;overflow:hidden;touch-action:none}
 .dress{display:flex;flex-direction:column;gap:14px;align-items:center}
 .dsc{max-width:560px}
-.dw{position:absolute;left:50%;bottom:4%;width:38%;transform:translateX(-50%);container-type:inline-size}
+.dw{position:absolute;left:50%;bottom:10%;width:38%;transform:translateX(-50%);container-type:inline-size}
 .dw.cold{animation:shiver .25s infinite}.dw.hot::after{content:'💦';position:absolute;right:2%;top:-6%;font-size:18cqw;animation:hop 1s infinite}
 @keyframes shiver{25%{transform:translateX(calc(-50% - 2px))}75%{transform:translateX(calc(-50% + 2px))}}
 .worn{position:absolute;inset:0;pointer-events:none}
@@ -146,7 +146,7 @@ svg.chr{display:block;width:100%;height:auto;overflow:visible}
 .grid5 .obj:nth-child(5n){margin-right:18px}
 .scene > svg{position:absolute;inset:0;width:100%;height:100%}
 .scene .fg{z-index:2;pointer-events:none}
-.scene .wd{position:absolute;width:17%;transform:translate(-50%,-92%);z-index:3;line-height:0;transition:left .45s cubic-bezier(.3,1.2,.6,1),top .45s cubic-bezier(.3,1.2,.6,1)}
+.scene .wd{position:absolute;width:14.5%;transform:translate(-50%,-92%);z-index:3;line-height:0;transition:left .45s cubic-bezier(.3,1.2,.6,1),top .45s cubic-bezier(.3,1.2,.6,1)}
 .scene .wd.behind{z-index:1}
 /* finále */
 .win{position:relative;text-align:center;padding:10px 0;overflow:hidden;min-height:60vh}
@@ -199,32 +199,26 @@ h1{font-size:34px}
 .win .hint{-webkit-text-stroke:0}
 .tip{background:rgba(255,248,230,.93);color:#5a3a1a;border-radius:16px;padding:8px 14px}
 .chr{overflow:visible}
+/* ===== ilustrace ===== */
+.st.lock{filter:saturate(.55);opacity:.9}
+#bgart{background:url(img/bg.webp) center bottom/cover}
+#bgart svg{display:none}
+img{pointer-events:none}
+.chr{display:block;width:100%;height:auto}
+.em{display:block;width:1.12em;height:1em;object-fit:contain;margin:0 auto}
+.map{background:#8fc832}
+.story{background:url(img/bg.webp) center/cover}
+.st .em{width:78%;height:78%}
+.st{place-content:center}
+.nest{background:url(img/nest.webp) center bottom/contain no-repeat;box-shadow:none;border-radius:0;height:180px;padding-top:26px}
+.home img:not(.em){width:min(100%,170px);height:130px;object-fit:contain}
+.wi .em{width:100%;height:auto}
+.hot::after{font-size:14cqw!important}
+.trace{background:linear-gradient(#b9e67c,#96d055)}
 </style>
 </head>
 <body>
-<div id="bgart" aria-hidden="true"><svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice">
-<defs><linearGradient id="bgsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ec2f5"/><stop offset=".55" stop-color="#bfeaff"/><stop offset="1" stop-color="#e8f8ff"/></linearGradient></defs>
-<rect width="1600" height="1000" fill="url(#bgsky)"/>
-<circle cx="1330" cy="140" r="120" fill="#fff6c8" opacity=".5"/><circle cx="1330" cy="140" r="70" fill="#ffe68a"/>
-<g fill="#fff" opacity=".95"><ellipse cx="260" cy="170" rx="120" ry="38"/><ellipse cx="330" cy="140" rx="80" ry="45"/><ellipse cx="200" cy="150" rx="60" ry="32"/>
-<ellipse cx="980" cy="230" rx="140" ry="36"/><ellipse cx="1050" cy="200" rx="80" ry="42"/><ellipse cx="910" cy="212" rx="60" ry="30"/></g>
-<path d="M0 560 L180 400 L330 500 L520 330 L700 470 L860 380 L1050 500 L1250 360 L1420 470 L1600 400 V1000 H0Z" fill="#8bb8cf"/>
-<path d="M0 560 L180 400 L330 500 L520 330 L700 470 L860 380 L1050 500 L1250 360 L1420 470 L1600 400" fill="none" stroke="#6f9db6" stroke-width="5"/>
-<path d="M1120 560 L1230 330 L1300 330 L1420 560Z" fill="#a0715a" stroke="#6e4a37" stroke-width="6" stroke-linejoin="round"/><path d="M1230 330 L1300 330 L1288 360 Q1265 345 1245 360Z" fill="#ff7a3d"/>
-<g fill="#fff" opacity=".8"><circle cx="1268" cy="300" r="26"/><circle cx="1300" cy="262" r="20"/><circle cx="1330" cy="232" r="14"/></g>
-<path d="M0 640 Q250 540 520 610 T1050 590 T1600 560 V1000 H0Z" fill="#a6dc6c" stroke="#7fb64c" stroke-width="6"/>
-<path d="M0 760 Q300 660 640 730 T1240 700 T1600 690 V1000 H0Z" fill="#86c955" stroke="#5f9f3a" stroke-width="6"/>
-<path d="M0 870 Q400 800 800 850 T1600 830 V1000 H0Z" fill="#6cb544" stroke="#4c8f30" stroke-width="6"/>
-<g stroke="#5c3a1e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
-<path d="M70 1000 Q95 760 60 540" fill="none" stroke="#7a4d28" stroke-width="34"/><path d="M70 1000 Q95 760 60 540" fill="none" stroke="#9c6a3c" stroke-width="22" stroke-dasharray="4 26"/>
-<path d="M60 540 Q-40 500 -120 600 Q-30 540 60 540 Q20 440 -60 400 Q60 430 60 540 Q120 430 230 440 Q130 470 60 540 Q180 520 250 640 Q140 560 60 540Z" fill="#3fae5a" stroke="#1f6b37"/>
-<path d="M1540 1000 Q1505 780 1545 580" fill="none" stroke="#7a4d28" stroke-width="30"/><path d="M1540 1000 Q1505 780 1545 580" fill="none" stroke="#9c6a3c" stroke-width="19" stroke-dasharray="4 24"/>
-<path d="M1545 580 Q1440 560 1380 660 Q1460 590 1545 580 Q1500 480 1420 450 Q1540 470 1545 580 Q1610 480 1720 490 Q1620 510 1545 580Z" fill="#3fae5a" stroke="#1f6b37"/>
-</g>
-<g stroke="#1f6b37" stroke-width="4" fill="#4cbb60" stroke-linejoin="round">
-<path d="M0 1000 Q40 900 160 880 Q90 930 120 1000Z"/><path d="M60 1000 Q130 880 260 900 Q170 940 200 1000Z"/>
-<path d="M1600 1000 Q1560 890 1440 880 Q1510 930 1480 1000Z"/><path d="M1540 1000 Q1470 900 1350 910 Q1430 950 1400 1000Z"/></g>
-</svg></div>
+<div id="bgart" aria-hidden="true"></div>
 
 <header>
   <button class="btn hide" id="home" aria-label="Mapa">🗺️</button>
@@ -441,7 +435,7 @@ function draggable(el, onDrop, onMove) {
     };
     const up = ev => {
       el.removeEventListener('pointermove', move); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up);
-      if (raf) { cancelAnimationFrame(raf); raf = 0; }
+      if (raf) { cancelAnimationFrame(raf); raf = 0; el.style.translate = `${lx - sx}px ${ly - sy}px`; }
       el.classList.remove('dragging');
       try { el.releasePointerCapture(ev.pointerId); } catch (_) {}
       const ok = onDrop(ev.clientX, ev.clientY, Math.hypot(ev.clientX - sx, ev.clientY - sy) < 12);
@@ -457,11 +451,11 @@ const CLOTHES = {
   zima: [{e:'🧥', n:'bunda', r:'куртка', slot:'body'}, {e:'🧣', n:'šála', r:'шарф', slot:'neck'}, {e:'🧤', n:'rukavice', r:'рукавиці', slot:'hand'}, {e:'🥾', n:'boty', r:'черевики', slot:'feet'}],
   leto: [{e:'👕', n:'tričko', r:'футболка', slot:'body'}, {e:'🩳', n:'kraťasy', r:'шорти', slot:'legs'}, {e:'🕶️', n:'sluneční brýle', r:'сонячні окуляри', slot:'eyes'}, {e:'👒', n:'klobouk', r:'капелюх', slot:'head'}, {e:'🩴', n:'žabky', r:'шльопанці', slot:'feet'}]
 };
-const SLOT = {head:[80,-4], eyes:[84,14], neck:[70,36], body:[42,58], legs:[44,78], hand:[70,62], feet:[42,92]};
+const SLOT = {bunda:[47, 68, 46], 'šála':[72, 52, 30], rukavice:[82, 78, 26], boty:[52, 95, 38], 'tričko':[47, 66, 42], 'kraťasy':[34, 84, 34], 'sluneční brýle':[84, 19, 32], klobouk:[80, 3, 46], 'žabky':[62, 95, 26]}; // x, y, šířka v % Dina
 const PETS = [{e:'🐱', k:'cat'}, {e:'🐈', k:'cat'}, {e:'🐈‍⬛', k:'cat'}, {e:'🐶', k:'dog'}, {e:'🐕', k:'dog'}, {e:'🐩', k:'dog'}];
 const BIG_ITEMS = [{e:'🐞', g:'beruněk', r:'сонечок'}, {e:'🥚', g:'vajíček', r:'яєць'}, {e:'⭐', g:'hvězdiček', r:'зірочок'}, {e:'🍓', g:'jahod', r:'полуниць'}, {e:'🐟', g:'rybiček', r:'рибок'}];
-const HOUSE = `<svg viewBox="0 0 100 90" aria-hidden="true"><path d="M8 40 L50 6 L92 40Z" fill="#c8553d"/><rect x="16" y="38" width="68" height="48" rx="4" fill="#e9a35b"/><path d="M38 86 V62 a12 12 0 0 1 24 0 V86Z" fill="#5a3a22"/><rect x="40" y="26" width="20" height="9" rx="3" fill="#fff6e0"/><text x="50" y="33.5" font-size="7" text-anchor="middle" fill="#5a3a22" font-weight="800">HAF</text></svg>`;
-const BASKET = `<svg viewBox="0 0 100 90" aria-hidden="true"><path d="M20 44 Q50 4 80 44" stroke="#a8733d" stroke-width="7" fill="none"/><path d="M8 44 H92 L82 86 H18Z" fill="#d99b5a"/><path d="M14 56 H86 M16 68 H84 M18 80 H82" stroke="#b57a3e" stroke-width="3"/><ellipse cx="50" cy="46" rx="40" ry="6" fill="#f3d2e0"/></svg>`;
+const HOUSE = `<img src="img/house.webp" alt="" draggable="false">`;
+const BASKET = `<img src="img/basket.webp" alt="" draggable="false">`;
 const NUMS = ['jedna', 'dva', 'tři', 'čtyři', 'pět', 'šest', 'sedm', 'osm', 'devět', 'deset', 'jedenáct', 'dvanáct', 'třináct', 'čtrnáct', 'patnáct', 'šestnáct', 'sedmnáct', 'osmnáct', 'devatenáct', 'dvacet'];
 const RNUMS = ['один', 'два', 'три', 'чотири', 'п’ять', 'шість', 'сім', 'вісім', 'дев’ять', 'десять', 'одинадцять', 'дванадцять', 'тринадцять', 'чотирнадцять', 'п’ятнадцять', 'шістнадцять', 'сімнадцять', 'вісімнадцять', 'дев’ятнадцять', 'двадцять'];
 const COUNT_ITEMS = [
@@ -504,11 +498,11 @@ const ACTIONS = [
   {e:'😘', t:P => T(`Dej ${P.dat} pusu.`, `Поцілуй ${P.ra}.`)}
 ];
 const PLACES = [
-  {zone:[60, 8, 162, 108], pos:[110, 40], z:3, acc:'na strom', loc:'na stromě', ra:'на дерево', rl:'на дереві'},
-  {zone:[55, 150, 165, 240], pos:[112, 224], z:3, acc:'pod strom', loc:'pod stromem', ra:'під дерево', rl:'під деревом'},
-  {zone:[226, 132, 316, 226], pos:[302, 186], z:1, acc:'za keř', loc:'za keřem', ra:'за кущ', rl:'за кущем'},
-  {zone:[165, 140, 224, 240], pos:[196, 224], z:3, acc:'vedle stromu', loc:'vedle stromu', ra:'поруч із деревом', rl:'поруч із деревом'},
-  {zone:[322, 150, 400, 240], pos:[360, 218], z:1, acc:'do krabice', loc:'v krabici', ra:'у коробку', rl:'у коробці'}
+  {zone:[50, 20, 200, 150], pos:[125, 120], z:3, acc:'na strom', loc:'na stromě', ra:'на дерево', rl:'на дереві'},
+  {zone:[80, 150, 170, 240], pos:[125, 231], z:3, acc:'pod strom', loc:'pod stromem', ra:'під дерево', rl:'під деревом'},
+  {zone:[236, 115, 312, 240], pos:[281, 188], z:1, acc:'za keř', loc:'za keřem', ra:'за кущ', rl:'за кущем'},
+  {zone:[170, 150, 236, 240], pos:[205, 231], z:3, acc:'vedle stromu', loc:'vedle stromu', ra:'поруч із деревом', rl:'поруч із деревом'},
+  {zone:[312, 115, 400, 240], pos:[356, 206], z:1, acc:'do krabice', loc:'v krabici', ra:'у коробку', rl:'у коробці'}
 ];
 const PATHS = [
   'M30 75 L270 75',
@@ -518,54 +512,23 @@ const PATHS = [
 const EGG = 'M100 10 C150 10 190 110 190 150 C190 205 150 232 100 232 C50 232 10 205 10 150 C10 110 50 10 100 10Z';
 
 /* ---------- grafika ---------- */
-const DINO = (sad, c = '#6fd08f', d = '#2b7449', b = '#e6f9ea', pl = '#ffb547') => {
-  const sil = `<path d="M24 66 Q4 64 2 48 Q14 60 36 58Z"/><rect x="30" y="72" width="12" height="22" rx="6"/><rect x="58" y="72" width="12" height="22" rx="6"/>
-    <ellipse cx="50" cy="64" rx="30" ry="20"/><path d="M64 52 Q78 38 82 18 L98 22 Q94 48 76 66Z"/><ellipse cx="94" cy="20" rx="17" ry="13"/>`;
-  return `<svg class="chr" viewBox="0 0 120 100" aria-hidden="true">
-  <path d="M29 53 L33 41 L40 50Z M40 48 L46 36 L52 46Z M52 46 L58 35 L63 46Z M63 49 L70 39 L73 51Z M75 44 L83 35 L81 47Z" fill="${pl}" stroke="${d}" stroke-width="2.4" stroke-linejoin="round"/>
-  <g fill="${d}" stroke="${d}" stroke-width="5" stroke-linejoin="round">${sil}</g><g fill="${c}">${sil}</g>
-  <path d="M32 88 h8 M60 88 h8" stroke="${d}" stroke-width="1.6" opacity=".5" stroke-linecap="round"/>
-  <ellipse cx="52" cy="72" rx="19" ry="9" fill="${b}"/>
-  <ellipse cx="40" cy="54" rx="13" ry="4.5" fill="#fff" opacity=".35" transform="rotate(-12 40 54)"/><ellipse cx="89" cy="12" rx="6" ry="3" fill="#fff" opacity=".45"/>
-  <circle cx="44" cy="58" r="3.5" fill="${d}" opacity=".3"/><circle cx="56" cy="54" r="2.6" fill="${d}" opacity=".3"/><circle cx="31" cy="61" r="2.6" fill="${d}" opacity=".3"/>
-  <circle cx="99" cy="17" r="6" fill="#fff" stroke="${d}" stroke-width="1.8"/><circle cx="100.6" cy="17.6" r="3.6" fill="#1d2b24"/><circle cx="102" cy="15.8" r="1.4" fill="#fff"/>
-  <circle cx="104" cy="25" r="3.2" fill="#ff8fa6" opacity=".75"/>
-  ${sad ? '<path d="M97 30 Q102 26 107 30" stroke="#1d2b24" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M94 23 q-3 6 0 8 q3 -2 0 -8Z" fill="#6cc4ff"/>'
-        : '<path d="M97 27 Q102 32.5 108 26" stroke="#1d2b24" stroke-width="2.2" fill="none" stroke-linecap="round"/>'}
-</svg>`;
-};
-const MOM = () => DINO(false, '#8fc4f2', '#346da3', '#e6f2ff', '#ff9fc4');
-const REX = sad => {
-  const sil = `<path d="M60 82 Q94 90 98 70 Q88 82 62 70Z"/><rect x="38" y="84" width="13" height="22" rx="6"/><rect x="56" y="84" width="13" height="22" rx="6"/>
-    <ellipse cx="53" cy="70" rx="22" ry="26"/><rect x="12" y="12" width="50" height="36" rx="17"/>`;
-  return `<svg class="chr" viewBox="0 0 100 110" aria-hidden="true">
-  <g fill="#a84d14" stroke="#a84d14" stroke-width="5" stroke-linejoin="round">${sil}</g><g fill="#ff9a4d">${sil}</g>
-  <ellipse cx="49" cy="77" rx="13" ry="16" fill="#ffe0c2"/>
-  <path d="M38 62 q-10 2 -11 9" stroke="#a84d14" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M38 62 q-10 2 -11 9" stroke="#ff9a4d" stroke-width="5" fill="none" stroke-linecap="round"/>
-  <ellipse cx="28" cy="18" rx="9" ry="3.5" fill="#fff" opacity=".4"/>
-  <path d="M15 37 L50 37" stroke="#a84d14" stroke-width="2" stroke-linecap="round"/>
-  <path d="M21 37 l3 4 l3 -4Z M31 37 l3 4 l3 -4Z M41 37 l3 4 l3 -4Z" fill="#fff"/>
-  <circle cx="30" cy="24" r="5.5" fill="#fff" stroke="#a84d14" stroke-width="1.6"/><circle cx="29.5" cy="24.5" r="3.3" fill="#1d2b24"/><circle cx="28.4" cy="23" r="1.2" fill="#fff"/>
-  <circle cx="42" cy="30" r="3" fill="#ff7f8f" opacity=".7"/>
-  ${sad ? '<path d="M24 16 L35 19.5" stroke="#1d2b24" stroke-width="2.2" stroke-linecap="round"/><path d="M34 30 q-3 6 0 8 q3 -2 0 -8Z" fill="#6cc4ff"/>' : ''}
-</svg>`;
-};
-const FLY = (c = '#ffb3d1') => `<svg class="chr" viewBox="0 0 40 30" aria-hidden="true"><ellipse cx="12" cy="10" rx="10" ry="8" fill="${c}"/><ellipse cx="28" cy="10" rx="10" ry="8" fill="${c}"/><ellipse cx="13" cy="22" rx="7" ry="6" fill="#ffd36b"/><ellipse cx="27" cy="22" rx="7" ry="6" fill="#ffd36b"/><rect x="18.5" y="6" width="3" height="20" rx="1.5" fill="#1d2b24"/></svg>`;
+const IMG = (n, cls = 'chr') => `<img class="${cls}" src="img/${n}.webp" alt="" draggable="false">`;
+const DINO = sad => IMG(sad ? 'dino-sad' : 'dino');
+const MOM = () => IMG('mom');
+const REX = sad => IMG(sad ? 'rex-sad' : 'rex');
+const FLY = () => IMG('butterfly');
+const ART = {'🥚':'egg','🦴':'bone','🌴':'palm','🍃':'leaf','🐢':'turtle','🦋':'butterfly','🍄':'mushroom','🐞':'ladybug','⭐':'star','🍓':'strawberry','🐟':'fish','🍎':'apple','🍪':'cookie','🍌':'banana','🍬':'candy','✏️':'pencil',
+  '🧥':'bunda','🧣':'sala','🧤':'rukavice','🥾':'boty','👕':'tricko','🩳':'kratasy','🕶️':'bryle','👒':'klobouk','🩴':'zabky',
+  '🐱':'cat1','🐈':'cat2','🐈‍⬛':'cat3','🐶':'dog1','🐕':'dog2','🐩':'dog3','🪺':'nest','🌳':'tree','🦕':'dino','🦖':'rex'};
+const E = e => ART[e] ? IMG(ART[e], 'em') : e;
+['dino', 'dino-sad', 'mom', 'rex', 'rex-sad', 'basket', 'house', 'bush', 'box', 'winter', 'map', ...Object.values(ART)].forEach(n => { new Image().src = `img/${n}.webp`; });
 const PALM = (x, y, k = 1) => `<g transform="translate(${x} ${y}) scale(${k})"><path d="M0 0 Q5 -22 2 -42" stroke="#5c3a1e" stroke-width="8.5" fill="none" stroke-linecap="round"/><path d="M0 0 Q5 -22 2 -42" stroke="#a8754a" stroke-width="5.5" fill="none" stroke-linecap="round"/><path d="M2 -42 Q-14 -50 -28 -38 Q-12 -44 2 -42 Q-6 -60 -20 -62 Q-2 -56 2 -42 Q10 -60 26 -60 Q10 -52 2 -42 Q18 -48 30 -34 Q14 -42 2 -42Z" fill="#3fae5a" stroke="#1f6b37" stroke-width="1.6" stroke-linejoin="round"/><circle cx="-1" cy="-41" r="2.6" fill="#8a5a2b"/><circle cx="4" cy="-40" r="2.6" fill="#8a5a2b"/></g>`;
 const BUSH = (x, y, k = 1) => `<g transform="translate(${x} ${y}) scale(${k})"><g fill="#1f6b37" stroke="#1f6b37" stroke-width="3"><circle cx="-10" cy="0" r="10"/><circle cx="10" cy="0" r="10"/><circle cx="0" cy="-7" r="12"/></g><circle cx="-10" cy="0" r="10" fill="#3f9b57"/><circle cx="10" cy="0" r="10" fill="#3f9b57"/><circle cx="0" cy="-7" r="12" fill="#52b86a"/><ellipse cx="-3" cy="-13" rx="5" ry="2.2" fill="#fff" opacity=".3"/><circle cx="5" cy="-10" r="2.5" fill="#ff8fb3"/><circle cx="-7" cy="-3" r="2" fill="#fff"/></g>`;
 const SCENERY = pts => {
   const line = pts.map(p => p.x * 4 + ',' + p.y * 3).join(' ');
-  return `<svg viewBox="0 0 400 300" aria-hidden="true">
-    <ellipse cx="70" cy="310" rx="170" ry="70" fill="#8fcf68"/><ellipse cx="330" cy="320" rx="180" ry="80" fill="#8fcf68"/><ellipse cx="200" cy="-20" rx="220" ry="60" fill="#b4e38a"/>
-    <ellipse cx="285" cy="150" rx="38" ry="15" fill="#6cc4e8" stroke="#3d8fb8" stroke-width="2.5"/><ellipse cx="276" cy="146" rx="14" ry="4" fill="#bfe9f7"/>
-    <path d="M302 92 L334 28 L366 28 L398 92Z" fill="#a0715a" stroke="#5e3d2a" stroke-width="2.5" stroke-linejoin="round"/><path d="M334 28 L366 28 L358 44 Q350 38 342 44Z" fill="#ff7a3d"/>
-    <circle cx="352" cy="16" r="8" fill="#fff" opacity=".75"/><circle cx="364" cy="8" r="6" fill="#fff" opacity=".6"/>
-    <polyline points="${line}" fill="none" stroke="#b98a4f" stroke-width="27" stroke-linecap="round" stroke-linejoin="round"/>
-    <polyline points="${line}" fill="none" stroke="#f3d9a0" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
-    <polyline points="${line}" fill="none" stroke="#d8b878" stroke-width="2.5" stroke-dasharray="3 9" stroke-linecap="round" stroke-linejoin="round"/>
-    ${PALM(18, 40, .8)}${PALM(250, 34, .9)}${PALM(388, 150, .8)}${PALM(150, 300, .9)}${PALM(292, 292, .6)}
-    ${BUSH(370, 270)}${BUSH(240, 168, .8)}${BUSH(92, 186, .9)}${BUSH(120, 120, .7)}${BUSH(330, 230, .8)}
-  </svg>`;
+  const pl = (c, w, x = '') => `<polyline points="${line}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`;
+  return `<svg viewBox="0 0 400 300" aria-hidden="true"><image href="img/map.webp" width="400" height="300"/>
+    ${pl('#5c8a1e', 22, 'opacity=".45" transform="translate(0 2)"')}${pl('#b98a4f', 20)}${pl('#f1d59a', 16)}${pl('#cfa863', 2, 'stroke-dasharray="2 9"')}</svg>`;
 };
 
 /* ---------- úvodní příběh ---------- */
@@ -573,14 +536,11 @@ const STORY = [
   {t: () => T(`Ahoj${name ? ', ' + name : ''}! Byl jednou jeden malý dinosaurus. Jmenoval se Dino.`, `Привіт${name ? ', ' + name : ''}! Жив-був маленький динозаврик. Його звали Діно.`),
    s: () => `<div class="c1" style="left:34%;top:38%;width:30%">${DINO()}</div><div class="fly" style="left:68%;top:22%;width:8%">${FLY()}</div>`},
   {t: T('Jednou si hrál s motýlkem a běžel za ním daleko, daleko do lesa.', 'Одного разу він грався з метеликом і побіг за ним далеко-далеко в ліс.'),
-   s: () => `<svg viewBox="0 0 160 100" preserveAspectRatio="none" style="inset:0;width:100%;height:100%">${PALM(14, 70, .9)}${PALM(140, 66, 1)}${BUSH(40, 64)}${BUSH(120, 62, .8)}</svg>
-     <div class="c1" id="runDino" style="left:8%;top:40%;width:26%">${DINO()}</div><div class="fly" style="left:78%;top:18%;width:8%">${FLY()}</div>`},
+   s: () => `<div class="c1" id="runDino" style="left:8%;top:40%;width:26%">${DINO()}</div><div class="fly" style="left:78%;top:18%;width:8%">${FLY()}</div>`},
   {t: T('Najednou se rozhlédl a nevěděl, kudy domů. Dino byl smutný.', 'Раптом він озирнувся і не знав, куди йти додому. Діно засумував.'),
-   s: () => `<svg viewBox="0 0 160 100" preserveAspectRatio="none" style="inset:0;width:100%;height:100%">${PALM(16, 72, 1.1)}${PALM(146, 70, 1.1)}${PALM(124, 62, .7)}${PALM(36, 62, .7)}${BUSH(30, 70)}${BUSH(132, 72)}</svg>
-     <div style="left:36%;top:38%;width:28%">${DINO(true)}</div><div style="left:30%;top:16%;font:800 clamp(30px,6vw,60px)/1 'Baloo 2';color:#fff">?</div><div style="left:66%;top:22%;font:800 clamp(24px,5vw,48px)/1 'Baloo 2';color:#fff">?</div>`},
+   s: () => `<div style="left:36%;top:38%;width:28%">${DINO(true)}</div><div style="left:30%;top:16%;font:800 clamp(30px,6vw,60px)/1 'Baloo 2';color:#fff">?</div><div style="left:66%;top:22%;font:800 clamp(24px,5vw,48px)/1 'Baloo 2';color:#fff">?</div>`},
   {t: T('Maminka na něj čeká doma, u velké sopky. Pomůžeš Dinovi najít cestu domů?', 'Мама чекає на нього вдома, біля великого вулкана. Допоможеш Діно знайти дорогу додому?'),
-   s: () => `<svg viewBox="0 0 160 100" preserveAspectRatio="none" style="inset:0;width:100%;height:100%"><path d="M96 58 L118 14 L140 14 L162 58Z" fill="#9a6b4f"/><path d="M118 14 L140 14 L134 26 Q129 21 124 26Z" fill="#ff7a3d"/><path d="M20 92 Q60 70 90 80 T130 62" stroke="#f3d9a0" stroke-width="6" fill="none" stroke-dasharray="1 8" stroke-linecap="round"/></svg>
-     <div style="left:72%;top:34%;width:20%">${MOM()}</div><div style="left:6%;top:56%;width:22%">${DINO(true)}</div>`}
+   s: () => `<div style="left:72%;top:34%;width:20%">${MOM()}</div><div style="left:6%;top:56%;width:22%">${DINO(true)}</div>`}
 ];
 function story() {
   let i = 0;
@@ -599,8 +559,8 @@ function story() {
 }
 
 /* ---------- zastávky ---------- */
-const START = {x: 9, y: 84};
-const GOAL = {x: 87, y: 18};
+const START = {x: 20, y: 70};
+const GOAL = {x: 85, y: 34};
 const ALL_STOPS = [
   {id:'dress', pic:'🧣', x:0, y:0, rounds:2, intro:T('Dino jde ven. Jaké je venku počasí? Pomůžeš mu se obléct?', 'Діно йде надвір. Яка там погода? Допоможеш йому одягтися?'),
    hint:'Обсуждайте: <i>Je zima, nebo teplo? Co si oblečeme?</i> Перед прогулкой играйте так же: «Venku je zima — co si vezmeme?»'},
@@ -630,7 +590,7 @@ const ALL_STOPS = [
    hint:'Проговаривайте ряд ритмично и хлопайте: <i>palma — kost — palma — kost…</i>'}
 ];
 /* Krátká cesta pro začátek: které zastávky, kde na mapě, max. 2 kola. Později přidáme další. */
-const ROUTE = [['count', 25, 78], ['color', 10, 56], ['where', 22, 31], ['dress', 40, 15], ['trace', 49, 42], ['pets', 38, 70], ['share', 59, 82], ['big', 79, 68], ['listen', 68, 40]];
+const ROUTE = [['count', 17, 50], ['color', 23, 28], ['where', 39, 18], ['dress', 53, 29], ['trace', 39, 44], ['pets', 40, 65], ['share', 51, 82], ['big', 65, 72], ['listen', 82, 59]];
 const STOPS = ROUTE.map(([id, x, y]) => { const s = ALL_STOPS.find(z => z.id === id); return {...s, x, y, rounds: Math.min(2, s.rounds)}; });
 const posOf = s => s === 0 ? START : STOPS[s - 1];
 { const rid = ROUTE.map(r => r[0]).join(); // nová trasa → začít od začátku, hvězdy zůstanou
@@ -652,12 +612,12 @@ function map(fresh) {
   view.innerHTML = `${!synth ? '<div class="notice">Этот браузер не умеет говорить. Откройте страницу в Safari или Chrome.</div>' : !voice ? `<div class="notice"><b>Нет чешского голоса</b> — задания не прозвучат, но текст будет. Как добавить голос — см. ниже под картой.</div>` : ''}
     <div class="map" id="map">
       ${SCENERY(pts)}
-      ${STOPS.map((s, i) => `<button class="st ${i < step ? 'done' : i === step ? 'cur' : 'lock'}" data-i="${i}" style="left:${s.x}%;top:${s.y}%">${s.pic}</button>`).join('')}
-      <button class="goal ${atGoal ? 'cur' : ''}" id="goal" style="left:${GOAL.x}%;top:${GOAL.y + 6}%" aria-label="maminka">${MOM()}</button>
+      ${STOPS.map((s, i) => `<button class="st ${i < step ? 'done' : i === step ? 'cur' : 'lock'}" data-i="${i}" style="left:${s.x}%;top:${s.y}%">${E(s.pic)}</button>`).join('')}
+      <button class="goal ${atGoal ? 'cur' : ''}" id="goal" style="left:${GOAL.x}%;top:${GOAL.y}%" aria-label="maminka">${MOM()}</button>
       <div class="dino" id="dino" style="left:${here.x}%;top:${here.y}%"><span class="dh can" id="dh"><span class="di">${DINO(step === 0)}</span></span></div>
       <span class="hand" id="hand" style="left:${here.x + 3}%;top:${here.y - 2}%">👆</span>
     </div>
-    <div class="hint"><b>Папе:</b> играйте вместе, одна прогулка по карте — минут 10. Она <b>перетаскивает Дино пальцем</b> к мигающему кружку — там задание. Внизу всегда видно, что сказано, по-чешски и по-русски. ${voiceOn ? 'Кнопка 🔊 повторяет.' : 'Голос выключен — читайте ребёнку фразы из белой плашки внизу.'}</div>
+    <div class="hint"><b>Папе:</b> играйте вместе, одна прогулка по карте — минут 10. Она <b>перетаскивает Дино пальцем</b> к мигающему кружку — там задание. Внизу всегда видно, что сказано, по-чешски и по-украински. ${voiceOn ? 'Кнопка 🔊 повторяет.' : 'Голос выключен — читайте ребёнку фразы из белой плашки внизу.'}</div>
     <div class="row" style="margin-top:12px"><button class="pbtn" onclick="openSettings()">⚙ Настройки (имя, голос, кто играет)</button></div>
     <details class="tip"><summary>Голос звучит как робот? Как сделать живее</summary>
       На устройстве нужно скачать улучшенный чешский голос, страница сама выберет лучший.<br>
@@ -778,7 +738,7 @@ const ROUND = {
     const it = any(COUNT_ITEMS);
     let tapped = 0;
     const p = T(`Kolik je tu ${it.g}?`, `Скільки тут ${it.r}?`);
-    shell(`<div class="items">${Array.from({length: n}, () => `<button class="obj${n > 6 ? ' sm' : ''}">${it.e}</button>`).join('')}</div>
+    shell(`<div class="items">${Array.from({length: n}, () => `<button class="obj${n > 6 ? ' sm' : ''}">${E(it.e)}</button>`).join('')}</div>
       <div class="answers">${choices.map(k => `<button class="num" data-k="${k}">${k}${k <= 5 ? `<i>${'●'.repeat(k)}</i>` : ''}</button>`).join('')}</div>`, p);
     ask(J(p, G.round === 0 && T('Ťukej na ně a počítej se mnou.', 'Натискай на них і рахуй зі мною.')));
     view.querySelectorAll('.obj').forEach(o => o.onclick = () => {
@@ -796,7 +756,7 @@ const ROUND = {
     let target; do target = any(set); while (target.n === G.prev); G.prev = target.n;
     const p = T(`Dej do hnízda ${target.n} vajíčko.`, `Поклади в гніздечко ${target.r} яєчко.`);
     shell(`<div class="items">${set.map((c, i) => `<button class="egg" style="--c:${c.c}" data-i="${i}" aria-label="${c.n}"></button>`).join('')}</div>
-      <div class="nest" id="nest"></div><div class="nestlabel">hnízdo · гнездо</div>`, p);
+      <div class="nest" id="nest"></div><div class="nestlabel">hnízdo · гніздечко</div>`, p);
     ask(J(p, G.round === 0 && T('Chyť ho prstem a přetáhni.', 'Візьми його пальчиком і перетягни.')));
     const nest = $('#nest');
     view.querySelectorAll('.egg').forEach(b => draggable(b, (x, y, tap) => {
@@ -817,15 +777,15 @@ const ROUND = {
         <path d="${d}" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/>
         <path id="done" d="${d}" fill="none" stroke="#2e9e63" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
         <path id="ref" d="${d}" fill="none" stroke="none"/>
-        <text id="eggT" font-size="34" text-anchor="middle" dominant-baseline="central">🥚</text>
-        <g id="dinoT"><svg x="-26" y="-36" width="52" height="44" viewBox="0 0 120 100">${DINO().replace(/^<svg[^>]*>|<\/svg>$/g, '')}</svg></g>
+        <image id="eggT" href="img/egg.webp" width="28" height="34"/>
+        <g id="dinoT"><image href="img/dino.webp" x="-26" y="-38" width="52" height="49"/></g>
       </svg>`, p);
     ask(J(p, G.round === 0 && T('Polož prst na Dina a pomalu táhni.', 'Постав пальчик на Діно і повільно веди.')));
     const svg = $('#tr'), ref = $('#ref'), done = $('#done');
     const L = ref.getTotalLength(), N = 30;
     const P = Array.from({length: N + 1}, (_, i) => ref.getPointAtLength(L * i / N));
     const end = P[N];
-    $('#eggT').setAttribute('x', end.x); $('#eggT').setAttribute('y', end.y - 4);
+    $('#eggT').setAttribute('x', end.x - 14); $('#eggT').setAttribute('y', end.y - 21);
     let idx = 0, drawing = false, cheered = false;
     const put = () => {
       $('#dinoT').setAttribute('transform', `translate(${P[idx].x} ${P[idx].y})`);
@@ -855,21 +815,11 @@ const ROUND = {
     let t; do t = any(PLACES); while (t === G.prev); G.prev = t;
     const p = T(`Dej Dina ${t.acc}.`, `Посади Діно ${t.ra}.`);
     shell(`<div class="scene" id="sc">
-      <svg viewBox="0 0 400 240" aria-hidden="true"><rect width="400" height="150" fill="#9fdcff"/><rect width="400" height="60" fill="#7fcdf7" opacity=".5"/>
-        <g fill="#fff"><ellipse cx="230" cy="40" rx="34" ry="11"/><ellipse cx="248" cy="32" rx="20" ry="12"/></g>
-        <path d="M0 150 Q100 136 200 148 T400 144 V240 H0Z" fill="#8fd16a" stroke="#5f9f3a" stroke-width="3"/><path d="M0 200 Q140 186 260 198 T400 196 V240 H0Z" fill="#7cc356"/>
-        <circle cx="360" cy="34" r="24" fill="#fff3b0" opacity=".6"/><circle cx="360" cy="34" r="16" fill="#ffd34d"/>
-        <rect x="100" y="88" width="22" height="138" rx="6" fill="#a8754a" stroke="#5c3a1e" stroke-width="3.5"/><path d="M108 120 v30 M114 170 v26" stroke="#7a4d28" stroke-width="2" stroke-linecap="round"/>
-        <g fill="#1f6b37" stroke="#1f6b37" stroke-width="7"><circle cx="111" cy="58" r="50"/><circle cx="76" cy="82" r="30"/><circle cx="146" cy="82" r="30"/></g>
-        <circle cx="111" cy="58" r="50" fill="#3fae5a"/><circle cx="76" cy="82" r="30" fill="#36a050"/><circle cx="146" cy="82" r="30" fill="#36a050"/><ellipse cx="98" cy="30" rx="20" ry="8" fill="#fff" opacity=".25"/>
-        <circle cx="96" cy="44" r="6" fill="#e85d3a" stroke="#9c2f17" stroke-width="1.5"/><circle cx="130" cy="66" r="6" fill="#e85d3a" stroke="#9c2f17" stroke-width="1.5"/><circle cx="80" cy="80" r="6" fill="#e85d3a" stroke="#9c2f17" stroke-width="1.5"/>
-        <rect x="324" y="186" width="72" height="48" fill="#a8733d" stroke="#5e3a1c" stroke-width="3"/></svg>
+      <svg viewBox="0 0 400 240" aria-hidden="true"><image href="img/bg.webp" x="-100" y="-100" width="600" height="400"/>
+        <image href="img/tree.webp" x="50" y="44" width="150" height="182"/><image href="img/box.webp" x="312" y="170" width="88" height="61"/></svg>
       <div class="wd" id="wd" style="left:${30 / 4}%;top:${226 / 2.4}%">${DINO()}</div>
-      <svg class="fg" viewBox="0 0 400 240" aria-hidden="true">
-        <g fill="#1f6b37" stroke="#1f6b37" stroke-width="6"><circle cx="248" cy="196" r="28"/><circle cx="292" cy="196" r="28"/><circle cx="270" cy="172" r="32"/></g>
-        <circle cx="248" cy="196" r="28" fill="#3f9b57"/><circle cx="292" cy="196" r="28" fill="#3f9b57"/><circle cx="270" cy="172" r="32" fill="#52b86a"/><ellipse cx="262" cy="152" rx="13" ry="5" fill="#fff" opacity=".28"/>
-        <circle cx="262" cy="160" r="4" fill="#ff8fb3"/><circle cx="286" cy="182" r="4" fill="#fff"/>
-        <path d="M320 190 L400 190 L400 240 L320 240Z" fill="#e0a868" stroke="#5e3a1c" stroke-width="3" stroke-linejoin="round"/><path d="M324 194 h72" stroke="#f6cf96" stroke-width="3"/><path d="M320 190 L400 190" stroke="#a8733d" stroke-width="4"/><path d="M345 206 L375 206" stroke="#a8733d" stroke-width="3" stroke-linecap="round"/></svg>
+      <svg class="fg" viewBox="0 0 400 240" aria-hidden="true"><image href="img/bush.webp" x="234" y="161" width="86" height="67"/>
+        <svg x="312" y="186" width="88" height="45" viewBox="312 186 88 45"><image href="img/box.webp" x="312" y="170" width="88" height="61"/></svg></svg>
     </div>`, p);
     ask(J(p, G.round === 0 && T('Chyť Dina prstem a přetáhni ho.', 'Візьми Діно пальчиком і перетягни.')));
     const sc = $('#sc'), wd = $('#wd');
@@ -903,12 +853,10 @@ const ROUND = {
     let need = k;
     const p = w === 'zima' ? T('Venku je zima a sněží. Obleč Dina, ať mu není zima!', 'Надворі зима і падає сніг. Одягни Діно, щоб йому не було холодно!')
                            : T('Venku je léto a svítí sluníčko. Obleč Dina, ať mu není horko!', 'Надворі літо і світить сонечко. Одягни Діно, щоб йому не було спекотно!');
-    const sky = w === 'zima'
-      ? `<rect width="400" height="240" fill="#cfe3f5"/><path d="M0 170 Q100 150 200 168 T400 160 V240 H0Z" fill="#fff"/><path d="M40 170 l30 -60 l30 60Z M300 165 l34 -70 l34 70Z" fill="#7aa8c9"/><path d="M58 134 l12 -24 l12 24Z M318 128 l16 -33 l16 33Z" fill="#fff"/>${Array.from({length: 26}, (_, i) => `<circle cx="${(i * 53) % 400}" cy="${(i * 37) % 160}" r="${2 + i % 3}" fill="#fff" opacity=".9"/>`).join('')}`
-      : `<rect width="400" height="240" fill="#bfe8ff"/><circle cx="350" cy="44" r="26" fill="#ffd34d"/><circle cx="350" cy="44" r="38" fill="#ffd34d" opacity=".3"/><path d="M0 172 Q100 152 200 170 T400 162 V240 H0Z" fill="#8fd16a"/><circle cx="60" cy="190" r="5" fill="#ff7aa8"/><circle cx="120" cy="206" r="5" fill="#ffe14d"/><circle cx="300" cy="200" r="5" fill="#ff7aa8"/>`;
+    const sky = `<image href="img/${w === 'zima' ? 'winter' : 'bg'}.webp" x="0" y="-26" width="400" height="267"/>`;
     shell(`<div class="dress"><div class="scene dsc"><svg viewBox="0 0 400 240" aria-hidden="true">${sky}</svg>
         <div class="dw ${w === 'zima' ? 'cold' : 'hot'}" id="dw">${DINO()}<div class="worn" id="worn"></div></div></div>
-      <div class="items clothes">${all.map((c, i) => `<button class="obj cl" data-i="${i}" aria-label="${c.n}">${c.e}</button>`).join('')}</div></div>`, p);
+      <div class="items clothes">${all.map((c, i) => `<button class="obj cl" data-i="${i}" aria-label="${c.n}">${E(c.e)}</button>`).join('')}</div></div>`, p);
     ask(J(p, G.round === 0 && T('Přetáhni oblečení na Dina.', 'Перетягни одяг на Діно.')));
     const dw = $('#dw');
     view.querySelectorAll('.cl').forEach(b => draggable(b, (x, y, tap) => {
@@ -920,9 +868,9 @@ const ROUND = {
                             : T(`${cap(c.n)} v létě? Uf, to by Dinovi bylo horko!`, `${cap(c.r)} влітку? Ух, Діно буде спекотно!`));
         return false;
       }
-      const [sx, sy] = SLOT[c.slot];
-      const m = document.createElement('span'); m.className = 'wi'; m.textContent = c.e;
-      m.style.left = sx / 1.2 + '%'; m.style.top = sy + '%';
+      const [sx, sy, sw] = SLOT[c.n];
+      const m = document.createElement('span'); m.className = 'wi'; m.innerHTML = E(c.e);
+      m.style.left = sx + '%'; m.style.top = sy + '%'; m.style.width = sw + '%';
       $('#worn').appendChild(m); b.remove();
       if (--need === 0) {
         dw.classList.remove('cold', 'hot');
@@ -939,7 +887,7 @@ const ROUND = {
     let left = n;
     const p = T('Kočičky dej do košíku a pejsky do boudy.', 'Кицьок поклади в кошик, а песиків — у будку.');
     shell(`<div class="pets"><div class="home" id="catH">${BASKET}<b>košík</b></div>
-      <div class="items petlist">${list.map((a, i) => `<button class="obj pet" data-i="${i}">${a.e}</button>`).join('')}</div>
+      <div class="items petlist">${list.map((a, i) => `<button class="obj pet" data-i="${i}">${E(a.e)}</button>`).join('')}</div>
       <div class="home" id="dogH">${HOUSE}<b>bouda</b></div></div>`, p);
     ask(J(p, G.round === 0 && T('Ťukni na zvířátko a uslyšíš, kdo to je.', 'Натисни на звірятко — і почуєш, хто це.')));
     view.querySelectorAll('.pet').forEach(b => draggable(b, (x, y, tap) => {
@@ -967,7 +915,7 @@ const ROUND = {
     const it = any(BIG_ITEMS);
     let tapped = 0;
     const p = T(`Kolik je tu ${it.g}?`, `Скільки тут ${it.r}?`);
-    shell(`<div class="grid5">${Array.from({length: n}, () => `<button class="obj sm">${it.e}</button>`).join('')}</div>
+    shell(`<div class="grid5">${Array.from({length: n}, () => `<button class="obj sm">${E(it.e)}</button>`).join('')}</div>
       <div class="answers">${choices.map(k => `<button class="num" data-k="${k}">${k}</button>`).join('')}</div>`, p);
     ask(J(p, G.round === 0 && T('Ťukej na ně jedno po druhém a počítej se mnou.', 'Натискай на них по черзі й рахуй зі мною.')));
     view.querySelectorAll('.grid5 .obj').forEach(o => o.onclick = () => {
@@ -996,8 +944,8 @@ const ROUND = {
       else say(any([T('Na!', 'На!'), T('Tady máš, Rexi!', 'Тримай, Рексе!'), T('Ještě?', 'Ще?')]));
     };
     const draw = () => {
-      $('#mine').innerHTML = Array.from({length: mine}, () => `<span class="obj" data-s="m">${it.e}</span>`).join('');
-      $('#his').innerHTML = Array.from({length: his}, () => `<span class="obj" data-s="h">${it.e}</span>`).join('');
+      $('#mine').innerHTML = Array.from({length: mine}, () => `<span class="obj" data-s="m">${E(it.e)}</span>`).join('');
+      $('#his').innerHTML = Array.from({length: his}, () => `<span class="obj" data-s="h">${E(it.e)}</span>`).join('');
       $('#rex').innerHTML = REX(his === 0);
       view.querySelectorAll('.share .obj').forEach(o => {
         const fromMe = o.dataset.s === 'm';
@@ -1015,7 +963,7 @@ const ROUND = {
     const chosen = pick(MEM, pairs);
     const deck = shuffle(chosen.concat(chosen));
     const p = T('Najdi dva stejné obrázky.', 'Знайди дві однакові картинки.');
-    shell(`<div class="cards" style="--cols:4">${deck.map((c, i) => `<button class="card" data-i="${i}" aria-label="kartička">${c.e}</button>`).join('')}</div>`, p);
+    shell(`<div class="cards" style="--cols:4">${deck.map((c, i) => `<button class="card" data-i="${i}" aria-label="kartička">${E(c.e)}</button>`).join('')}</div>`, p);
     ask(p);
     let first = null, lock = false, found = 0;
     view.querySelectorAll('.card').forEach(el => el.onclick = () => {
@@ -1043,7 +991,7 @@ const ROUND = {
     G.prev = main;
     const set = shuffle(pick(main.items, G.round === 2 ? 4 : 3).map(x => ({...x, cat: main})).concat({...any(other.items), cat: other, odd: true}));
     const p = T('Co sem nepatří?', 'Що тут зайве?');
-    shell(`<div class="items">${set.map((x, i) => `<button class="obj" data-i="${i}">${x.e}<span class="label">${esc(x.n)}</span></button>`).join('')}</div>`, p);
+    shell(`<div class="items">${set.map((x, i) => `<button class="obj" data-i="${i}">${E(x.e)}<span class="label">${esc(x.n)}</span></button>`).join('')}</div>`, p);
     ask(J(p, G.round === 0 && T('Jeden obrázek je jiný než ostatní.', 'Одна картинка не така, як інші.')));
     view.querySelectorAll('.obj').forEach(b => b.onclick = () => {
       if (G.busy) return;
@@ -1060,7 +1008,7 @@ const ROUND = {
       const low = s => s.charAt(0).toLowerCase() + s.slice(1);
       a = {e: x.e + y.e}; p = T(px.c + ' Potom… ' + low(py.c), px.r + ' Потім…' + low(py.r));
     }
-    shell(`<div class="items"><div class="obj" style="font-size:clamp(90px,18vw,150px)">${a.e}</div></div>
+    shell(`<div class="items"><div class="obj" style="font-size:clamp(90px,18vw,150px)">${E(a.e)}</div></div>
       <div class="answers"><button class="btn ok" id="ok">✔ Hotovo</button></div>
       <p style="text-align:center;color:var(--mute);font-size:15px;margin:10px 0 0">Папе: нажмите, когда она это сделала</p>`, p);
     ask(J(G.round === 0 && T('Poslouchej pozorně!', 'Слухай уважно!'), p));
@@ -1109,8 +1057,8 @@ const ROUND = {
     const others = shuffle(objs.filter(o => o !== answer)).concat(shuffle(MEM.filter(o => !objs.includes(o))));
     const opts = shuffle([answer, ...others.slice(0, 2)]);
     const p = T('Co bude dál?', 'Що буде далі?');
-    shell(`<div class="seq">${shown.map(o => `<span>${o.e}</span>`).join('')}<span class="q" id="q">?</span></div>
-      <div class="answers">${opts.map((o, i) => `<button class="obj" data-i="${i}">${o.e}<span class="label">${esc(o.n)}</span></button>`).join('')}</div>`, p);
+    shell(`<div class="seq">${shown.map(o => `<span>${E(o.e)}</span>`).join('')}<span class="q" id="q">?</span></div>
+      <div class="answers">${opts.map((o, i) => `<button class="obj" data-i="${i}">${E(o.e)}<span class="label">${esc(o.n)}</span></button>`).join('')}</div>`, p);
     ask(J(p, G.round === 0 && T('Ťukni na obrázek, který přijde potom.', 'Натисни на картинку, яка буде наступною.')));
     view.querySelectorAll('.answers .obj').forEach(b => b.onclick = () => {
       if (G.busy) return;
